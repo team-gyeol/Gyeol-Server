@@ -49,6 +49,11 @@ public class MyPageService {
         SegmentedImage segmentedImage = segmentedImageRepository.findById(imageId)
                 .orElseThrow(() -> new IllegalArgumentException("이미지를 찾을 수 없습니다."));
 
+        // ID 만 바꿔 넣으면 남의 분석 결과를 볼 수 있던 문제(IDOR) 방지
+        if (!segmentedImage.getUser().getId().equals(userId)) {
+            throw new IllegalArgumentException("본인이 분석한 이미지만 조회할 수 있습니다.");
+        }
+
         return SegmentationImageResponseDto.from(segmentedImage);
     }
 
