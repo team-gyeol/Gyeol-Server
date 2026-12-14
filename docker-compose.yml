@@ -41,9 +41,9 @@ services:
     command:
       - --global-response-templating
       - --disable-banner
-      # 부하 테스트에서 스텁 자체가 병목이 되지 않도록
-      - --container-threads=200
-      - --max-http-client-connections=200
+      # 부하 테스트에서 스텁 자체가 병목이 되지 않도록 (06-high-concurrency 의 400 동시 요청까지)
+      - --container-threads=1000
+      - --max-http-client-connections=1000
     volumes:
       - ./load-test/mock:/home/wiremock:ro
 

@@ -57,12 +57,15 @@ fi
 # 병목 메트릭을 부하가 걸린 동안 계속 샘플링한다.
 # 종료 후 한 번 찍으면 VU 가 이미 0 이라 아무것도 안 보인다 - 실행 중 값이 핵심이다.
 METRICS_TSV="${OUT}/${SCENARIO}.metrics.tsv"
-printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\thikari_pending\thikari_max\theap_used_mb\n' > "${METRICS_TSV}"
+# inflight: 처리 중인 HTTP 요청 수. Tomcat busy 는 Virtual Thread 모드에서 의미가 없어지므로(스레드 풀이 아님)
+#           스레드 모델과 무관한 이 값으로 동시성과 정상 상태 구간을 판단한다.
+# platform_threads: JVM 의 OS(플랫폼) 스레드 수. Virtual Thread 는 여기에 잡히지 않는다.
+printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\thikari_pending\thikari_max\theap_used_mb\tinflight\tplatform_threads\n' > "${METRICS_TSV}"
 (
   while true; do
     snap=$(curl -s --max-time 3 "${APP_URL}/actuator/prometheus" || true)
     val() { echo "$snap" | grep -E "^$1" | head -1 | awk '{print $NF}'; }
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
       "$(date +%H:%M:%S)" \
       "$(val 'tomcat_threads_busy_threads')" \
       "$(val 'reactor_netty_connection_provider_active_connections')" \
@@ -72,6 +75,8 @@ printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\t
       "$(val 'hikaricp_connections_pending')" \
       "$(val 'hikaricp_connections_max')" \
       "$(echo "$snap" | grep '^jvm_memory_used_bytes.*area="heap"' | awk '{s+=$NF} END {printf "%.0f", s/1048576}')" \
+      "$(echo "$snap" | grep '^http_server_requests_active_seconds_gcount' | awk '{s+=$NF} END {printf "%.0f", s}')" \
+      "$(val 'jvm_threads_live_threads')" \
       >> "${METRICS_TSV}"
     sleep 10
   done
@@ -96,14 +101,16 @@ kill ${SAMPLER_PID} 2>/dev/null || true
 
 echo "▶ 부하 구간 병목 메트릭 요약"
 # 램프업/다운을 빼고 정상 상태 구간만 본다.
-awk -F'\t' 'NR>1 && $2>10 {
-  n++; tb+=$2; na+=$3; np+=$4; ha+=$6; hp+=$7;
-  if ($2>mtb) mtb=$2; if ($4>mnp) mnp=$4; if ($7>mhp) mhp=$7;
+awk -F'\t' 'NR>1 && $10>10 {
+  n++; tb+=$2; na+=$3; np+=$4; ha+=$6; hp+=$7; inf+=$10; pt+=$11;
+  if ($2>mtb) mtb=$2; if ($4>mnp) mnp=$4; if ($7>mhp) mhp=$7; if ($10>minf) minf=$10; if ($11>mpt) mpt=$11;
   nmax=$5; hmax=$8;
 } END {
   if (n==0) { print "  (정상 상태 샘플 없음)"; exit }
   printf "  샘플 %d개 (정상 상태)\n", n;
-  printf "  Tomcat busy   평균 %.1f / 최대 %d (max %s)\n", tb/n, mtb, "200";
+  printf "  In-flight     평균 %.1f / 최대 %d   ← 동시에 처리 중인 요청\n", inf/n, minf;
+  printf "  Tomcat busy   평균 %.1f / 최대 %d   (Virtual Thread 모드에선 의미 없음)\n", tb/n, mtb;
+  printf "  OS 스레드     평균 %.1f / 최대 %d\n", pt/n, mpt;
   printf "  Netty active  평균 %.1f / max %s   ← 풀 포화 여부\n", na/n, nmax;
   printf "  Netty pending 평균 %.1f / 최대 %d  ← 커넥션 대기\n", np/n, mnp;
   printf "  Hikari active 평균 %.1f / max %s\n", ha/n, hmax;
