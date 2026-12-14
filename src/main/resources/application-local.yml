@@ -10,7 +10,6 @@ spring:
     password: ${LOCAL_DB_PASSWORD:gyeol}
 
   jpa:
-    database-platform: org.hibernate.dialect.MySQLDialect
     # 부하 테스트 중 SQL 로그 I/O 가 측정을 왜곡하므로 반드시 꺼둔다.
     show-sql: false
     properties:

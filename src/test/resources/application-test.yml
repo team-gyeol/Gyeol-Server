@@ -8,7 +8,6 @@
 # @DynamicPropertySource 로 넣는다 (포트가 매번 바뀌므로 파일에 적을 수 없다).
 spring:
   jpa:
-    database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
       ddl-auto: create-drop
   datasource:
