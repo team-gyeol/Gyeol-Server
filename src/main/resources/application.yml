@@ -120,3 +120,33 @@ gcp:
   storage:
     bucket: ${GCS_BUCKET_NAME:gyeol-bucket}
     project-id: ${PROJECT_ID:gyeol-server}
+
+# 장애 격리 (Resilience4j)
+resilience4j:
+  # ML 서버가 죽거나 느려지면 회로를 열어, 더 두드리지 않고 즉시 503 으로 응답한다.
+  # (없으면 모든 요청이 응답 타임아웃까지 붙잡혀 있고, 죽어가는 ML 서버에 요청이 계속 쌓인다)
+  circuitbreaker:
+    instances:
+      ml:
+        # 최근 20건을 보고 판단한다. 단, 10건이 모이기 전에는 판단하지 않는다(초기 몇 건의 실패로 열리지 않도록).
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        # 실패(예외)가 50% 이상이면 연다.
+        failure-rate-threshold: 50
+        # 평소 추론은 ~0.8s 다. 5초를 넘긴 호출이 50% 이상이면 "사실상 장애" 로 보고 연다.
+        slow-call-duration-threshold: ${ML_CB_SLOW_CALL_THRESHOLD:5s}
+        slow-call-rate-threshold: 50
+        # 열린 뒤 10초간은 ML 을 호출하지 않는다(회복할 시간). 이후 5건만 시험 삼아 보내 닫을지 정한다.
+        wait-duration-in-open-state: ${ML_CB_OPEN_DURATION:10s}
+        permitted-number-of-calls-in-half-open-state: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+
+  # GCS 업로드 동시 실행 수 제한.
+  # Virtual Thread 로 스레드 상한이 사라지자 400 요청이 동시에 업로드로 몰려 업로드가 35ms -> 1,186ms 로 느려졌다.
+  # 업로드에만 상한을 다시 걸고, 자리가 없으면 잠깐 기다리다(max-wait) 그래도 없으면 503 으로 거절한다.
+  bulkhead:
+    instances:
+      gcs:
+        max-concurrent-calls: ${GCS_BULKHEAD_MAX_CONCURRENT:100}
+        max-wait-duration: ${GCS_BULKHEAD_MAX_WAIT:5s}

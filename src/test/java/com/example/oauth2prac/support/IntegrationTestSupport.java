@@ -10,6 +10,8 @@ import com.example.oauth2prac.global.common.Role;
 import com.example.oauth2prac.global.gcs.GCSUploadService;
 import com.example.oauth2prac.global.jwt.JwtTokenProvider;
 import com.github.tomakehurst.wiremock.WireMockServer;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -70,6 +72,7 @@ public abstract class IntegrationTestSupport {
     @Autowired protected UserRepository userRepository;
     @Autowired protected OriginalImageRepository originalImageRepository;
     @Autowired protected SegmentedImageRepository segmentedImageRepository;
+    @Autowired protected CircuitBreakerRegistry circuitBreakerRegistry;
 
     @MockitoBean protected GCSUploadService gcsUploadService;
 
@@ -80,6 +83,8 @@ public abstract class IntegrationTestSupport {
         originalImageRepository.deleteAll();
         userRepository.deleteAll();
         ML_SERVER.resetAll();
+        // 스프링 컨텍스트(=서킷 브레이커 빈)는 테스트끼리 공유된다. 앞 테스트가 열어둔 회로가 남지 않게 닫는다.
+        circuitBreakerRegistry.getAllCircuitBreakers().forEach(CircuitBreaker::reset);
     }
 
     protected User createUser(String name) {

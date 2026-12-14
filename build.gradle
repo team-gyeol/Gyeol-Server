@@ -42,6 +42,10 @@ dependencies {
     implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation 'org.springframework.boot:spring-boot-starter-aop' // @Timed 지원
 
+    // 장애 격리: ML 서버 서킷 브레이커 / GCS 업로드 벌크헤드
+    implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.4.0'
+    implementation 'io.github.resilience4j:resilience4j-reactor:2.4.0' // WebClient(Mono) 에 서킷 브레이커를 거는 연산자
+
     // Database Drivers
     runtimeOnly 'com.mysql:mysql-connector-j'
 

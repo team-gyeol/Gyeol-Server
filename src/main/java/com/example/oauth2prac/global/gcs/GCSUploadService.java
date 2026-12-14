@@ -1,10 +1,11 @@
 package com.example.oauth2prac.global.gcs;
 
 import com.google.cloud.storage.*;
+import io.github.resilience4j.bulkhead.Bulkhead;
+import io.github.resilience4j.bulkhead.BulkheadRegistry;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -16,12 +17,12 @@ import java.util.UUID;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 @Getter
 public class GCSUploadService {
 
     private final Storage storage;
     private final MeterRegistry meterRegistry;
+    private final Bulkhead uploadBulkhead;
     private static final String folderName = "originalImage";
 
     /**
@@ -34,9 +35,28 @@ public class GCSUploadService {
     @Value("${gcp.storage.bucket}")
     private String bucketName;
 
+    public GCSUploadService(Storage storage, MeterRegistry meterRegistry, BulkheadRegistry bulkheadRegistry) {
+        this.storage = storage;
+        this.meterRegistry = meterRegistry;
+        this.uploadBulkhead = bulkheadRegistry.bulkhead("gcs");
+    }
+
     // 파일을 Google Cloud Storage에 업로드하고 공개 URL 반환
     // 전체 응답시간 중 GCS 업로드 기여분을 분리하기 위해 gcs.upload 타이머로 계측한다.
+    //
+    // 동시 업로드 수는 벌크헤드로 제한한다. 자리가 날 때까지 max-wait 만큼 기다리고,
+    // 그래도 없으면 BulkheadFullException 을 던진다(컨트롤러가 503 으로 응답).
+    // 기다리는 시간은 gcs.upload 타이머에 넣지 않는다 - 업로드 자체가 느려진 것과 구분하기 위해.
     public String upload(MultipartFile multipartFile) throws IOException {
+        uploadBulkhead.acquirePermission();
+        try {
+            return timedUpload(multipartFile);
+        } finally {
+            uploadBulkhead.onComplete();
+        }
+    }
+
+    private String timedUpload(MultipartFile multipartFile) throws IOException {
         Timer.Sample sample = Timer.start(meterRegistry);
         String outcome = "success";
         try {

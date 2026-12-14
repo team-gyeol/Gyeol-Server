@@ -31,3 +31,11 @@ fastapi:
 logging:
   level:
     com.example.oauth2prac: INFO
+
+# 느린 호출 판단 기준을 짧게 줄여, "느린 ML" 테스트가 수 초 안에 끝나게 한다.
+# (운영 기본값 5s 그대로면 테스트 한 번에 50초 이상 걸린다)
+resilience4j:
+  circuitbreaker:
+    instances:
+      ml:
+        slow-call-duration-threshold: 300ms
