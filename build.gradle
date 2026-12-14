@@ -3,6 +3,7 @@ plugins {
     id 'org.springframework.boot' version '3.0.0'
     id 'io.spring.dependency-management' version '1.0.15.RELEASE'
     id 'com.google.cloud.tools.jib' version '3.4.0'
+    id 'jacoco' // 테스트 커버리지 측정
 }
 
 group = 'com.example'
@@ -64,7 +65,13 @@ dependencies {
     // implementation 'io.awspring.cloud:spring-cloud-starter-aws:2.4.4'
 
     // Test Dependencies
-    testImplementation 'com.h2database:h2' // H2 for in-memory testing
+    // 테스트 DB 는 H2 대신 운영과 같은 MySQL 8 을 Docker 로 띄운다 (Testcontainers)
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation platform('org.testcontainers:testcontainers-bom:1.21.3')
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:mysql'
+    // ML 서버(FastAPI) 스텁. standalone 은 내부 Jetty 를 감춰 Spring 의존성과 충돌하지 않는다
+    testImplementation 'org.wiremock:wiremock-standalone:3.9.1'
 
     // cloud sql
     implementation 'com.google.cloud.sql:mysql-socket-factory-connector-j-8:1.15.0'
@@ -75,6 +82,19 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport // 테스트가 끝나면 커버리지 리포트를 만든다
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        html.required = true // build/reports/jacoco/test/html/index.html
+        xml.required = true  // CI 에서 읽는 용도
+    }
 }
 
 def querydslDir = "src/main/generated"
