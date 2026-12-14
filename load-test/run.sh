@@ -60,12 +60,15 @@ METRICS_TSV="${OUT}/${SCENARIO}.metrics.tsv"
 # inflight: 처리 중인 HTTP 요청 수. Tomcat busy 는 Virtual Thread 모드에서 의미가 없어지므로(스레드 풀이 아님)
 #           스레드 모델과 무관한 이 값으로 동시성과 정상 상태 구간을 판단한다.
 # platform_threads: JVM 의 OS(플랫폼) 스레드 수. Virtual Thread 는 여기에 잡히지 않는다.
-printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\thikari_pending\thikari_max\theap_used_mb\tinflight\tplatform_threads\n' > "${METRICS_TSV}"
+# ml_cb: ML 서킷 브레이커 상태(closed/open/half_open, 보호 장치가 없는 버전이면 빈 값)
+# gcs_bh_free: GCS 업로드 벌크헤드의 남은 자리 수
+# ml_calls: 실제로 ML 서버로 나간 호출 누적 수(완료 기준). 회로가 열려 거절된 요청은 세지 않는다.
+printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\thikari_pending\thikari_max\theap_used_mb\tinflight\tplatform_threads\tml_cb\tgcs_bh_free\tml_calls\n' > "${METRICS_TSV}"
 (
   while true; do
     snap=$(curl -s --max-time 3 "${APP_URL}/actuator/prometheus" || true)
     val() { echo "$snap" | grep -E "^$1" | head -1 | awk '{print $NF}'; }
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
       "$(date +%H:%M:%S)" \
       "$(val 'tomcat_threads_busy_threads')" \
       "$(val 'reactor_netty_connection_provider_active_connections')" \
@@ -77,8 +80,11 @@ printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\t
       "$(echo "$snap" | grep '^jvm_memory_used_bytes.*area="heap"' | awk '{s+=$NF} END {printf "%.0f", s/1048576}')" \
       "$(echo "$snap" | grep '^http_server_requests_active_seconds_gcount' | awk '{s+=$NF} END {printf "%.0f", s}')" \
       "$(val 'jvm_threads_live_threads')" \
+      "$(echo "$snap" | grep '^resilience4j_circuitbreaker_state{.*name="ml"' | awk '$NF==1' | sed -E 's/.*state="([a-z_]+)".*/\1/' | head -1)" \
+      "$(val 'resilience4j_bulkhead_available_concurrent_calls')" \
+      "$(echo "$snap" | grep '^ml_segmentation_seconds_count' | awk '{s+=$NF} END {printf "%.0f", s}')" \
       >> "${METRICS_TSV}"
-    sleep 10
+    sleep "${SAMPLE_INTERVAL:-10}"
   done
 ) &
 SAMPLER_PID=$!
