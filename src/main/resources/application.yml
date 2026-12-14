@@ -9,6 +9,14 @@ server:
 spring:
   config:
     import: optional:file:.env.properties
+
+  # 요청마다 Virtual Thread 를 쓴다 (Tomcat 요청 처리, @Async 등).
+  # 400 동시 요청에서 OS 스레드 472 -> 50, pinning 0건 (load-test/results/hc-*)
+  # 대신 "Tomcat 스레드 200개" 라는 암묵적인 입장 제한이 사라지므로,
+  # 하류(GCS/ML)는 아래 resilience4j 설정으로 직접 보호한다.
+  threads:
+    virtual:
+      enabled: ${VIRTUAL_THREADS_ENABLED:true}
   profiles:
     default: local
 
