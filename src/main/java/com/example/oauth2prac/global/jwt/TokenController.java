@@ -3,6 +3,7 @@ package com.example.oauth2prac.global.jwt;
 import com.example.oauth2prac.global.security.SecurityUtils;
 import com.example.oauth2prac.domain.user.User;
 import com.example.oauth2prac.domain.user.UserRepository;
+import io.jsonwebtoken.JwtException;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,8 +35,9 @@ public class TokenController {
     @PostMapping("/refresh")
     public TokenRefreshResponseDto refreshToken(@RequestBody TokenRefreshRequestDto requestDto) {
 
-        User user = userRepository.findByRefreshToken(requestDto.getRefreshToken()).orElseThrow();
-        String newAccessToken = jwtTokenProvider.reissue(requestDto.getRefreshToken());
+        User user = userRepository.findByRefreshToken(requestDto.getRefreshToken())
+                .orElseThrow(() -> new JwtException("Unknown refresh token"));
+        String newAccessToken = jwtTokenProvider.reissue(requestDto.getRefreshToken(), user.getRoleKey());
         return new TokenRefreshResponseDto(newAccessToken);
     }
 

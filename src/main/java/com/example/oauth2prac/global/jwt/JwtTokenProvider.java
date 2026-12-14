@@ -1,9 +1,9 @@
 package com.example.oauth2prac.global.jwt;
 
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Component;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -76,15 +76,16 @@ public class JwtTokenProvider {
                 .get("role").toString();
     }
 
-    public String reissue(String refreshToken) {
+    /**
+     * refresh 토큰에는 role 클레임이 없으므로(createRefreshToken 참고) 역할은 호출자가 DB 에서 읽어 넘긴다.
+     * 역할이 바뀐 사용자도 재발급 시점의 최신 역할을 받게 된다.
+     */
+    public String reissue(String refreshToken, String role) {
         if(!validateToken(refreshToken)) {
             throw new JwtException("Invalid refresh token");
         }
 
-        String userId = getUserId(refreshToken);
-        String role = getRole(refreshToken);
-
-        return createToken(userId, role);
+        return createToken(getUserId(refreshToken), role);
     }
 
     public Authentication getAuthentication(String token) {

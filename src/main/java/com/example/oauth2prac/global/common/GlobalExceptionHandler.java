@@ -19,6 +19,13 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.valueOf(ex.getStatusCode().value()));
     }
 
+    // 유효하지 않거나 DB 에 없는 refresh 토큰 → 클라이언트가 다시 로그인해야 하는 상황
+    @ExceptionHandler(io.jsonwebtoken.JwtException.class)
+    public ResponseEntity<ErrorResponse> handleJwtException(io.jsonwebtoken.JwtException ex) {
+        ErrorResponse response = new ErrorResponse(HttpStatus.UNAUTHORIZED, "토큰이 유효하지 않습니다. 다시 로그인해 주세요.");
+        return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException ex) {
         ErrorResponse response = new ErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
