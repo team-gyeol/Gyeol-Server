@@ -36,7 +36,14 @@ public class ImageProcessingService {
                 .doOnSuccess(r -> recordMl(mlSample, "success"))
                 .doOnError(e -> recordMl(mlSample, "failure"))
                 .flatMap(responseDto -> {
-                    responseDto.parseAnalysisResult();
+                    try {
+                        responseDto.parseAnalysisResult();
+                    } catch (IllegalArgumentException e) {
+                        // 응답 형식이 깨진 건 ML 서버 쪽 문제다. IllegalArgumentException 그대로 두면
+                        // 컨트롤러가 "잘못된 요청(400)" 으로 분류해 원본 정리(보상 처리)를 건너뛴다.
+                        return Mono.error(new IllegalStateException(
+                                "ML 서버 응답 형식이 올바르지 않습니다: " + responseDto.getAnalysisResult(), e));
+                    }
 
                     return Mono.fromCallable(() -> segmentedImageWriter.save(originalImage, responseDto))
                             .subscribeOn(Schedulers.boundedElastic())
