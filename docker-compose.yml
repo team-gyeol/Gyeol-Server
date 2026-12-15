@@ -5,6 +5,7 @@
 #
 #   mysql       localhost:3308   (호스트 MySQL 3306 과 충돌 회피)
 #   wiremock    localhost:8081   (FastAPI ML 서버 스텁)
+#   kafka       localhost:9092   (비동기 분석 작업 큐, KRaft 단일 노드)
 #   prometheus  localhost:9090
 #   grafana     localhost:3001   (admin / admin)
 services:
@@ -69,6 +70,32 @@ services:
     volumes:
       - ./load-test/mock/gcs-seed:/data:ro
       - fake-gcs-data:/storage
+
+  # 비동기 분석 작업 큐.
+  # KRaft 모드(ZooKeeper 없이 Kafka 자체가 메타데이터 관리) 단일 노드 = 브로커 + 컨트롤러 겸임.
+  # 운영 클러스터라면 브로커 3대 이상 + 복제 계수 3 이지만, 로컬 측정용으로는 1대로 충분하다.
+  kafka:
+    image: apache/kafka:3.9.1
+    container_name: gyeol-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
 
   prometheus:
     image: prom/prometheus:v2.54.1

@@ -1,5 +1,6 @@
 package com.example.oauth2prac.domain.user;
 
+import com.example.oauth2prac.domain.analysisJob.AnalysisJobRepository;
 import com.example.oauth2prac.global.security.SecurityUtils;
 import com.example.oauth2prac.domain.segmentedImage.SegmentationImageResponseDto;
 import com.example.oauth2prac.domain.originalImage.OriginalImage;
@@ -23,6 +24,7 @@ public class MyPageService {
     private final SegmentedImageRepository segmentedImageRepository;
     private final OriginalImageRepository originalImageRepository;
     private final GCSUploadService gcsUploadService;
+    private final AnalysisJobRepository analysisJobRepository;
 
     @Transactional(readOnly = true)
     public MyPageResponseDto getMyPageInfo() {
@@ -79,6 +81,9 @@ public class MyPageService {
 
             log.info("Deleting original image from GCS: {}", originalImage.getImageUrl());
             gcsUploadService.deleteByUrl(originalImage.getImageUrl());
+
+            // 비동기 분석으로 만들어진 이미지면 작업 기록이 원본/결과를 참조(FK)하므로 먼저 지운다
+            analysisJobRepository.deleteByOriginalImageId(originalImage.getId());
 
             segmentedImageRepository.delete(segmentedImage);
             log.info("Segmented image deleted from DB: {}", imageId);

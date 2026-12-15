@@ -39,3 +39,17 @@ resilience4j:
     instances:
       ml:
         slow-call-duration-threshold: 300ms
+
+# 비동기 분석: Testcontainers Kafka 로 켠다. 테스트가 빨리 끝나도록 파티션/재시도/릴레이를 작게 줄인다.
+analysis:
+  async:
+    enabled: true
+    partitions: 3
+    worker-concurrency: 3
+    relay-interval-ms: 500
+    relay-after-seconds: 1
+    retry:
+      initial-interval-ms: 100
+      multiplier: 2.0
+      max-interval-ms: 400
+      max-elapsed-ms: 1000

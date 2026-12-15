@@ -1,5 +1,6 @@
 package com.example.oauth2prac.support;
 
+import com.example.oauth2prac.domain.analysisJob.AnalysisJobRepository;
 import com.example.oauth2prac.domain.originalImage.OriginalImage;
 import com.example.oauth2prac.domain.originalImage.OriginalImageRepository;
 import com.example.oauth2prac.domain.segmentedImage.SegmentedImage;
@@ -22,6 +23,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.kafka.KafkaContainer;
 
 import java.util.UUID;
 
@@ -33,6 +35,7 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
  * <ul>
  *   <li><b>MySQL</b> — Testcontainers 로 진짜 MySQL 8 을 Docker 에 띄운다. (운영과 같은 DB)</li>
  *   <li><b>ML 서버</b> — WireMock 으로 FastAPI 를 흉내 낸다(Stub). 응답을 테스트마다 정한다.</li>
+ *   <li><b>Kafka</b> — Testcontainers 로 진짜 Kafka(KRaft 단일 노드)를 띄운다. 비동기 분석 흐름 검증용.</li>
  *   <li><b>GCS</b> — {@link GCSUploadService} 를 Mockito Mock 으로 바꾼다.
  *       "업로드/삭제가 호출됐는가" 를 검증하는 용도.</li>
  * </ul>
@@ -51,10 +54,13 @@ public abstract class IntegrationTestSupport {
             .withUsername("gyeol")
             .withPassword("gyeol");
 
+    protected static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:3.9.1");
+
     protected static final WireMockServer ML_SERVER = new WireMockServer(options().dynamicPort());
 
     static {
         MYSQL.start();
+        KAFKA.start();
         ML_SERVER.start();
     }
 
@@ -65,6 +71,7 @@ public abstract class IntegrationTestSupport {
         registry.add("spring.datasource.password", MYSQL::getPassword);
         registry.add("spring.datasource.driver-class-name", MYSQL::getDriverClassName);
         registry.add("fastapi.server.url", ML_SERVER::baseUrl);
+        registry.add("spring.kafka.bootstrap-servers", KAFKA::getBootstrapServers);
     }
 
     @Autowired protected MockMvc mockMvc;
@@ -72,6 +79,7 @@ public abstract class IntegrationTestSupport {
     @Autowired protected UserRepository userRepository;
     @Autowired protected OriginalImageRepository originalImageRepository;
     @Autowired protected SegmentedImageRepository segmentedImageRepository;
+    @Autowired protected AnalysisJobRepository analysisJobRepository;
     @Autowired protected CircuitBreakerRegistry circuitBreakerRegistry;
 
     @MockitoBean protected GCSUploadService gcsUploadService;
@@ -79,9 +87,12 @@ public abstract class IntegrationTestSupport {
     @BeforeEach
     void resetState() {
         // 테스트끼리 데이터가 섞이지 않도록 매번 비운다 (FK 순서: 자식 → 부모)
-        segmentedImageRepository.deleteAll();
-        originalImageRepository.deleteAll();
-        userRepository.deleteAll();
+        // deleteAll() 은 한 건씩 읽어서 지우므로 @Version 검사를 한다. 비동기 워커가 막 갱신한 작업과 부딪히지 않게
+        // 한 번의 DELETE 문으로 지운다(deleteAllInBatch).
+        analysisJobRepository.deleteAllInBatch();
+        segmentedImageRepository.deleteAllInBatch();
+        originalImageRepository.deleteAllInBatch();
+        userRepository.deleteAllInBatch();
         ML_SERVER.resetAll();
         // 스프링 컨텍스트(=서킷 브레이커 빈)는 테스트끼리 공유된다. 앞 테스트가 열어둔 회로가 남지 않게 닫는다.
         circuitBreakerRegistry.getAllCircuitBreakers().forEach(CircuitBreaker::reset);

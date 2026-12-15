@@ -46,6 +46,9 @@ dependencies {
     implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.4.0'
     implementation 'io.github.resilience4j:resilience4j-reactor:2.4.0' // WebClient(Mono) 에 서킷 브레이커를 거는 연산자
 
+    // 비동기 분석 작업 큐 (접수 API -> Kafka -> 워커)
+    implementation 'org.springframework.kafka:spring-kafka'
+
     // Database Drivers
     runtimeOnly 'com.mysql:mysql-connector-j'
 
@@ -73,6 +76,9 @@ dependencies {
     testImplementation 'org.springframework.security:spring-security-test'
     testImplementation 'org.testcontainers:junit-jupiter'
     testImplementation 'org.testcontainers:mysql'
+    testImplementation 'org.testcontainers:kafka'
+    // 비동기 처리 결과를 "될 때까지 기다렸다가" 검증 (Thread.sleep 대신)
+    testImplementation 'org.awaitility:awaitility'
     // ML 서버(FastAPI) 스텁. standalone 은 내부 Jetty 를 감춰 Spring 의존성과 충돌하지 않는다
     testImplementation 'org.wiremock:wiremock-standalone:3.9.1'
 

@@ -22,6 +22,11 @@ gcp:
     # 비우면 실제 GCS 사용 (gcloud auth application-default login 필요)
     emulator-host: ${GCS_EMULATOR_HOST:http://localhost:4443}
 
+# 로컬에서는 docker-compose 의 Kafka 로 비동기 분석을 켠다
+analysis:
+  async:
+    enabled: ${ANALYSIS_ASYNC_ENABLED:true}
+
 fastapi:
   server:
     # WireMock ML 스텁 (docker-compose)

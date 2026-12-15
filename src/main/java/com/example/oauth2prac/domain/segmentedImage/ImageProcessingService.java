@@ -49,7 +49,7 @@ public class ImageProcessingService {
     }
 
     public Mono<SegmentationResponseDTO> requestSegmentation(OriginalImage originalImage) {
-        return callMl(originalImage)
+        return analyze(originalImage)
                 .flatMap(responseDto -> Mono.fromCallable(() -> segmentedImageWriter.save(originalImage, responseDto))
                         .subscribeOn(Schedulers.boundedElastic())
                         .doOnNext(saved -> log.debug(
@@ -64,10 +64,11 @@ public class ImageProcessingService {
     }
 
     /**
-     * ML 호출 + 응답 해석까지만 서킷 브레이커로 감싼다.
+     * ML 호출 + 응답 해석까지만 서킷 브레이커로 감싼다 (저장은 하지 않는다).
      * DB 저장 실패는 ML 서버 탓이 아니므로 회로 판단에 넣지 않는다.
+     * 비동기 워커는 이 메서드로 분석만 하고, 저장은 작업 상태 변경과 한 트랜잭션으로 묶는다.
      */
-    private Mono<SegmentationResponseDTO> callMl(OriginalImage originalImage) {
+    public Mono<SegmentationResponseDTO> analyze(OriginalImage originalImage) {
         SegmentationRequestDto requestDto = new SegmentationRequestDto(originalImage.getImageUrl());
         log.debug("Sending segmentation request to FastAPI for image: {}", originalImage.getImageUrl());
 
@@ -95,7 +96,7 @@ public class ImageProcessingService {
         } catch (IllegalArgumentException e) {
             // 응답 형식이 깨진 건 ML 서버 쪽 문제다. IllegalArgumentException 그대로 두면
             // 컨트롤러가 "잘못된 요청(400)" 으로 분류해 원본 정리(보상 처리)를 건너뛴다.
-            throw new IllegalStateException(
+            throw new InvalidMlResponseException(
                     "ML 서버 응답 형식이 올바르지 않습니다: " + responseDto.getAnalysisResult(), e);
         }
     }

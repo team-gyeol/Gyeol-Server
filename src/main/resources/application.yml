@@ -25,6 +25,24 @@ spring:
       max-file-size: 10MB  # 최대 파일 크기
       max-request-size: 10MB  # 최대 요청 크기
 
+  # 비동기 분석 작업 큐. analysis.async.enabled=true 일 때만 실제로 쓰인다(아래).
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      # 브로커가 "디스크에 썼다" 고 확인해야 전송 성공으로 본다. 재전송 시 중복 기록도 막는다(멱등 프로듀서).
+      acks: all
+      properties:
+        enable.idempotence: true
+        # 브로커가 죽어 있을 때 send() 가 막히는 최대 시간(기본 60s). 못 보내면 아웃박스 릴레이가 다시 보낸다.
+        max.block.ms: 5000
+    consumer:
+      group-id: gyeol-analysis-worker
+      # 워커가 처음 뜨거나 오프셋을 잃었을 때 쌓여 있던 작업부터 처리한다(latest 면 그 사이 작업을 버린다).
+      auto-offset-reset: earliest
+    listener:
+      # 메시지 하나 처리가 끝날 때마다 오프셋을 커밋한다. 처리 중 죽으면 그 메시지는 다시 온다(at-least-once).
+      ack-mode: record
+
   jpa:
     open-in-view: false
     hibernate:
@@ -123,6 +141,21 @@ fastapi:
 
 frontend:
   url: ${FRONTEND_URL:http://localhost:3000/}
+
+# 비동기 분석 (POST /api/images/analyses -> 202 -> Kafka -> 워커 -> GET 으로 상태 조회)
+# 운영(Cloud Run)에는 아직 Kafka 가 없으므로 기본은 꺼둔다. 꺼져 있으면 접수 API 가 없고 기존 동기 API 만 동작한다.
+analysis:
+  async:
+    enabled: ${ANALYSIS_ASYNC_ENABLED:false}
+    topic: image-analysis-requests
+    # Kafka 에서 "동시에 처리할 수 있는 작업 수" 의 상한 = 파티션 수.
+    # 한 파티션은 컨슈머 그룹 안에서 한 컨슈머만 읽는다. 워커 수를 아무리 늘려도 파티션 수를 넘지 못한다.
+    # ML 1건 ~0.8s 기준 32 개면 약 40건/s.
+    partitions: ${ANALYSIS_TOPIC_PARTITIONS:32}
+    worker-concurrency: ${ANALYSIS_WORKER_CONCURRENCY:32}
+    # 전송이 확인되지 않은 PENDING 작업을 다시 보내는 주기/기준 (아웃박스 릴레이)
+    relay-interval-ms: ${ANALYSIS_RELAY_INTERVAL_MS:10000}
+    relay-after-seconds: ${ANALYSIS_RELAY_AFTER_SECONDS:10}
 
 gcp:
   storage:
