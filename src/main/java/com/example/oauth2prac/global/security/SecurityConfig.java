@@ -48,6 +48,8 @@ public class SecurityConfig {
                                 "/api/oauth/**", // OAuth2 로그인 콜백 API 경로
                                 "/oauth2/**",     // OAuth2 로그인 시작 API 경로
                                 "/actuator/health",
+                                "/actuator/health/liveness",  // 쿠버네티스 프로브 (살아 있나: 실패하면 재시작)
+                                "/actuator/health/readiness", // 쿠버네티스 프로브 (요청 받을 준비 됐나: 실패하면 트래픽 제외)
                                 "/actuator/prometheus", // Prometheus 스크랩
                                 "/favicon.ico"
                         ).permitAll()

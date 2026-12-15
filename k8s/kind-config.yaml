@@ -1,0 +1,14 @@
+# kind: Docker 컨테이너 하나를 쿠버네티스 노드로 쓰는 로컬 클러스터.
+#   kind create cluster --config k8s/kind-config.yaml
+# 노드 1대(컨트롤 플레인 겸 워커). 노트북 메모리를 아끼기 위해 노드를 늘리지 않는다.
+# NodePort 를 호스트 포트로 열어 k6 가 클러스터 밖(맥)에서 접근할 수 있게 한다.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: gyeol
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080   # 앱 API  → localhost:8090
+        hostPort: 8090
+      - containerPort: 30081   # ML 스텁(WireMock) 관리 API → localhost:8091 (장애 주입용)
+        hostPort: 8091

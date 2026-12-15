@@ -1,0 +1,128 @@
+# 앱: 같은 이미지를 역할별로 두 Deployment 로 나눈다.
+#   gyeol-api    : 요청 접수(202) + 조회. 요청량(CPU)에 맞춰 HPA 로 확장.
+#   gyeol-worker : Kafka 에서 작업을 꺼내 ML 호출. 쌓인 작업량(consumer lag)에 맞춰 KEDA 로 확장 (keda.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: gyeol-config, namespace: gyeol }
+data:
+  SPRING_PROFILES_ACTIVE: "local,k8s"
+  # 의존 서비스 주소 = 서비스 이름 (클러스터 DNS)
+  LOCAL_DB_HOST: mysql
+  LOCAL_DB_PORT: "3306"
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  REDIS_HOST: redis
+  FASTAPI_URL: http://ml-mock:8080
+  GCS_EMULATOR_HOST: http://fake-gcs:4443
+  # 파티션 24 = 워커 동시 처리 상한. 파드당 컨슈머 4개 → 워커 파드는 최대 6개까지 의미가 있다.
+  ANALYSIS_TOPIC_PARTITIONS: "24"
+  ANALYSIS_WORKER_CONCURRENCY: "4"
+---
+# ── API ───────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gyeol-api, namespace: gyeol }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: gyeol-api } }
+  template:
+    metadata: { labels: { app: gyeol-api } }
+    spec:
+      # 쿠버네티스는 같은 네임스페이스의 서비스마다 REDIS_PORT=tcp://10.96.x.x:6379 같은 환경 변수를 자동 주입한다.
+      # 앱 설정의 ${REDIS_PORT}(숫자)와 이름이 겹쳐 기동이 실패했으므로 끈다. 서비스는 DNS 이름으로 찾는다.
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: app
+          image: gyeol-backend:k8s
+          imagePullPolicy: Never          # kind load 로 넣은 로컬 이미지를 쓴다
+          envFrom:
+            - configMapRef: { name: gyeol-config }
+            - secretRef: { name: gyeol-secrets }
+          env:
+            - { name: ANALYSIS_WORKER_ENABLED, value: "false" }   # 접수만, 소비 안 함
+            - { name: DB_POOL_SIZE, value: "20" }
+            - { name: DB_POOL_MIN_IDLE, value: "5" }
+          ports: [{ containerPort: 8080 }]
+          # 기동이 느린 JVM 을 liveness 가 죽이지 않도록, 기동 완료까지는 startupProbe 만 본다 (최대 150초)
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:   # 실패 = 프로세스가 멈췄다 → 재시작
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 10
+            timeoutSeconds: 3   # 기본 1초는 폭주 중 CPU 가 바쁠 때 넘겨서 멀쩡한 파드를 재시작시킨다
+            failureThreshold: 3
+          readinessProbe:  # 실패 = 지금은 요청을 받을 수 없다(DB 끊김 등) → 서비스에서 잠시 제외
+            httpGet: { path: /actuator/health/readiness, port: 8080 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          lifecycle:
+            # 종료 시 서비스 목록에서 빠지는 데 걸리는 시간을 벌어 준다 (그동안 들어온 요청 유실 방지)
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            # requests: 스케줄러가 자리를 잡는 기준이자 HPA CPU 사용률의 분모
+            requests: { cpu: 500m, memory: 768Mi }
+            limits: { memory: 1Gi }   # CPU limit 은 두지 않는다 (스로틀링으로 지연이 튀는 것을 피함)
+---
+apiVersion: v1
+kind: Service
+metadata: { name: gyeol-api, namespace: gyeol }
+spec:
+  type: NodePort
+  selector: { app: gyeol-api }      # 워커 파드는 요청을 받지 않는다
+  ports: [{ port: 8080, nodePort: 30080 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: gyeol-api, namespace: gyeol }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: gyeol-api }
+  # JVM 새 파드는 뜨는 데만 20초 넘게 CPU 를 크게 쓴다. 1분짜리 폭주에 CPU 보고 늘리면 이미 늦고,
+  # 뜨는 동안 기존 파드의 CPU 까지 빼앗는다 → 평소 2개로 버티고 HPA 는 더 긴 부하에만 기대한다.
+  minReplicas: 2
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }   # requests(500m)의 70%
+---
+# ── 워커 ──────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gyeol-worker, namespace: gyeol }
+spec:
+  replicas: 1     # KEDA 가 관리한다 (keda.yaml)
+  selector: { matchLabels: { app: gyeol-worker } }
+  template:
+    metadata: { labels: { app: gyeol-worker } }
+    spec:
+      enableServiceLinks: false
+      # 종료 시 처리 중인 작업(ML 호출 최대 수 초)을 마치고 오프셋을 커밋할 시간
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: app
+          image: gyeol-backend:k8s
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef: { name: gyeol-config }
+            - secretRef: { name: gyeol-secrets }
+          env:
+            - { name: ANALYSIS_WORKER_ENABLED, value: "true" }
+            - { name: DB_POOL_SIZE, value: "8" }   # 컨슈머 4 + 릴레이/전송 여유
+            - { name: DB_POOL_MIN_IDLE, value: "2" }
+          ports: [{ containerPort: 8080 }]
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 10
+            timeoutSeconds: 3   # 기본 1초는 폭주 중 CPU 가 바쁠 때 넘겨서 멀쩡한 파드를 재시작시킨다
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 250m, memory: 640Mi }
+            limits: { memory: 768Mi }
