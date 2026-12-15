@@ -49,6 +49,9 @@ dependencies {
     // 비동기 분석 작업 큐 (접수 API -> Kafka -> 워커)
     implementation 'org.springframework.kafka:spring-kafka'
 
+    // 로그아웃한 access 토큰 블랙리스트
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
     // Database Drivers
     runtimeOnly 'com.mysql:mysql-connector-j'
 

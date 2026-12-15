@@ -6,6 +6,7 @@
 #   mysql       localhost:3308   (호스트 MySQL 3306 과 충돌 회피)
 #   wiremock    localhost:8081   (FastAPI ML 서버 스텁)
 #   kafka       localhost:9092   (비동기 분석 작업 큐, KRaft 단일 노드)
+#   redis       localhost:6379   (로그아웃 토큰 블랙리스트)
 #   prometheus  localhost:9090
 #   grafana     localhost:3001   (admin / admin)
 services:
@@ -96,6 +97,19 @@ services:
       interval: 5s
       timeout: 10s
       retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: gyeol-redis
+    ports:
+      - "6379:6379"
+    # 블랙리스트는 TTL 이 지나면 사라지는 데이터라 디스크 저장(RDB/AOF)을 끈다
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   prometheus:
     image: prom/prometheus:v2.54.1

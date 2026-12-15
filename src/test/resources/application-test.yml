@@ -53,3 +53,11 @@ analysis:
       multiplier: 2.0
       max-interval-ms: 400
       max-elapsed-ms: 1000
+
+# 보안: 로그아웃 블랙리스트는 Testcontainers Redis 로 켠다. 개발용 토큰 API 는 운영과 같이 꺼 둔다.
+auth:
+  logout-blacklist:
+    enabled: true
+
+cors:
+  allowed-origins: https://gyeol.example

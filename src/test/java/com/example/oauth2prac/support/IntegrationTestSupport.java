@@ -22,6 +22,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.kafka.KafkaContainer;
 
@@ -35,6 +36,7 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
  * <ul>
  *   <li><b>MySQL</b> — Testcontainers 로 진짜 MySQL 8 을 Docker 에 띄운다. (운영과 같은 DB)</li>
  *   <li><b>ML 서버</b> — WireMock 으로 FastAPI 를 흉내 낸다(Stub). 응답을 테스트마다 정한다.</li>
+ *   <li><b>Redis</b> — Testcontainers 로 진짜 Redis 를 띄운다. 로그아웃 토큰 블랙리스트 검증용.</li>
  *   <li><b>Kafka</b> — Testcontainers 로 진짜 Kafka(KRaft 단일 노드)를 띄운다. 비동기 분석 흐름 검증용.</li>
  *   <li><b>GCS</b> — {@link GCSUploadService} 를 Mockito Mock 으로 바꾼다.
  *       "업로드/삭제가 호출됐는가" 를 검증하는 용도.</li>
@@ -56,11 +58,15 @@ public abstract class IntegrationTestSupport {
 
     protected static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:3.9.1");
 
+    /** 로그아웃 토큰 블랙리스트용. */
+    protected static final GenericContainer<?> REDIS = new GenericContainer<>("redis:7.4-alpine").withExposedPorts(6379);
+
     protected static final WireMockServer ML_SERVER = new WireMockServer(options().dynamicPort());
 
     static {
         MYSQL.start();
         KAFKA.start();
+        REDIS.start();
         ML_SERVER.start();
     }
 
@@ -72,6 +78,8 @@ public abstract class IntegrationTestSupport {
         registry.add("spring.datasource.driver-class-name", MYSQL::getDriverClassName);
         registry.add("fastapi.server.url", ML_SERVER::baseUrl);
         registry.add("spring.kafka.bootstrap-servers", KAFKA::getBootstrapServers);
+        registry.add("spring.data.redis.host", REDIS::getHost);
+        registry.add("spring.data.redis.port", () -> REDIS.getMappedPort(6379));
     }
 
     @Autowired protected MockMvc mockMvc;

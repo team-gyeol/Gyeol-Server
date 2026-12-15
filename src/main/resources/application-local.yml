@@ -45,3 +45,11 @@ management:
   endpoint:
     health:
       show-details: always
+
+# 부하 테스트(k6)가 /api/token/{userId} 로 토큰을 받는다. 로컬에서만 켠다.
+auth:
+  dev-token:
+    enabled: true
+  # docker-compose 의 Redis 로 로그아웃 즉시 무효화를 켠다
+  logout-blacklist:
+    enabled: ${AUTH_LOGOUT_BLACKLIST_ENABLED:true}

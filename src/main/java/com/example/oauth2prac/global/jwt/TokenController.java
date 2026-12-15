@@ -19,16 +19,7 @@ import org.springframework.web.bind.annotation.*;
 public class TokenController {
     private final JwtTokenProvider jwtTokenProvider;
     private final UserRepository userRepository;
-
-    // 개발용 토큰 발급
-    // @Deprecated
-    @Operation(summary = "개발용 토큰 발급(access)")
-    @GetMapping("/{userId}")
-    public String generateToken(@PathVariable Long userId){
-        User user = userRepository.findById(userId).orElseThrow();
-        String accessToken=jwtTokenProvider.createToken(user.getId().toString(),user.getRoleKey());
-        return accessToken;
-    }
+    private final TokenBlacklist tokenBlacklist;
 
     // 토큰 재발급
     @Operation(summary = "토큰 재발급(access)")
@@ -53,6 +44,13 @@ public class TokenController {
                     .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
             user.updateRefreshToken(null);
             userRepository.save(user);
+
+            // 지금 쓰던 access 토큰도 즉시 무효화 (남은 유효 시간 동안 블랙리스트에 보관)
+            String accessToken = TokenResolver.resolve(request);
+            if (accessToken != null) {
+                jwtTokenProvider.getExpiration(accessToken)
+                        .ifPresent(expiresAt -> tokenBlacklist.revoke(accessToken, expiresAt));
+            }
             
             // accessToken 쿠키 삭제
             Cookie cookie = new Cookie("accessToken", null);
