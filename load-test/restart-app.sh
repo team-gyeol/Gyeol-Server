@@ -12,7 +12,7 @@ JAR="${ROOT}/build/libs/Oauth2Prac-1.0.0.jar"
 
 echo "▶ 기존 프로세스 종료"
 pkill -f "Oauth2Prac-1.0.0.jar" 2>/dev/null || true
-while curl -sf http://localhost:8080/actuator/health >/dev/null 2>&1; do sleep 1; done
+while curl -sf -m 3 http://localhost:8080/actuator/health >/dev/null 2>&1; do sleep 1; done
 
 if [ -z "${SKIP_BUILD:-}" ]; then
   echo "▶ 빌드"
@@ -25,12 +25,18 @@ nohup java -XX:+UseG1GC ${JAVA_OPTS:-} \
   -jar "${JAR}" --spring.profiles.active="${SPRING_PROFILE:-local}" \
   > "${LOG}" 2>&1 &
 
-until curl -sf http://localhost:8080/actuator/health >/dev/null 2>&1; do
-  sleep 2
+# 최대 3분 기다린다. 응답 없는 앱(예: 스레드 고갈)에 걸려도 무한정 멈추지 않도록 요청마다 3초 제한.
+ready=""
+for _ in $(seq 1 60); do
+  if curl -sf -m 3 http://localhost:8080/actuator/health >/dev/null 2>&1; then ready=1; break; fi
   if ! pgrep -f "Oauth2Prac-1.0.0.jar" >/dev/null; then
     echo "기동 실패. 로그:"; tail -30 "${LOG}"; exit 1
   fi
+  sleep 2
 done
+if [ -z "${ready}" ]; then
+  echo "기동 후 health 응답 없음 (3분). 로그:"; tail -30 "${LOG}"; exit 1
+fi
 
 grep -m1 "커넥션 풀" "${LOG}" || true
 echo "✔ 기동 완료 (로그: ${LOG})"

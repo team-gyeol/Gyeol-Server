@@ -63,12 +63,16 @@ METRICS_TSV="${OUT}/${SCENARIO}.metrics.tsv"
 # ml_cb: ML 서킷 브레이커 상태(closed/open/half_open, 보호 장치가 없는 버전이면 빈 값)
 # gcs_bh_free: GCS 업로드 벌크헤드의 남은 자리 수
 # ml_calls: 실제로 ML 서버로 나간 호출 누적 수(완료 기준). 회로가 열려 거절된 요청은 세지 않는다.
-printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\thikari_pending\thikari_max\theap_used_mb\tinflight\tplatform_threads\tml_cb\tgcs_bh_free\tml_calls\n' > "${METRICS_TSV}"
+# kafka_lag: 워커(컨슈머)들의 미처리 메시지 수 합 (컨슈머별 records-lag-max 의 합, 근사치)
+# jobs_pending / jobs_processing: 비동기 분석 작업 중 대기/처리 중인 수 (DB 기준, 사용자가 기다리는 작업 수)
+printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\thikari_pending\thikari_max\theap_used_mb\tinflight\tplatform_threads\tml_cb\tgcs_bh_free\tml_calls\tkafka_lag\tjobs_pending\tjobs_processing\n' > "${METRICS_TSV}"
 (
   while true; do
     snap=$(curl -s --max-time 3 "${APP_URL}/actuator/prometheus" || true)
     val() { echo "$snap" | grep -E "^$1" | head -1 | awk '{print $NF}'; }
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    jobs=$(docker exec gyeol-mysql mysql -ugyeol -pgyeol gyeol -N -e \
+      "select coalesce(sum(status='PENDING'),0), coalesce(sum(status='PROCESSING'),0) from analysis_job" 2>/dev/null || true)
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
       "$(date +%H:%M:%S)" \
       "$(val 'tomcat_threads_busy_threads')" \
       "$(val 'reactor_netty_connection_provider_active_connections')" \
@@ -83,6 +87,9 @@ printf 'ts\ttomcat_busy\tnetty_active\tnetty_pending\tnetty_max\thikari_active\t
       "$(echo "$snap" | grep '^resilience4j_circuitbreaker_state{.*name="ml"' | awk '$NF==1' | sed -E 's/.*state="([a-z_]+)".*/\1/' | head -1)" \
       "$(val 'resilience4j_bulkhead_available_concurrent_calls')" \
       "$(echo "$snap" | grep '^ml_segmentation_seconds_count' | awk '{s+=$NF} END {printf "%.0f", s}')" \
+      "$(echo "$snap" | grep '^kafka_consumer_fetch_manager_records_lag_max' | awk '$NF!="NaN"{s+=$NF} END {printf "%.0f", s}')" \
+      "$(echo "$jobs" | awk '{print $1}')" \
+      "$(echo "$jobs" | awk '{print $2}')" \
       >> "${METRICS_TSV}"
     sleep "${SAMPLE_INTERVAL:-10}"
   done
