@@ -1,0 +1,40 @@
+6m8s        Normal    SuccessfulCreate               replicaset/gyeol-worker-64d596684f              Created pod: gyeol-worker-64d596684f-zgrmj
+6m8s        Normal    Scheduled                      pod/gyeol-worker-64d596684f-98hr4               Successfully assigned gyeol/gyeol-worker-64d596684f-98hr4 to gyeol-control-plane
+6m7s        Normal    Pulled                         pod/gyeol-worker-64d596684f-zgrmj               Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+6m7s        Normal    Started                        pod/gyeol-worker-64d596684f-98hr4               Container started
+6m7s        Normal    Created                        pod/gyeol-worker-64d596684f-zgrmj               Container created
+6m7s        Normal    Started                        pod/gyeol-worker-64d596684f-zgrmj               Container started
+6m7s        Normal    Pulled                         pod/gyeol-worker-64d596684f-98hr4               Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+6m7s        Normal    Created                        pod/gyeol-worker-64d596684f-98hr4               Container created
+5m57s       Normal    SuccessfulRescale              horizontalpodautoscaler/gyeol-api               New size: 3; reason: cpu resource utilization (percentage of request) above target
+5m57s       Normal    SuccessfulCreate               replicaset/gyeol-api-797cc9568c                 Created pod: gyeol-api-797cc9568c-h9t4f
+5m57s       Normal    Scheduled                      pod/gyeol-api-797cc9568c-h9t4f                  Successfully assigned gyeol/gyeol-api-797cc9568c-h9t4f to gyeol-control-plane
+5m56s       Normal    Started                        pod/gyeol-api-797cc9568c-h9t4f                  Container started
+5m56s       Normal    Created                        pod/gyeol-api-797cc9568c-h9t4f                  Container created
+5m56s       Normal    Pulled                         pod/gyeol-api-797cc9568c-h9t4f                  Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+5m32s       Warning   Unhealthy                      pod/gyeol-api-797cc9568c-nxwmj                  Readiness probe failed: Get "http://10.244.0.69:8080/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m30s       Warning   Unhealthy                      pod/gyeol-api-797cc9568c-w656p                  Readiness probe failed: Get "http://10.244.0.70:8080/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m28s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-d8h26               Startup probe failed: Get "http://10.244.0.71:8080/actuator/health/liveness": dial tcp 10.244.0.71:8080: connect: connection refused
+5m22s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-d8h26               Startup probe failed: Get "http://10.244.0.71:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m48s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-zgrmj               Startup probe failed: Get "http://10.244.0.72:8080/actuator/health/liveness": dial tcp 10.244.0.72:8080: connect: connection refused
+4m48s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-98hr4               Startup probe failed: Get "http://10.244.0.73:8080/actuator/health/liveness": dial tcp 10.244.0.73:8080: connect: connection refused
+4m42s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-98hr4               Startup probe failed: Get "http://10.244.0.73:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m42s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-zgrmj               Startup probe failed: Get "http://10.244.0.72:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m42s       Warning   Unhealthy                      pod/gyeol-api-797cc9568c-h9t4f                  Startup probe failed: Get "http://10.244.0.74:8080/actuator/health/liveness": dial tcp 10.244.0.74:8080: connect: connection refused
+3m37s       Normal    ScalingReplicaSet              deployment/gyeol-worker                         Scaled down replica set gyeol-worker-64d596684f from 4 to 3
+3m37s       Normal    Killing                        pod/gyeol-worker-64d596684f-98hr4               Stopping container app
+3m37s       Normal    SuccessfulRescale              horizontalpodautoscaler/keda-hpa-gyeol-worker   New size: 3; reason: All metrics below target
+3m37s       Normal    SuccessfulDelete               replicaset/gyeol-worker-64d596684f              Deleted pod: gyeol-worker-64d596684f-98hr4
+3m7s        Normal    SuccessfulDelete               replicaset/gyeol-worker-64d596684f              Deleted pod: gyeol-worker-64d596684f-zgrmj
+3m7s        Normal    SuccessfulRescale              horizontalpodautoscaler/keda-hpa-gyeol-worker   New size: 2; reason: All metrics below target
+3m7s        Normal    ScalingReplicaSet              deployment/gyeol-worker                         Scaled down replica set gyeol-worker-64d596684f from 3 to 2
+3m7s        Normal    Killing                        pod/gyeol-worker-64d596684f-zgrmj               Stopping container app
+2m37s       Normal    SuccessfulDelete               replicaset/gyeol-worker-64d596684f              Deleted pod: gyeol-worker-64d596684f-d8h26
+2m37s       Normal    ScalingReplicaSet              deployment/gyeol-worker                         Scaled down replica set gyeol-worker-64d596684f from 2 to 1
+2m37s       Normal    Killing                        pod/gyeol-worker-64d596684f-d8h26               Stopping container app
+2m37s       Normal    SuccessfulRescale              horizontalpodautoscaler/keda-hpa-gyeol-worker   New size: 1; reason: All metrics below target
+11s         Normal    Killing                        pod/gyeol-api-797cc9568c-h9t4f                  Stopping container app
+11s         Normal    ScalingReplicaSet              deployment/gyeol-api                            (combined from similar events): Scaled down replica set gyeol-api-797cc9568c from 3 to 2
+11s         Normal    SuccessfulRescale              horizontalpodautoscaler/gyeol-api               New size: 2; reason: All metrics below target
+11s         Normal    SuccessfulDelete               replicaset/gyeol-api-797cc9568c                 Deleted pod: gyeol-api-797cc9568c-h9t4f
+6s          Warning   Unhealthy                      pod/gyeol-api-797cc9568c-h9t4f                  Readiness probe failed: HTTP probe failed with statuscode: 503

@@ -1,0 +1,40 @@
+5m5s        Normal    SuccessfulDelete        replicaset/gyeol-api-846d5d849d                 Deleted pod: gyeol-api-846d5d849d-2h2nn
+5m5s        Normal    Pulled                  pod/gyeol-api-77984998c7-xtqhv                  Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+5m5s        Normal    Killing                 pod/gyeol-api-846d5d849d-2h2nn                  Stopping container app
+5m5s        Normal    Scheduled               pod/gyeol-api-77984998c7-xtqhv                  Successfully assigned gyeol/gyeol-api-77984998c7-xtqhv to gyeol-control-plane
+5m5s        Normal    SuccessfulCreate        replicaset/gyeol-api-77984998c7                 Created pod: gyeol-api-77984998c7-xtqhv
+4m35s       Warning   Unhealthy               pod/gyeol-api-77984998c7-xtqhv                  Startup probe failed: Get "http://10.244.0.65:8080/actuator/health/liveness": dial tcp 10.244.0.65:8080: connect: connection refused
+4m29s       Normal    SuccessfulDelete        replicaset/gyeol-api-846d5d849d                 Deleted pod: gyeol-api-846d5d849d-2dlql
+4m29s       Normal    Killing                 pod/gyeol-api-846d5d849d-2dlql                  Stopping container app
+3m29s       Normal    Created                 pod/gyeol-worker-64d596684f-gl55l               Container created
+3m29s       Normal    Created                 pod/gyeol-worker-64d596684f-6dmcz               Container created
+3m29s       Normal    SuccessfulCreate        replicaset/gyeol-worker-64d596684f              Created pod: gyeol-worker-64d596684f-6dmcz
+3m29s       Normal    Scheduled               pod/gyeol-worker-64d596684f-rtrxp               Successfully assigned gyeol/gyeol-worker-64d596684f-rtrxp to gyeol-control-plane
+3m29s       Normal    Pulled                  pod/gyeol-worker-64d596684f-rtrxp               Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+3m29s       Normal    Created                 pod/gyeol-worker-64d596684f-rtrxp               Container created
+3m29s       Normal    Started                 pod/gyeol-worker-64d596684f-rtrxp               Container started
+3m29s       Normal    Started                 pod/gyeol-worker-64d596684f-gl55l               Container started
+3m29s       Normal    SuccessfulCreate        replicaset/gyeol-worker-64d596684f              Created pod: gyeol-worker-64d596684f-rtrxp
+3m29s       Normal    ScalingReplicaSet       deployment/gyeol-worker                         Scaled up replica set gyeol-worker-64d596684f from 1 to 4
+3m29s       Normal    Pulled                  pod/gyeol-worker-64d596684f-6dmcz               Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+3m29s       Normal    Started                 pod/gyeol-worker-64d596684f-6dmcz               Container started
+3m29s       Normal    Scheduled               pod/gyeol-worker-64d596684f-6dmcz               Successfully assigned gyeol/gyeol-worker-64d596684f-6dmcz to gyeol-control-plane
+3m29s       Normal    Pulled                  pod/gyeol-worker-64d596684f-gl55l               Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+3m29s       Normal    SuccessfulCreate        replicaset/gyeol-worker-64d596684f              Created pod: gyeol-worker-64d596684f-gl55l
+3m29s       Normal    Scheduled               pod/gyeol-worker-64d596684f-gl55l               Successfully assigned gyeol/gyeol-worker-64d596684f-gl55l to gyeol-control-plane
+2m34s       Warning   Unhealthy               pod/gyeol-worker-64d596684f-rtrxp               Startup probe failed: Get "http://10.244.0.67:8080/actuator/health/liveness": dial tcp 10.244.0.67:8080: connect: connection refused
+2m34s       Warning   Unhealthy               pod/gyeol-worker-64d596684f-6dmcz               Startup probe failed: Get "http://10.244.0.68:8080/actuator/health/liveness": dial tcp 10.244.0.68:8080: connect: connection refused
+2m34s       Warning   Unhealthy               pod/gyeol-worker-64d596684f-gl55l               Startup probe failed: Get "http://10.244.0.66:8080/actuator/health/liveness": dial tcp 10.244.0.66:8080: connect: connection refused
+2m28s       Warning   Unhealthy               pod/gyeol-worker-64d596684f-rtrxp               Startup probe failed: Get "http://10.244.0.67:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m28s       Warning   Unhealthy               pod/gyeol-worker-64d596684f-gl55l               Startup probe failed: Get "http://10.244.0.66:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m28s       Warning   Unhealthy               pod/gyeol-worker-64d596684f-6dmcz               Startup probe failed: Get "http://10.244.0.68:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+113s        Normal    Pulled                  pod/gyeol-worker-64d596684f-t89bn               Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+113s        Normal    Created                 pod/gyeol-worker-64d596684f-t89bn               Container created
+112s        Normal    Started                 pod/gyeol-worker-64d596684f-t89bn               Container started
+87s         Warning   Unhealthy               pod/gyeol-api-77984998c7-xzcpx                  Liveness probe failed: Get "http://10.244.0.64:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+84s         Warning   Unhealthy               pod/gyeol-api-77984998c7-xzcpx                  Readiness probe failed: Get "http://10.244.0.64:8080/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+74s         Warning   Unhealthy               pod/gyeol-api-77984998c7-7krhv                  Liveness probe failed: Get "http://10.244.0.63:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+72s         Warning   Unhealthy               pod/gyeol-api-77984998c7-xtqhv                  Liveness probe failed: Get "http://10.244.0.65:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+68s         Warning   Unhealthy               pod/gyeol-api-77984998c7-xtqhv                  Readiness probe failed: Get "http://10.244.0.65:8080/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+67s         Warning   Unhealthy               pod/gyeol-api-77984998c7-7krhv                  Readiness probe failed: Get "http://10.244.0.63:8080/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+33s         Warning   Unhealthy               pod/gyeol-worker-64d596684f-t89bn               Startup probe failed: Get "http://10.244.0.58:8080/actuator/health/liveness": dial tcp 10.244.0.58:8080: connect: connection refused

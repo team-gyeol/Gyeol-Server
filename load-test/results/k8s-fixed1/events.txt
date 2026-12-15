@@ -1,0 +1,40 @@
+6m50s       Warning   Unhealthy                      pod/gyeol-api-c88f8d67c-bv6sc                   Startup probe failed: Get "http://10.244.0.57:8080/actuator/health/liveness": dial tcp 10.244.0.57:8080: connect: connection refused
+6m50s       Warning   Unhealthy                      pod/gyeol-worker-64d596684f-t89bn               Startup probe failed: Get "http://10.244.0.58:8080/actuator/health/liveness": dial tcp 10.244.0.58:8080: connect: connection refused
+6m45s       Normal    SuccessfulDelete               replicaset/gyeol-api-69cf7f9494                 Deleted pod: gyeol-api-69cf7f9494-mrlm4
+6m45s       Normal    Scheduled                      pod/gyeol-api-c88f8d67c-rdqd8                   Successfully assigned gyeol/gyeol-api-c88f8d67c-rdqd8 to gyeol-control-plane
+6m45s       Normal    SuccessfulDelete               replicaset/gyeol-worker-6b86c46878              Deleted pod: gyeol-worker-6b86c46878-9vxzx
+6m45s       Normal    Killing                        pod/gyeol-api-69cf7f9494-mrlm4                  Stopping container app
+6m45s       Normal    Killing                        pod/gyeol-worker-6b86c46878-9vxzx               Stopping container app
+6m45s       Normal    SuccessfulCreate               replicaset/gyeol-api-c88f8d67c                  Created pod: gyeol-api-c88f8d67c-rdqd8
+6m45s       Normal    ScalingReplicaSet              deployment/gyeol-worker                         Scaled down replica set gyeol-worker-6b86c46878 from 1 to 0
+6m44s       Normal    Created                        pod/gyeol-api-c88f8d67c-rdqd8                   Container created
+6m44s       Normal    Pulled                         pod/gyeol-api-c88f8d67c-rdqd8                   Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+6m44s       Normal    Started                        pod/gyeol-api-c88f8d67c-rdqd8                   Container started
+6m14s       Warning   Unhealthy                      pod/gyeol-api-c88f8d67c-rdqd8                   Startup probe failed: Get "http://10.244.0.59:8080/actuator/health/liveness": dial tcp 10.244.0.59:8080: connect: connection refused
+6m9s        Normal    ScalingReplicaSet              deployment/gyeol-api                            (combined from similar events): Scaled down replica set gyeol-api-69cf7f9494 from 1 to 0
+6m9s        Normal    SuccessfulDelete               replicaset/gyeol-api-69cf7f9494                 Deleted pod: gyeol-api-69cf7f9494-x4wcv
+6m9s        Normal    Killing                        pod/gyeol-api-69cf7f9494-x4wcv                  Stopping container app
+6m5s        Normal    Scheduled                      pod/gyeol-api-846d5d849d-z5zjf                  Successfully assigned gyeol/gyeol-api-846d5d849d-z5zjf to gyeol-control-plane
+6m5s        Normal    SuccessfulCreate               replicaset/gyeol-api-846d5d849d                 Created pod: gyeol-api-846d5d849d-z5zjf
+6m5s        Normal    Started                        pod/gyeol-api-846d5d849d-z5zjf                  Container started
+6m5s        Normal    Created                        pod/gyeol-api-846d5d849d-z5zjf                  Container created
+6m5s        Normal    Pulled                         pod/gyeol-api-846d5d849d-z5zjf                  Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+5m40s       Warning   Unhealthy                      pod/gyeol-api-846d5d849d-z5zjf                  Startup probe failed: Get "http://10.244.0.60:8080/actuator/health/liveness": dial tcp 10.244.0.60:8080: connect: connection refused
+5m35s       Normal    SuccessfulDelete               replicaset/gyeol-api-c88f8d67c                  Deleted pod: gyeol-api-c88f8d67c-rdqd8
+5m35s       Normal    Killing                        pod/gyeol-api-c88f8d67c-rdqd8                   Stopping container app
+5m35s       Normal    SuccessfulCreate               replicaset/gyeol-api-846d5d849d                 Created pod: gyeol-api-846d5d849d-2h2nn
+5m35s       Normal    Scheduled                      pod/gyeol-api-846d5d849d-2h2nn                  Successfully assigned gyeol/gyeol-api-846d5d849d-2h2nn to gyeol-control-plane
+5m34s       Normal    Started                        pod/gyeol-api-846d5d849d-2h2nn                  Container started
+5m34s       Normal    Pulled                         pod/gyeol-api-846d5d849d-2h2nn                  Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+5m34s       Normal    Created                        pod/gyeol-api-846d5d849d-2h2nn                  Container created
+5m29s       Warning   Unhealthy                      pod/gyeol-api-c88f8d67c-rdqd8                   Readiness probe failed: Get "http://10.244.0.59:8080/actuator/health/readiness": dial tcp 10.244.0.59:8080: connect: connection refused
+5m4s        Warning   Unhealthy                      pod/gyeol-api-846d5d849d-2h2nn                  Startup probe failed: Get "http://10.244.0.61:8080/actuator/health/liveness": dial tcp 10.244.0.61:8080: connect: connection refused
+4m59s       Normal    SuccessfulDelete               replicaset/gyeol-api-c88f8d67c                  Deleted pod: gyeol-api-c88f8d67c-bv6sc
+4m59s       Normal    Killing                        pod/gyeol-api-c88f8d67c-bv6sc                   Stopping container app
+4m33s       Normal    SuccessfulCreate               replicaset/gyeol-api-846d5d849d                 Created pod: gyeol-api-846d5d849d-2dlql
+4m33s       Normal    Pulled                         pod/gyeol-api-846d5d849d-2dlql                  Container image "gyeol-backend:k8s" already present on machine and can be accessed by the pod
+4m33s       Normal    Scheduled                      pod/gyeol-api-846d5d849d-2dlql                  Successfully assigned gyeol/gyeol-api-846d5d849d-2dlql to gyeol-control-plane
+4m33s       Normal    SuccessfulRescale              horizontalpodautoscaler/gyeol-api               New size: 3; reason: cpu resource utilization (percentage of request) above target
+4m33s       Normal    Created                        pod/gyeol-api-846d5d849d-2dlql                  Container created
+4m33s       Normal    Started                        pod/gyeol-api-846d5d849d-2dlql                  Container started
+4m3s        Warning   Unhealthy                      pod/gyeol-api-846d5d849d-2dlql                  Startup probe failed: Get "http://10.244.0.62:8080/actuator/health/liveness": dial tcp 10.244.0.62:8080: connect: connection refused
