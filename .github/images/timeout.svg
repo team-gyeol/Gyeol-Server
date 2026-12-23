@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="342" viewBox="0 0 880 342" role="img" aria-label="타임아웃 정책. 연결은 10초, 응답은 60초로 나눠 연결 실패는 빨리 포기하고 무거운 추론은 기다린다.">
+<title>타임아웃 정책. 연결은 10초, 응답은 60초로 나눠 연결 실패는 빨리 포기하고 무거운 추론은 기다린다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="340.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="340.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">TIMEOUT POLICY</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">연결 실패와 응답 지연은 다르게 다룬다</text>
+<text x="36" y="134" font-size="15.5" font-weight="700" fill="#0F172A">연결 (Connect)</text>
+<text x="36" y="156" font-size="13" font-weight="500" fill="#475569">상대 서버가 살아 있는가</text>
+<rect x="236" y="118" width="97.3333" height="34" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="284.667" y="140.5" font-size="14" font-weight="800" fill="#DC2626" text-anchor="middle">10초</text>
+<text x="347.333" y="133" font-size="14" font-weight="700" fill="#0F172A">넘으면 서버 장애로 보고 바로 실패 처리</text>
+<text x="347.333" y="153" font-size="12.5" font-weight="500" fill="#475569">빨리 포기해야 다른 요청이 묶이지 않음</text>
+<text x="36" y="214" font-size="15.5" font-weight="700" fill="#0F172A">응답 (Response)</text>
+<text x="36" y="236" font-size="13" font-weight="500" fill="#475569">무거운 추론을 기다리는가</text>
+<rect x="236" y="198" width="584" height="34" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="252" y="220.5" font-size="14" font-weight="700" fill="#1E3A8A">60초 · 응답 지연은 정상적인 추론일 수 있어 기다림</text>
+<line x1="236" y1="258" x2="820" y2="258" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="236" y1="254" x2="236" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="236" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">0초</text>
+<line x1="333.333" y1="254" x2="333.333" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="333.333" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">10초</text>
+<line x1="430.667" y1="254" x2="430.667" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="430.667" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">20초</text>
+<line x1="528" y1="254" x2="528" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="528" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">30초</text>
+<line x1="625.333" y1="254" x2="625.333" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="625.333" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">40초</text>
+<line x1="722.667" y1="254" x2="722.667" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="722.667" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">50초</text>
+<line x1="820" y1="254" x2="820" y2="262" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="820" y="280" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle">60초</text>
+<rect x="36" y="298" width="467.708" height="28" rx="14.0" fill="#EEF2FF"/>
+<text x="269.854" y="316.68" font-size="13" font-weight="600" fill="#1E3A8A" text-anchor="middle">기다리는 동안 요청이 쌓이는 문제는 Virtual Thread와 서킷 브레이커로 따로 해결</text>
+</svg>

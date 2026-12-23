@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="736" viewBox="0 0 880 736" role="img" aria-label="시스템 구조. Spring Boot API와 FastAPI AI 서버를 분리하고 GCS에 이미지를 저장하며, 서버 사이에는 URL만 전달한다. AI 서버 호출은 서킷 브레이커로 보호하고, Kafka 비동기 분석은 선택 기능이다.">
+<title>시스템 구조. Spring Boot API와 FastAPI AI 서버를 분리하고 GCS에 이미지를 저장하며, 서버 사이에는 URL만 전달한다. AI 서버 호출은 서킷 브레이커로 보호하고, Kafka 비동기 분석은 선택 기능이다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="734.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="734.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">ARCHITECTURE</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">AI 추론과 일반 API를 분리하고 장애를 격리한 구조</text>
+<rect x="653.644" y="52" width="190.356" height="28" rx="14.0" fill="#EFF6FF"/>
+<text x="748.822" y="70.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">AI 서버가 느려져도 조회는 정상</text>
+<rect x="36" y="139" width="124" height="100" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="98" y="176" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">현장 사용자</text>
+<text x="98" y="198" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">사진 업로드</text>
+<text x="98" y="218" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">최대 10장</text>
+<rect x="236" y="116" width="256" height="146" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="252" y="130" width="129.83" height="22" rx="11.0" fill="#FFFFFF"/>
+<text x="316.915" y="145.14" font-size="11.5" font-weight="700" fill="#2563EB" text-anchor="middle">메인 API · Cloud Run</text>
+<text x="252" y="178" font-size="16.5" font-weight="700" fill="#1E3A8A">Spring Boot 3.5 · Java 21</text>
+<text x="252" y="200" font-size="13.5" font-weight="500" fill="#475569">카카오 로그인 · JWT · 조회 · 저장</text>
+<text x="252" y="220" font-size="13.5" font-weight="700" fill="#2563EB">Virtual Thread · 서킷 브레이커</text>
+<text x="252" y="240" font-size="13.5" font-weight="500" fill="#475569">한 요청에서 동시 추론 3장</text>
+<rect x="612" y="116" width="232" height="146" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="628" y="130" width="122.585" height="22" rx="11.0" fill="#EFF6FF"/>
+<text x="689.292" y="145.14" font-size="11.5" font-weight="700" fill="#2563EB" text-anchor="middle">AI 서버 · Cloud Run</text>
+<text x="628" y="178" font-size="16.5" font-weight="700" fill="#0F172A">FastAPI</text>
+<text x="628" y="200" font-size="13.5" font-weight="500" fill="#475569">Mask R-CNN 추론</text>
+<text x="628" y="220" font-size="13.5" font-weight="500" fill="#475569">부품 4종 판독</text>
+<path d="M162,189 L234,189" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="176" cy="171" r="8.5" fill="#2563EB"/>
+<text x="176" y="175" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="189.5" y="175.5" font-size="12.5" font-weight="700" fill="#2563EB">업로드</text>
+<path d="M494,166 L610,166" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="513" cy="148" r="8.5" fill="#2563EB"/>
+<text x="513" y="152" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="526.5" y="152.5" font-size="12.5" font-weight="700" fill="#2563EB">URL만 전달</text>
+<rect x="509.914" y="180" width="84.171" height="22" rx="11.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1"/>
+<text x="552" y="195.14" font-size="11.5" font-weight="700" fill="#2563EB" text-anchor="middle">서킷 브레이커</text>
+<path d="M610,216 L494,216" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<circle cx="518" cy="235" r="8.5" fill="#475569"/>
+<text x="518" y="239" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="531.5" y="239.5" font-size="12.5" font-weight="700" fill="#475569">판독 결과</text>
+<rect x="482.119" y="270" width="139.762" height="24" rx="12.0" fill="#EEF2FF"/>
+<text x="552" y="286.5" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">연결 10초 · 응답 60초</text>
+<rect x="236" y="366" width="120" height="80" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="296" y="402" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">Cloud SQL</text>
+<text x="296" y="423" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">MySQL</text>
+<rect x="400" y="366" width="444" height="80" rx="14" fill="#EEF2FF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="416" y="402" font-size="16.5" font-weight="700" fill="#0F172A">GCS · 공용 이미지 저장소</text>
+<text x="416" y="423" font-size="13.5" font-weight="500" fill="#475569">원본을 먼저 저장하고, 서버 사이에는 URL만 주고받음</text>
+<path d="M296,264 L296,364" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<circle cx="219" cy="318" r="8.5" fill="#475569"/>
+<text x="219" y="322" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="232.5" y="322.5" font-size="12.5" font-weight="700" fill="#475569">결과 저장</text>
+<path d="M452,264 L452,364" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="471" cy="318" r="8.5" fill="#2563EB"/>
+<text x="471" y="322" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="484.5" y="322.5" font-size="12.5" font-weight="700" fill="#2563EB">원본 저장</text>
+<path d="M728,364 L728,264" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)" marker-start="url(#ah0)"/>
+<circle cx="586" cy="318" r="8.5" fill="#2563EB"/>
+<text x="586" y="322" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="599.5" y="322.5" font-size="12.5" font-weight="700" fill="#2563EB">원본 읽기 · 결과 저장</text>
+<rect x="36" y="476" width="808" height="120" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="58" y="505" font-size="13" font-weight="700" fill="#2563EB">선택 기능 (기본 꺼짐)</text>
+<text x="822" y="505" font-size="12.5" font-weight="600" fill="#475569" text-anchor="end">로그아웃한 토큰 무효화 · Redis</text>
+<rect x="58" y="521" width="142.676" height="30" rx="15.0" fill="#EFF6FF"/>
+<text x="129.338" y="540.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">접수 API · 202 응답</text>
+<path d="M206.676,536 L230.676,536" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="236.676" y="521" width="132.753" height="30" rx="15.0" fill="#EFF6FF"/>
+<text x="303.052" y="540.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">Kafka 작업 대기열</text>
+<path d="M375.429,536 L399.429,536" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="405.429" y="521" width="81.0145" height="30" rx="15.0" fill="#EFF6FF"/>
+<text x="445.936" y="540.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">분석 워커</text>
+<path d="M492.443,536 L516.443,536" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="522.443" y="521" width="162.662" height="30" rx="15.0" fill="#EFF6FF"/>
+<text x="603.775" y="540.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">AI 서버 호출 · 결과 저장</text>
+<text x="58" y="578" font-size="12.5" font-weight="500" fill="#475569">비동기 분석: 바로 접수하고 결과는 작업 번호로 조회 · 쌓인 작업 수에 따라 워커 1~4개 (Kubernetes · KEDA, 로컬 실습)</text>
+<rect x="36" y="612" width="808" height="96" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="58" y="642" font-size="13" font-weight="700" fill="#2563EB">관측 · 테스트</text>
+<rect x="58" y="658" width="168.333" height="30" rx="15.0" fill="#F1F5F9"/>
+<text x="142.166" y="677.86" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">Actuator · Micrometer</text>
+<path d="M232.333,673 L256.332,673" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="262.332" y="658" width="104.687" height="30" rx="15.0" fill="#F1F5F9"/>
+<text x="314.676" y="677.86" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">Prometheus</text>
+<path d="M373.019,673 L397.019,673" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="403.019" y="658" width="77.4708" height="30" rx="15.0" fill="#F1F5F9"/>
+<text x="441.755" y="677.86" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">Grafana</text>
+<rect x="700.161" y="658" width="121.839" height="30" rx="15.0" fill="#EFF6FF"/>
+<text x="761.081" y="677.86" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">Testcontainers</text>
+<rect x="553.581" y="658" width="136.581" height="30" rx="15.0" fill="#EFF6FF"/>
+<text x="621.871" y="677.86" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">k6 부하 · 장애 재현</text>
+</svg>

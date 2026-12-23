@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="372" viewBox="0 0 880 372" role="img" aria-label="튜닝 전후 비교. 처리량 17.0에서 23.9 RPS로 40.5% 증가, 응답 시간 중앙값 2.62초에서 1.75초로 33.2% 감소, DB 저장 단계 102ms에서 9ms로 91.2% 감소.">
+<title>튜닝 전후 비교. 처리량 17.0에서 23.9 RPS로 40.5% 증가, 응답 시간 중앙값 2.62초에서 1.75초로 33.2% 감소, DB 저장 단계 102ms에서 9ms로 91.2% 감소.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="370.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="370.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">RESULT</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">튜닝 전후 비교 · k6 가상 사용자 50명</text>
+<rect x="612" y="34" width="12" height="12" rx="3" fill="#CBD5E1"/>
+<text x="630" y="45" font-size="12.5" font-weight="600" fill="#475569">튜닝 전</text>
+<rect x="690" y="34" width="12" height="12" rx="3" fill="#2563EB"/>
+<text x="708" y="45" font-size="12.5" font-weight="600" fill="#475569">튜닝 후</text>
+<text x="36" y="130" font-size="15" font-weight="700" fill="#0F172A">처리량</text>
+<text x="36" y="151" font-size="12.5" font-weight="500" fill="#64748B">높을수록 좋음</text>
+<path d="M236,116 h302.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-302.0 z" fill="#CBD5E1"/>
+<text x="549.958" y="130" font-size="12.5" font-weight="600" fill="#475569">17.0 RPS</text>
+<path d="M236,140 h426.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-426.0 z" fill="#2563EB"/>
+<text x="674" y="154" font-size="12.5" font-weight="700" fill="#0F172A">23.9 RPS</text>
+<rect x="757.067" y="121" width="85.865" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="800" y="142.4" font-size="15" font-weight="800" fill="#047857" text-anchor="middle">+40.5%</text>
+<text x="36" y="202" font-size="15" font-weight="700" fill="#0F172A">응답 시간 중앙값</text>
+<text x="36" y="223" font-size="12.5" font-weight="500" fill="#64748B">낮을수록 좋음</text>
+<path d="M236,188 h426.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-426.0 z" fill="#CBD5E1"/>
+<text x="674" y="202" font-size="12.5" font-weight="600" fill="#475569">2.62초</text>
+<path d="M236,212 h283.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-283.2 z" fill="#2563EB"/>
+<text x="531.214" y="226" font-size="12.5" font-weight="700" fill="#0F172A">1.75초</text>
+<rect x="755.414" y="193" width="89.1725" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="800" y="214.4" font-size="15" font-weight="800" fill="#047857" text-anchor="middle">−33.2%</text>
+<text x="36" y="274" font-size="15" font-weight="700" fill="#0F172A">DB 저장 단계</text>
+<text x="36" y="295" font-size="12.5" font-weight="500" fill="#64748B">낮을수록 좋음</text>
+<path d="M236,260 h426.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-426.0 z" fill="#CBD5E1"/>
+<text x="674" y="274" font-size="12.5" font-weight="600" fill="#475569">102ms</text>
+<path d="M236,284 h33.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-33.9 z" fill="#2563EB"/>
+<text x="281.941" y="298" font-size="12.5" font-weight="700" fill="#0F172A">9ms</text>
+<rect x="756.28" y="265" width="87.44" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="800" y="286.4" font-size="15" font-weight="800" fill="#047857" text-anchor="middle">−91.2%</text>
+<text x="36" y="344" font-size="12.5" font-weight="500" fill="#64748B">2026년 8월 같은 조건에서 비교 · AI 서버 응답은 0.8초로 고정 · 맥북 1대에서 측정</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" role="img" aria-label="1분간 몰린 작업을 비우는 데 걸린 시간. 몰림이 끝난 뒤 워커 1개 고정은 141초, KEDA 자동 확장은 82초, 워커 4개 고정은 31초 걸렸다.">
+<title>1분간 몰린 작업을 비우는 데 걸린 시간. 몰림이 끝난 뒤 워커 1개 고정은 141초, KEDA 자동 확장은 82초, 워커 4개 고정은 31초 걸렸다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="558.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="558.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">AUTOSCALING</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">1분간 몰린 작업을 다 비우는 데 걸린 시간</text>
+<text x="36" y="118" font-size="14.5" font-weight="700" fill="#0F172A">대기 중인 작업 수</text>
+<rect x="92" y="136" width="214.1" height="200" fill="#EEF2FF"/>
+<text x="102" y="173" font-size="12" font-weight="700" fill="#1E3A8A">작업이 몰리는 구간 (약 1분)</text>
+<line x1="92" y1="336" x2="820" y2="336" stroke="#CBD5E1" stroke-width="1"/>
+<text x="84" y="340" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">0</text>
+<line x1="92" y1="274.462" x2="820" y2="274.462" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="278.462" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">200</text>
+<line x1="92" y1="212.923" x2="820" y2="212.923" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="216.923" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">400</text>
+<line x1="92" y1="151.385" x2="820" y2="151.385" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="155.385" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">600</text>
+<path d="M134.8,336.0 L147.0,319.4 L161.3,307.1 L178.4,286.5 L192.7,269.5 L209.8,252.0 L224.1,237.8 L238.4,220.3 L255.5,200.3 L269.8,185.2 L284.1,169.5 L301.2,149.5 L315.5,150.2 L329.7,157.5 L346.9,166.2 L361.1,173.5 L375.4,180.9 L389.7,188.3 L406.8,196.9 L421.1,204.3 L435.4,211.7 L452.5,219.1 L466.8,227.7 L481.1,235.1 L495.3,242.5 L509.6,246.2 L526.7,253.5 L541.0,262.2 L555.3,269.5 L572.4,276.9 L586.7,285.5 L601.0,292.9 L615.2,300.3 L632.4,307.7 L646.6,316.3 L660.9,323.7 L675.2,329.5 L692.3,333.5 L708.7,336.0" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="708.7" cy="336.0" r="5" fill="#94A3B8" stroke="#F8FAFC" stroke-width="2"/>
+<path d="M95.7,336.0 L102.9,329.5 L120.1,318.2 L137.2,315.7 L154.3,318.2 L168.6,307.4 L185.7,304.6 L202.9,291.4 L220.0,292.6 L237.1,287.4 L254.3,265.8 L271.4,266.2 L288.5,271.1 L305.6,255.7 L319.9,276.6 L337.0,295.1 L351.3,311.7 L368.5,325.8 L382.7,333.8 L394.6,336.0" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="394.6" cy="336.0" r="5" fill="#64748B" stroke="#F8FAFC" stroke-width="2"/>
+<path d="M114.7,336.0 L128.4,328.3 L142.6,304.9 L156.9,286.5 L174.1,270.2 L188.3,267.1 L205.5,256.9 L219.7,233.5 L236.9,221.5 L254.0,220.0 L271.1,222.8 L288.2,196.0 L305.4,180.3 L319.7,187.1 L336.8,195.1 L351.1,202.5 L371.0,209.2 L385.3,216.6 L402.4,231.4 L416.7,246.2 L433.8,258.5 L448.1,273.5 L462.4,288.0 L479.5,300.9 L493.8,318.2 L508.1,328.0 L522.4,333.8 L540.2,336.0" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="540.2" cy="336.0" r="5" fill="#2563EB" stroke="#F8FAFC" stroke-width="2"/>
+<text x="404.62" y="308" font-size="13" font-weight="700" fill="#475569">워커 4개</text>
+<text x="404.62" y="327" font-size="16" font-weight="800" fill="#0F172A">31초</text>
+<text x="550.22" y="308" font-size="13" font-weight="700" fill="#2563EB">KEDA</text>
+<text x="550.22" y="327" font-size="16" font-weight="800" fill="#0F172A">82초</text>
+<text x="718.659" y="308" font-size="13" font-weight="700" fill="#475569">워커 1개</text>
+<text x="718.659" y="327" font-size="16" font-weight="800" fill="#0F172A">141초</text>
+<text x="36" y="376" font-size="14.5" font-weight="700" fill="#0F172A">KEDA가 준비한 워커 수 (1~4개 자동 조절)</text>
+<line x1="92" y1="466" x2="820" y2="466" stroke="#CBD5E1" stroke-width="1"/>
+<text x="84" y="470" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">0</text>
+<line x1="92" y1="430" x2="820" y2="430" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="434" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">2</text>
+<line x1="92" y1="394" x2="820" y2="394" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="398" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">4</text>
+<path d="M128.4,448.0 L142.6,448.0 L156.9,448.0 L174.1,448.0 L188.3,448.0 L205.5,448.0 L219.7,448.0 L236.9,448.0 L254.0,448.0 L271.1,448.0 L288.2,448.0 L305.4,448.0 L319.7,448.0 L336.8,448.0 L336.8,430.0 L351.1,430.0 L371.0,430.0 L385.3,430.0 L402.4,430.0 L416.7,430.0 L433.8,430.0 L448.1,430.0 L448.1,394.0 L462.4,394.0 L479.5,394.0 L493.8,394.0 L508.1,394.0 L522.4,394.0 L539.5,394.0 L553.8,394.0 L568.0,394.0 L582.3,394.0 L599.4,394.0 L613.7,394.0 L628.0,394.0 L628.0,412.0 L645.1,412.0 L659.4,412.0 L673.7,412.0 L690.8,412.0 L705.1,412.0 L705.1,430.0 L719.3,430.0 L733.6,430.0 L750.7,430.0 L765.0,430.0 L779.3,430.0 L796.4,430.0 L796.4,448.0 L810.7,448.0" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="323.247" y="410.2" font-size="12" font-weight="600" fill="#475569" text-anchor="end">새 워커가 준비되기까지 약 70초</text>
+<line x1="134.824" y1="466" x2="134.824" y2="471" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="134.824" y="488" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">60초 전</text>
+<line x1="306.118" y1="466" x2="306.118" y2="471" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="306.118" y="488" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">몰림 끝</text>
+<line x1="477.412" y1="466" x2="477.412" y2="471" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="477.412" y="488" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">60초</text>
+<line x1="648.706" y1="466" x2="648.706" y2="471" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="648.706" y="488" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">120초</text>
+<line x1="820" y1="466" x2="820" y2="471" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="820" y="488" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">180초</text>
+<text x="36" y="518" font-size="12.5" font-weight="500" fill="#475569">짧은 몰림에서는 미리 4개를 띄워 둔 쪽이 더 빨랐습니다. 자동 확장은 준비 시간보다 오래 이어지는 부하에 알맞습니다.</text>
+<text x="36" y="538" font-size="12.5" font-weight="500" fill="#64748B">맥북 1대(kind)에서 측정 · 워커가 늘면 접수 API도 느려져 접수된 작업 수가 달랐습니다 (1개 900 · KEDA 788 · 4개 781건).</text>
+</svg>

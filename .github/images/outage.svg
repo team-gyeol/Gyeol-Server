@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="590" viewBox="0 0 880 590" role="img" aria-label="AI 서버 응답을 2분간 30초로 지연시킨 실험. 기존 방식은 마이페이지 조회 성공률이 0%까지 떨어져 장애 구간 전체로 39%였고, 현재 구조는 100%를 유지했다. 분석 요청 응답 시간 중앙값은 53.9초에서 0.03초로 줄었으며 대부분 즉시 503으로 안내한다.">
+<title>AI 서버 응답을 2분간 30초로 지연시킨 실험. 기존 방식은 마이페이지 조회 성공률이 0%까지 떨어져 장애 구간 전체로 39%였고, 현재 구조는 100%를 유지했다. 분석 요청 응답 시간 중앙값은 53.9초에서 0.03초로 줄었으며 대부분 즉시 503으로 안내한다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="588.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="588.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">FAILURE TEST</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">AI 서버가 2분간 느려졌을 때, 전과 후</text>
+<line x1="36" y1="103" x2="58" y2="103" stroke="#94A3B8" stroke-width="3"/>
+<text x="66" y="107.5" font-size="12.5" font-weight="600" fill="#475569">기존 (스레드 200개)</text>
+<line x1="204" y1="103" x2="226" y2="103" stroke="#2563EB" stroke-width="3"/>
+<text x="234" y="107.5" font-size="12.5" font-weight="600" fill="#475569">현재 (Virtual Thread + 서킷 브레이커)</text>
+<text x="36" y="140" font-size="14.5" font-weight="700" fill="#0F172A">마이페이지 조회 성공률</text>
+<rect x="201.6" y="158" width="219.2" height="130" fill="#FEE2E2" fill-opacity="0.6"/>
+<line x1="92" y1="288" x2="640" y2="288" stroke="#CBD5E1" stroke-width="1"/>
+<text x="84" y="292" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">0%</text>
+<line x1="92" y1="223" x2="640" y2="223" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="227" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">50%</text>
+<line x1="92" y1="158" x2="640" y2="158" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="162" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">100%</text>
+<path d="M101.1,158.0 L119.4,158.0 L137.7,158.0 L155.9,158.0 L174.2,158.0 L192.5,158.0 L210.7,158.0 L229.0,177.7 L247.3,223.0 L265.5,184.0 L283.8,288.0 L302.1,288.0 L320.3,278.9 L338.6,288.0 L356.9,288.0 L375.1,216.5 L393.4,224.3 L411.7,228.2 L429.9,178.8 L448.2,158.0 L466.5,158.0 L484.7,158.0 L503.0,158.0 L521.3,158.0 L539.5,158.0 L557.8,158.0 L576.1,158.0 L594.3,158.0 L612.6,158.0 L630.9,158.0" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M101.1,158.0 L119.4,158.0 L137.7,158.0 L155.9,158.0 L174.2,158.0 L192.5,158.0 L210.7,158.0 L229.0,158.0 L247.3,158.0 L265.5,158.0 L283.8,158.0 L302.1,158.0 L320.3,158.0 L338.6,158.0 L356.9,158.0 L375.1,158.0 L393.4,158.0 L411.7,158.0 L429.9,158.0 L448.2,158.0 L466.5,158.0 L484.7,158.0 L503.0,158.0 L521.3,158.0 L539.5,158.0 L557.8,158.0 L576.1,158.0 L594.3,158.0 L612.6,158.0 L630.9,158.0" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="410.8" y="178" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="end">AI 서버 응답 30초로 지연</text>
+<text x="321.247" y="271" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">0%까지 하락</text>
+<text x="36" y="330" font-size="14.5" font-weight="700" fill="#0F172A">분석 요청 응답 시간 (중앙값)</text>
+<rect x="201.6" y="348" width="219.2" height="150" fill="#FEE2E2" fill-opacity="0.6"/>
+<line x1="92" y1="498" x2="640" y2="498" stroke="#CBD5E1" stroke-width="1"/>
+<text x="84" y="502" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">0초</text>
+<line x1="92" y1="448" x2="640" y2="448" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="452" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">30초</text>
+<line x1="92" y1="398" x2="640" y2="398" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="402" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">60초</text>
+<line x1="92" y1="348" x2="640" y2="348" stroke="#E2E8F0" stroke-width="1"/>
+<text x="84" y="352" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">90초</text>
+<path d="M101.1,496.6 L119.4,496.6 L137.7,496.6 L155.9,496.6 L174.2,496.6 L192.5,496.6 L210.7,447.9 L229.0,393.8 L247.3,360.5 L265.5,351.2 L283.8,366.5 L302.1,381.5 L320.3,394.4 L338.6,411.5 L356.9,426.8 L375.1,439.7 L393.4,456.8 L411.7,472.1 L429.9,486.8 L448.2,496.6 L466.5,496.6 L484.7,496.6 L503.0,496.6 L521.3,496.6 L539.5,496.6 L557.8,496.6 L576.1,496.6 L594.3,496.6 L612.6,496.6 L630.9,496.6" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M101.1,496.6 L119.4,496.6 L137.7,496.6 L155.9,496.6 L174.2,496.6 L192.5,496.6 L210.7,447.9 L229.0,393.8 L247.3,402.2 L265.5,498.0 L283.8,498.0 L302.1,498.0 L320.3,498.0 L338.6,498.0 L356.9,498.0 L375.1,498.0 L393.4,498.0 L411.7,498.0 L429.9,498.0 L448.2,496.6 L466.5,496.6 L484.7,496.6 L503.0,496.6 L521.3,496.6 L539.5,496.6 L557.8,496.6 L576.1,496.6 L594.3,496.6 L612.6,496.6 L630.9,496.6" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.5" cy="498.0" r="4.5" fill="#2563EB" stroke="#F8FAFC" stroke-width="2"/>
+<text x="271.013" y="488" font-size="12" font-weight="700" fill="#1E3A8A">약 35초 뒤부터 바로 응답</text>
+<text x="92" y="520" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">0분</text>
+<text x="201.6" y="520" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">1분</text>
+<text x="311.2" y="520" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">2분</text>
+<text x="420.8" y="520" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">3분</text>
+<text x="530.4" y="520" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">4분</text>
+<text x="640" y="520" font-size="12" font-weight="500" fill="#64748B" text-anchor="middle">5분</text>
+<rect x="664" y="158" width="180" height="130" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="680" y="188" font-size="12.5" font-weight="600" fill="#2563EB">조회 성공률</text>
+<text x="680" y="220" font-size="20" font-weight="800" fill="#0F172A">39% → 100%</text>
+<text x="680" y="246" font-size="12.5" font-weight="500" fill="#475569">장애 2분 동안</text>
+<text x="680" y="265" font-size="12.5" font-weight="500" fill="#475569">조회 1,200건 기준</text>
+<rect x="664" y="348" width="180" height="150" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="680" y="378" font-size="12.5" font-weight="600" fill="#2563EB">응답 시간 중앙값</text>
+<text x="680" y="410" font-size="20" font-weight="800" fill="#0F172A">53.9 → 0.03초</text>
+<text x="680" y="436" font-size="12.5" font-weight="500" fill="#475569">대부분 즉시 503과</text>
+<text x="680" y="455" font-size="12.5" font-weight="500" fill="#475569">재시도 시간을 안내</text>
+<text x="36" y="550" font-size="12.5" font-weight="500" fill="#64748B">분석 초당 20건 · 조회 초당 10건을 계속 보내며 측정. 앞 요청이 끝나지 않아 보내지 못한 요청은 실패로 계산했습니다.</text>
+<text x="36" y="570" font-size="12.5" font-weight="500" fill="#64748B">맥북 1대에서 가짜 AI 서버로 재현 · 10초 간격으로 집계</text>
+</svg>

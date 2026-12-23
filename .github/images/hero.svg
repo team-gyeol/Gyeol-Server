@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Gyeol 드론 부품 AI 판독 서비스 백엔드. 처리량 40.5% 향상, AI 서버 장애 중 조회 성공률 39%에서 100%로 개선">
+<title>Gyeol 드론 부품 AI 판독 서비스 백엔드. 처리량 40.5% 향상, AI 서버 장애 중 조회 성공률 39%에서 100%로 개선</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="ng" gradientUnits="userSpaceOnUse" x1="806" y1="150" x2="1066" y2="380"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><radialGradient id="glow" cx="0.82" cy="0.08" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 0 40" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/></pattern><clipPath id="clip"><rect width="1200" height="600" rx="26"/></clipPath><filter id="hsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.25"/></filter>
+</defs>
+<g clip-path="url(#clip)"><rect width="1200" height="600" fill="url(#hg)"/><rect width="1200" height="600" fill="url(#grid)"/><rect width="1200" height="600" fill="url(#glow)"/><circle cx="1110" cy="610" r="240" fill="#fff" fill-opacity="0.07"/><circle cx="1180" cy="40" r="120" fill="#fff" fill-opacity="0.06"/><circle cx="70" cy="590" r="150" fill="#000" fill-opacity="0.06"/>
+<rect x="110" y="96" width="310" height="38" rx="19" fill="#fff" fill-opacity="0.18"/>
+<text x="265" y="121.5" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">BACKEND · 기업 연계 팀 프로젝트</text>
+<text x="110" y="216" font-size="56" font-weight="800" fill="#FFFFFF">드론 부품 AI 판독 서비스</text>
+<text x="110" y="270" font-size="25" font-weight="500" fill="#FFFFFF">무거운 AI 추론과 일반 API를 분리하고,</text>
+<text x="110" y="306" font-size="25" font-weight="500" fill="#FFFFFF">AI 서버가 느려져도 함께 멈추지 않는 백엔드</text>
+<rect x="110" y="344" width="318" height="38" rx="19" fill="#FEF3C7"/><polygon points="132,354 134.4,359.8 140.6,360.2 135.8,364.2 137.3,370.3 132,367 126.7,370.3 128.2,364.2 123.4,360.2 129.6,359.8" fill="#D97706"/>
+<text x="148" y="369.5" font-size="17" font-weight="700" fill="#78350F">경기 RISE 지산학융합캡스톤 최우수상</text>
+<g filter="url(#hsh)"><rect x="776" y="96" width="320" height="336" rx="24" fill="#fff"/></g>
+<text x="806" y="142" font-size="18" font-weight="600" fill="#2563EB">처리량</text>
+<text x="806" y="202" font-size="54" font-weight="800" fill="url(#ng)">+40.5%</text>
+<text x="806" y="234" font-size="15" font-weight="500" fill="#475569">17 → 23.9 RPS · 가상 사용자 50명</text>
+<line x1="806" y1="264" x2="1066" y2="264" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="806" y="304" font-size="18" font-weight="600" fill="#2563EB">AI 서버 장애 중 조회 성공률</text>
+<text x="806" y="359" font-size="41" font-weight="800" fill="url(#ng)">39% → 100%</text>
+<text x="806" y="392" font-size="15" font-weight="500" fill="#475569">장애를 2분간 재현해 측정</text>
+<rect x="110.0" y="478" width="88.8" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="154.4" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Java 21</text>
+<rect x="208.8" y="478" width="151.6" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="284.615" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Spring Boot 3.5</text>
+<rect x="370.4" y="478" width="92.0" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="416.437" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">FastAPI</text>
+<rect x="472.4" y="478" width="124.5" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="534.693" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Resilience4j</text>
+<rect x="606.9" y="478" width="76.7" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="645.274" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Kafka</text>
+<rect x="693.6" y="478" width="112.4" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="749.785" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Cloud Run</text>
+<rect x="816.0" y="478" width="121.6" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="876.788" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Kubernetes</text>
+<rect x="947.6" y="478" width="53.1" height="36" rx="18" fill="#fff" fill-opacity="0.16"/>
+<text x="974.159" y="502" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">k6</text>
+</g>
+</svg>
