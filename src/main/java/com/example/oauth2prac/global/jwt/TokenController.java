@@ -19,16 +19,6 @@ public class TokenController {
     private final JwtTokenProvider jwtTokenProvider;
     private final UserRepository userRepository;
 
-    // 개발용 토큰 발급
-    // @Deprecated
-    @Operation(summary = "개발용 토큰 발급(access)")
-    @GetMapping("/{userId}")
-    public String generateToken(@PathVariable Long userId){
-        User user = userRepository.findById(userId).orElseThrow();
-        String accessToken=jwtTokenProvider.createToken(user.getId().toString(),user.getRoleKey());
-        return accessToken;
-    }
-
     // 토큰 재발급
     @Operation(summary = "토큰 재발급(access)")
     @PostMapping("/refresh")
