@@ -22,7 +22,7 @@ Gyeol-Server 백엔드의 병목을 재현 가능하게 측정하기 위한 로�
 brew install k6
 ```
 
-Docker Desktop, JDK 17 (Gradle 툴체인이 자동 선택).
+Docker Desktop, JDK 21 (Gradle 툴체인이 자동 선택).
 
 ## 실행 순서
 
@@ -37,6 +37,8 @@ docker compose up -d
 | MySQL | `localhost:3308` (gyeol/gyeol) |
 | WireMock (ML 스텁) | `localhost:8081` |
 | fake-gcs-server | `localhost:4443` |
+| Kafka | `localhost:9092` |
+| Redis | `localhost:6379` |
 | Prometheus | `localhost:9090` |
 | Grafana | `localhost:3001` (admin/admin) |
 
@@ -112,6 +114,10 @@ python3 load-test/make-images.py
 | `03-stress-analyze.js` | 한계점 탐색 | 25→50→100→200 VU 계단식 |
 | `04-load-mypage.js` | 읽기 경로 (쿼리/인덱스) | 0→100 VU, 3분 |
 | `05-spike.js` | 급증 시 회복 능력 | 5→100→5 VU |
+| `06-high-concurrency.js` | 스레드 모델 비교 | 최대 400 VU |
+| `07-ml-outage.js` | ML 장애 전파 (동기 API) | 분석 20건/s + 마이페이지 10건/s, 5분 중 2분 장애 |
+| `08-async-outage.js` | ML 장애 (비동기 API) | 위와 같음 |
+| `09-burst-async.js` | 쿠버네티스 작업 몰림 (`k8s-burst.sh`로 실행) | 15건/s × 1분 |
 
 이미지 크기 변경:
 

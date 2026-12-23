@@ -1,105 +1,318 @@
-# Gyeol (결): 드론 부품 자동 인식 세그멘테이션 시스템
+# 🚁 Gyeol — 드론 부품 AI 판독 서비스 백엔드
 
-## 프로젝트 개요
+<img src=".github/images/hero.svg" width="100%" alt="Gyeol 드론 부품 AI 판독 서비스 백엔드. 처리량 40.5% 향상, AI 서버 장애 중 조회 성공률 39%에서 100%로 개선">
 
-**Gyeol** 프로젝트는 드론 대여/정비 사업 현장에서 발생하는 수작업 검사의 비효율성과 인적 오류를 해결하기 위해 개발되었습니다.
+> 🧭 드론 정비 현장의 육안 검사를 AI로 대체하는 서비스입니다. 현장에서 사진을 올리면 부품 4종을 자동으로 판독해야 했는데, 인증·데이터 관리와 Mask R-CNN 추론은 필요한 자원의 성격이 전혀 달랐습니다. 저는 **백엔드 전체**를 맡아 서비스 구조 설계부터 서버 간 통신, 배포 환경 이전, 부하 테스트와 성능 개선, 장애 격리까지 직접 결정하고 수행했습니다.
 
-AI 기반 **Mask R-CNN** 세그멘테이션 기술을 활용하여 드론 이미지 내 주요 부품 (**프로폴레, 본체, 카메라, 다리**) 를 자동으로 인식하고 시각화합니다.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-백엔드는 **Spring Boot** 와 **FastAPI**의 마이크로서비스 아키토체로 분리되어, 인증 및 데이터 관리의 안정성과 AI 모델 추론의 효율성을 동시에 확보했습니다.
+**🙋 내 역할**
 
----
+백엔드 전체 — 구조 설계, 서버 간 통신·타임아웃 정책, 이미지 전달 구조, 배포 환경 이전, 부하 테스트·성능 개선, 장애 재현·격리, 비동기 처리
 
-## 성능 개선 기록
+</td>
+<td width="33%" valign="top">
 
-부하 테스트로 병목을 계측하고 개선한 과정을 정리했습니다.
-이미지 분석 API 기준 **처리량 +40.5%, 응답시간 중앙값 −33.2%**.
+**📈 핵심 성과**
 
-- 📊 **[성능 개선 리포트](docs/performance-report.md)** — 병목 분석 근거와 개선 전후 수치
-- 🧪 **[부하 테스트 실행 가이드](load-test/README.md)** — 재현 절차
+처리량 17 → 23.9 RPS **(+40.5%)**
 
----
+응답 시간 중앙값 **−33.2%** · DB 저장 단계 **−91.2%**
 
-## 문제 해결 및 목표
+AI 서버 장애 중 조회 성공률 **39% → 100%**
 
-| 문제 정의                                                           | 해결책                                                           | 핵심 목표                                                  |
-| :-------------------------------------------------------------- | :------------------------------------------------------------ | :----------------------------------------------------- |
-| 드론 부품 손상 여부를 사람이 육안으로 판독하여 시간 소요가 크고, 검사자의 숙련도에 따라 결과의 일관성이 떨어짐 | AI 기반 이미지 세그멘테이션을 통해 부품별 영역을 정무하게 분할하고, 손상 여부를 자동 식별하는 시스템 구축 | Mask R-CNN 모델 최적화 및 FastAPI-Spring 기반의 실시간 웹 데모 서비스 구현 |
+</td>
+<td width="33%" valign="top">
 
----
+**🏆 수상**
 
-## 시스템 아키텍처
+2025 경기 RISE 지산학융합캡스톤 경진대회 **최우수상(2등)**
 
-본 프로젝트는 **Spring Boot (메인 서버)** 와 **FastAPI (AI 서버)**로 분리된 마이크로서비스 아키텍처를 채택하며, 모든 이미지 데이터는 **Google Cloud Storage (GCS)**를 중심으로 후복됩니다.
+</td>
+</tr>
+</table>
 
-### **Spring Server**
-
-* 사용자 인증, 이미지 GCS 업로드 및 URL 획득
-* FastAPI 비동기 요청 전송
-* 최종 분석 결과 저장 및 마이페이지 제공
-
-### **FastAPI Server**
-
-* Spring으로부터 이미지 URL을 받아 GCS에서 다운로드
-* Mask R-CNN 모델을 통해 분석 수행
-* 결과 이미지를 다시 GCS에 업로드 후 URL을 Spring에 반환
+**Stack** `Java 21` `Spring Boot 3.5` `WebClient (WebFlux)` `FastAPI` `Mask R-CNN` `GCP Cloud Run` `GCS` `Cloud SQL` `Prometheus` `Grafana` `k6` `Resilience4j` `Kafka` `Redis` `Testcontainers` `Kubernetes` `KEDA`
 
 ---
 
-## 기술 스택
+## 🏗 시스템 구조
 
-| 프로젝트                     | Gyeol-Server (Spring Boot)                                 | Gyeol-AI (FastAPI)                         |
-| :----------------------- | :--------------------------------------------------------- | :----------------------------------------- |
-| **언어/플랫폼**         | Java 17, Spring Boot 3.0, Google Cloud Run, GitHub Actions | Python, FastAPI, PyTorch, Google Cloud Run |
-| **인증/보안**            | Spring Security, OAuth2 (Google/Kakao), JWT                | -                                          |
-| **데이터**              | MySQL (Cloud SQL), Spring Data JPA                         | NumPy, Pillow                              |
-| **소프트웨어/데이터 저장** | Google Cloud Storage (GCS)                                 | Google Cloud Storage (GCS)                 |
-| **통신**               | WebFlux (WebClient)                                        | requests                                   |
-| **AI 모델**                | -                                                          | Mask R-CNN (Object/Instance Segmentation)  |
+<img src=".github/images/architecture.svg" width="100%" alt="시스템 구조. Spring Boot API와 FastAPI AI 서버를 분리하고 GCS에 이미지를 저장하며, 서버 사이에는 URL만 전달한다. AI 서버 호출은 서킷 브레이커로 보호하고, Kafka 비동기 분석은 선택 기능이다.">
+
+- **서비스 분리** — 인증·조회는 가볍지만 자주 일어나고, 추론은 무겁지만 드뭅니다. 한 프로세스에 두면 추론 부하가 전체 응답을 끌어내리고 확장 단위도 묶이기 때문에 Spring Boot와 FastAPI를 나눠 Cloud Run에 각각 배포했습니다.
+- **URL만 전달** — 수 MB의 이미지를 서버끼리 직접 주고받지 않고, GCS를 공용 저장소로 두고 URL만 넘깁니다. 요청 크기가 수백 바이트로 줄었습니다.
+- **장애 격리** — AI 서버 호출을 서킷 브레이커로 감싸고 요청을 Virtual Thread로 처리해, AI 서버가 느려져도 조회 API가 함께 멈추지 않습니다.
+- **선택 기능** — Kafka 비동기 분석과 Redis를 쓰는 로그아웃 토큰 무효화는 구현과 테스트를 마치고 기본값은 꺼 두었습니다.
 
 ---
 
-## 주요 기능 상세
+## 🔍 문제 해결 과정
 
-### 인증 및 사용자 관리 (Gyeol-Server)
+### 1. 무거운 추론이 일반 API를 끌어내리지 않게
 
-* **소셜 로그인**: Google 및 Kakao OAuth 2.0을 통해 간편 로그인 지원
-* **JWT & Refresh Token**: Access Token은 HTTP Only Cookie로, Refresh Token은 DB에 저장하여 안전하게 토큰 재발급 관리
-* **로그아웃**: `/api/token/logout`에서 Cookie 및 DB Refresh Token을 삭제하여 세션을 안전하게 종료
+> ❓ 수 초가 걸리는 Mask R-CNN 추론이 인증·조회 같은 일반 API까지 느리게 만들 수 있었습니다.
 
-### 이미지 처리 및 AI 연동 (Gyeol-Server & Gyeol-AI)
+하나의 서버로 합치는 방법과 서비스를 나누는 방법을 비교한 뒤 서비스를 분리했습니다. 분리하면 네트워크 구간이 늘어나는 대가가 따르기 때문에, 그 구간을 다음과 같이 설계했습니다.
 
-* **GCS 통합**: 모든 원본 및 분석 이미지는 GCS에 저장, DB에는 URL만 관리
-* **비동기 분석 요청**: Spring WebClient(WebFlux)를 사용하여 FastAPI 서버에 분석 요청을 비동기로 처리
-* **멀티 이미지 분석**: 다중 이미지 업로드를 지원, Reactor Flux를 이용해 병렬 처리 효율성 극복
+<img src=".github/images/timeout.svg" width="100%" alt="타임아웃 정책. 연결은 10초, 응답은 60초로 나눠 연결 실패는 빨리 포기하고 무거운 추론은 기다린다.">
 
-### 마이페이지 및 기록 조회
+- **WebClient**로 서버 간 호출 — 여러 장은 병렬로 처리합니다. 결과까지 받아 응답하는 구조라 요청 스레드는 그동안 기다립니다.
+- 타임아웃은 **연결 10초 / 응답 60초**로 분리 — 연결 실패는 상대 서버가 죽었다는 뜻이라 빨리 포기하고, 응답 지연은 정상적인 무거운 추론일 수 있어 기다립니다.
 
-* **사용자 정보**: `/api/mypage` 에서 로그인된 사용자 정보 조회
-* **분석 기록**: `/api/mypage/images` 에서 분석된 이미지 목록 페이지네이션 기능 제공
+> ✅ 추론과 일반 API가 자원을 나눠 쓰지 않게 되었습니다. 다만 추론이 느려질 때 Spring 서버의 스레드가 묶이는 문제는 남아 있었고, 이후 장애를 재현해 해결했습니다(4번).
+
+### 2. 반복되는 서버 다운 — AWS에서 GCP Cloud Run으로
+
+> ❓ 운영 중 AWS 서버가 반복적으로 다운되었고, 설정을 바꿔도 다운이 반복되었습니다.
+
+원인을 사용 중인 티어의 물리적 한계로 판단했고, 제한된 예산으로는 사양을 올릴 수 없어 GCP Cloud Run으로 이전했습니다. 이전하면서 S3 연동 코드를 GCS용으로 바꿨고, GitHub Actions와 Jib으로 Cloud Run 배포를 자동화했습니다.
+
+### 3. 부하 테스트로 찾은 진짜 병목
+
+<img src=".github/images/bottleneck.svg" width="100%" alt="병목을 찾은 과정. 계측, 부하 테스트, 가설 7개 검증을 거쳐 Reactor Netty 커넥션 풀 포화가 근본 원인임을 확인하고 세 가지를 함께 적용했다.">
+
+2026년 8월, Actuator와 Micrometer로 지표를 수집해 Prometheus·Grafana로 관찰하며, 가상 사용자 50명 조건의 k6 부하 테스트를 진행했습니다. 병목 가설을 하나씩 검증한 끝에 근본 원인이 **Reactor Netty 커넥션 풀 포화**임을 찾았습니다. 대기 중인 요청이 평균 26.6건 쌓여 있었습니다.
+
+- 커넥션 풀 조정 — 기본값 16개에서 100개로
+- GCS 업로드를 요청 한 번으로 통합 — 2MB 이하 사진
+- 블로킹되는 JPA 저장을 이벤트 루프에서 분리
+
+<img src=".github/images/result.svg" width="100%" alt="튜닝 전후 비교. 처리량 17.0에서 23.9 RPS로 40.5% 증가, 응답 시간 중앙값 2.62초에서 1.75초로 33.2% 감소, DB 저장 단계 102ms에서 9ms로 91.2% 감소.">
+
+같은 조건에서 튜닝 전후만 비교한 값입니다. 12월에 Java 21·Spring Boot 3.5로 올릴 때도 업그레이드 전후 처리량이 같은 것을 확인했습니다. 가설별 검증 과정은 [성능 개선 리포트](https://github.com/team-gyeol/Gyeol-Server/blob/main/docs/performance-report.md)에 정리했습니다.
+
+### 4. AI 서버 장애가 일반 API로 번지지 않게 (2026.12 고도화)
+
+> ❓ AI 서버가 느려지면 응답을 기다리는 요청이 Spring 서버의 스레드 200개를 모두 붙잡았습니다. AI 서버 응답을 2분 동안 30초로 지연시켜 재현하자, AI와 관계없는 마이페이지 조회까지 61%가 실패했습니다.
+
+구조를 바꾸기 전에 안전망부터 만들었습니다. 실행되는 테스트가 하나도 없던 프로젝트에 Testcontainers로 실제 MySQL을 띄우는 통합 테스트를 만들었고, 그 과정에서 토큰 재발급이 항상 실패하던 문제를 포함해 버그 4개를 찾아 고쳤습니다. 이후 Kafka·Redis까지 넓혀 지금은 테스트 54개, 라인 커버리지 78%입니다.
+
+<img src=".github/images/outage.svg" width="100%" alt="AI 서버 응답을 2분간 30초로 지연시킨 실험. 기존 방식은 마이페이지 조회 성공률이 0%까지 떨어져 장애 구간 전체로 39%였고, 현재 구조는 100%를 유지했다. 분석 요청 응답 시간 중앙값은 53.9초에서 0.03초로 줄었으며 대부분 즉시 503으로 안내한다.">
+
+무엇이 어떤 효과를 냈는지 알 수 있도록, 같은 장애 조건에서 하나씩 바꿔 가며 비교했습니다.
+
+| 장애 2분 동안 | 기존 (스레드 200) | Virtual Thread | Virtual Thread와 서킷 브레이커 |
+| --- | --- | --- | --- |
+| 마이페이지 조회 성공률 | 39% | **100%** | 100% |
+| 분석 요청 응답 시간 중앙값 | 53.9초 | 45.0초 | **0.03초** (대부분 즉시 503) |
+
+- **Virtual Thread (Java 21)** — 대기 중인 요청이 스레드를 고갈시키지 않아 장애가 다른 API로 번지지 않습니다. 평상시 처리량은 늘지 않았습니다.
+- **서킷 브레이커 (Resilience4j)** — Virtual Thread만으로는 분석 요청이 여전히 45초씩 기다렸습니다. 최근 20건 중 절반 이상이 실패하거나 5초를 넘기면 10초 동안 호출을 멈추고, 바로 503과 재시도 시간을 알려 줍니다. 그 뒤 5건만 시험으로 보내 회복을 확인합니다.
+- **벌크헤드 (Resilience4j)** — 스레드 상한이 사라지자 요청 400개가 한꺼번에 GCS 업로드로 몰려 35ms이던 업로드가 1.2초로 느려졌습니다. 동시에 업로드하는 수를 100건으로 제한했습니다.
+
+### 5. 거절 대신 접수 — Kafka 비동기 분석
+
+> ❓ 서킷 브레이커로 서버는 지켰지만, 같은 2분 동안 분석 요청 1,854건은 거절되거나 실패했습니다.
+
+요청을 받으면 작업 번호만 바로 돌려주고, 실제 분석은 Kafka 워커가 나중에 처리하는 API를 추가했습니다.
+
+<img src=".github/images/async.svg" width="100%" alt="비동기 분석 흐름. 접수 API가 원본과 작업을 저장하고 202와 작업 번호를 바로 응답한다. 저장이 확정된 작업은 Kafka로 보내고 워커가 AI 서버를 호출해 결과를 저장한다. 같은 장애에서 접수 실패가 1,854건에서 0건으로 줄었다.">
+
+- **유실 방지** — DB 저장이 확정된 뒤 Kafka로 보내고, 전송이 확인되지 않은 작업은 다시 보냅니다(아웃박스).
+- **중복 방지** — 같은 메시지가 여러 번 와도 이미 끝난 작업은 건너뜁니다.
+- **실패 처리** — 간격을 늘려 가며 최대 5분 재시도하고, 끝내 실패하면 별도 토픽(DLT)에 보관합니다.
+
+> ✅ 같은 장애에서 접수 실패 **1,854건 → 0건**, 접수 응답 p95 **28ms**. 장애 중 접수한 2,400건도 회복 후 모두 처리했습니다. 대신 결과는 평균 약 2분 뒤에 나옵니다. 로컬에서 구현하고 측정한 결과이며, 서비스에 적용하려면 Kafka 운영 환경과 프론트엔드 변경이 필요해 기본값은 꺼 두었습니다.
+
+### 6. 쌓인 작업만큼 워커를 늘리기 — Kubernetes와 KEDA (로컬 실습)
+
+접수 API와 처리 워커를 나누고, Kafka에 쌓인 작업 수에 따라 워커를 1\~4개로 조절했습니다. 처음에는 워커가 늘 때마다 Kafka가 작업을 다시 나누느라 처리가 약 90초 멈췄고, 컨슈머 설정을 고쳐 대기열을 비우는 시간을 **153초에서 82초**로 줄였습니다.
+
+<img src=".github/images/autoscaling.svg" width="100%" alt="1분간 몰린 작업을 비우는 데 걸린 시간. 몰림이 끝난 뒤 워커 1개 고정은 141초, KEDA 자동 확장은 82초, 워커 4개 고정은 31초 걸렸다.">
+
+평소에는 워커를 1개만 띄워 두면서도, 1분간 몰린 작업을 비우는 시간은 1개 고정일 때의 141초에서 **82초**로 줄었습니다. 다만 미리 4개를 띄워 둔 쪽은 31초로 더 빨랐습니다. 새 워커가 준비되는 데 약 70초가 걸리기 때문에, 자동 확장은 그보다 오래 이어지는 부하에 알맞다는 것을 확인했습니다.
+
+> 4\~6번은 맥북 1대에서 가짜 AI 서버로 측정했습니다. 절대값보다 같은 조건에서의 차이를 보여 주는 수치입니다.
 
 ---
 
-## 주요 API 엔드포인트
+## 💻 코드로 보기
 
-| HTTP Method | 경로                           | 설명                                    | 인증 |
-| :---------- | :--------------------------- | :------------------------------------ | :- |
-| GET         | /                            | 소셜 로그인 페이지 (HTML)                     | ❌  |
-| POST        | /api/token/refresh           | Access Token 재발급 (Refresh Token 필요)   | ❌  |
-| POST        | /api/token/logout            | 로그아웃 처리                               | ⭕  |
-| POST        | /api/images/analyze          | 단일 이미지 업로드 및 분석 요청                    | ⭕  |
-| POST        | /api/images/analyze-multiple | 다중 이미지 업로드 및 병렬 분석 요청                 | ⭕  |
-| GET         | /api/mypage                  | 사용자 기본 정보 조회                          | ⭕  |
-| GET         | /api/mypage/images           | 분석 기록 목록 조회 (Pagination)              | ⭕  |
-| POST        | /analyze-url                 | (FastAPI) 이미지 URL을 받아 분석 후 GCS URL 반환 | ❌  |
+<details>
+<summary><b>⚙️ WebClientConfig</b></summary>
+
+AI 서버 호출 전용 커넥션 풀과 연결·응답 타임아웃을 분리한 설정입니다. 풀 메트릭을 켜 두어 포화 여부를 Grafana에서 확인할 수 있게 했습니다.
+
+```java
+@Bean
+public ConnectionProvider mlConnectionProvider() {
+    int resolvedMax = maxConnections > 0
+            ? maxConnections
+            : Math.max(Runtime.getRuntime().availableProcessors(), 8) * 2;
+
+    return ConnectionProvider.builder("ml")
+            .maxConnections(resolvedMax)
+            .pendingAcquireMaxCount(pendingAcquireMaxCount)
+            .pendingAcquireTimeout(Duration.ofSeconds(pendingAcquireTimeoutSeconds))
+            // 풀 포화 여부(B2)를 Grafana 에서 보려면 반드시 켜야 한다.
+            .metrics(true)
+            .build();
+}
+
+@Bean
+public WebClient webClient(ConnectionProvider mlConnectionProvider) {
+    HttpClient httpClient = HttpClient.create(mlConnectionProvider)
+            .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, connectTimeoutMillis)
+            .responseTimeout(Duration.ofSeconds(responseTimeoutSeconds))
+            .doOnConnected(conn ->
+                    conn.addHandlerLast(new ReadTimeoutHandler(responseTimeoutSeconds, TimeUnit.SECONDS))
+                            .addHandlerLast(new WriteTimeoutHandler(responseTimeoutSeconds, TimeUnit.SECONDS)));
+
+    return WebClient.builder()
+            .baseUrl(fastapiServerUrl)
+            .clientConnector(new ReactorClientHttpConnector(httpClient))
+            .build();
+}
+```
+
+</details>
+
+<details>
+<summary><b>📄 application.yml</b></summary>
+
+커넥션 풀, 서킷 브레이커, GCS 동시 업로드 제한 설정입니다. 주요 값만 옮겼습니다.
+
+```yaml
+fastapi:
+  client:
+    # 설정 전에는 Reactor Netty 기본값 max(코어수,8)*2 = 16 이 적용됐고,
+    # 부하 테스트에서 50 동시 요청 중 평균 26.6개가 커넥션을 못 얻고 대기했다.
+    max-connections: ${ML_MAX_CONNECTIONS:100}
+    pending-acquire-max-count: ${ML_PENDING_ACQUIRE_MAX:1000}
+    pending-acquire-timeout-seconds: ${ML_PENDING_ACQUIRE_TIMEOUT:45}
+    response-timeout-seconds: ${ML_RESPONSE_TIMEOUT:60}
+    connect-timeout-millis: ${ML_CONNECT_TIMEOUT:10000}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      ml:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20        # 최근 20건을 보고 판단
+        minimum-number-of-calls: 10    # 10건이 모이기 전에는 판단하지 않음
+        failure-rate-threshold: 50     # 절반 이상 실패하거나
+        slow-call-rate-threshold: 50   # 절반 이상이 5초를 넘기면 회로를 연다
+        slow-call-duration-threshold: ${ML_CB_SLOW_CALL_THRESHOLD:5s}
+        wait-duration-in-open-state: ${ML_CB_OPEN_DURATION:10s}
+        permitted-number-of-calls-in-half-open-state: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+  bulkhead:
+    instances:
+      gcs:
+        max-concurrent-calls: ${GCS_BULKHEAD_MAX_CONCURRENT:100}
+        max-wait-duration: ${GCS_BULKHEAD_MAX_WAIT:5s}
+```
+
+</details>
+
+<details>
+<summary><b>🔁 ImageProcessingService</b></summary>
+
+이미지 대신 GCS URL만 보내고, AI 서버 호출 시간을 Micrometer로 기록합니다. 호출과 응답 해석까지만 서킷 브레이커로 감싸, DB 저장 실패가 AI 서버 장애로 집계되지 않게 했습니다. 블로킹되는 JPA 저장은 boundedElastic 스케줄러에서 실행합니다.
+
+```java
+// 로그 코드는 생략
+public Mono<SegmentationResponseDTO> requestSegmentation(OriginalImage originalImage) {
+    return analyze(originalImage)
+            .flatMap(responseDto -> Mono.fromCallable(() -> segmentedImageWriter.save(originalImage, responseDto))
+                    .subscribeOn(Schedulers.boundedElastic())
+                    .thenReturn(responseDto));
+}
+
+public Mono<SegmentationResponseDTO> analyze(OriginalImage originalImage) {
+    SegmentationRequestDto requestDto = new SegmentationRequestDto(originalImage.getImageUrl());
+
+    return Mono.defer(() -> {
+                Timer.Sample mlSample = Timer.start(meterRegistry);
+                return webClient.post()
+                        .uri("/analyze-url")
+                        .bodyValue(requestDto)
+                        .retrieve()
+                        .bodyToMono(SegmentationResponseDTO.class)
+                        .doOnSuccess(r -> recordMl(mlSample, "success"))
+                        .doOnError(e -> recordMl(mlSample, "failure"));
+            })
+            .map(this::parseOrThrow)
+            .transformDeferred(CircuitBreakerOperator.of(mlCircuitBreaker));
+}
+```
+
+</details>
+
+<details>
+<summary><b>📨 AnalysisJobPublisher</b></summary>
+
+접수 트랜잭션이 커밋된 뒤에만 Kafka로 보내고, 전송이 확인되지 않은 작업은 10초마다 다시 보냅니다. 같은 작업이 두 번 갈 수 있어 워커가 이미 끝난 작업을 건너뜁니다.
+
+```java
+// 로그 코드는 생략
+@TransactionalEventListener   // 기본값 AFTER_COMMIT
+public void onJobCreated(AnalysisJobCreatedEvent event) {
+    publish(event.jobId());
+}
+
+public void publish(Long jobId) {
+    executor.execute(() -> {
+        String key = jobId.toString();
+        try {
+            kafkaTemplate.send(topic, key, key).whenCompleteAsync((result, ex) -> {
+                if (ex == null) {
+                    analysisJobRepository.markDispatched(jobId);
+                }
+            }, executor);
+        } catch (Exception e) {
+            // 보내지 못한 작업은 아래 릴레이가 다시 보낸다
+        }
+    });
+}
+
+@Scheduled(fixedDelayString = "${analysis.async.relay-interval-ms}",
+        initialDelayString = "${analysis.async.relay-interval-ms}")
+public void relayUndispatched() {
+    List<Long> ids = analysisJobRepository.findUndispatchedIds(
+            LocalDateTime.now().minusSeconds(relayAfterSeconds), PageRequest.of(0, RELAY_BATCH_SIZE));
+    ids.forEach(this::publish);
+}
+```
+
+</details>
+
+<details>
+<summary><b>☸️ keda.yaml</b></summary>
+
+CPU가 아니라 Kafka에 쌓인 작업 수로 워커 수를 정합니다. 워커는 AI 서버 응답을 기다리는 시간이 대부분이라 CPU로는 일이 밀렸는지 알 수 없습니다. 확장·축소 속도 설정은 생략했습니다.
+
+```yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: gyeol-worker, namespace: gyeol }
+spec:
+  scaleTargetRef: { name: gyeol-worker }
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka.gyeol.svc.cluster.local:9092
+        consumerGroup: analysis-worker
+        topic: image-analysis-requests
+        lagThreshold: "50"   # 워커 하나에 약 10초치 일감이 쌓일 때마다 한 대씩 늘린다
+        offsetResetPolicy: earliest
+```
+
+</details>
 
 ---
 
-## 배포 (CI/CD)
+## 🌱 배운 점
 
-프로젝트는 **GitHub Actions** 과 **Jib** 을 사용하여 컨테이너화되어 **Google Cloud Run** 에 배포됩니다.
+> 성능은 코드 한 줄보다 데이터가 어디에 어떻게 놓이느냐로 결정된다는 것, 그리고 서버 환경을 옮기는 비용은 기획·설계 단계에서 미리 고려해야 한다는 것을 배웠습니다. 장애를 직접 재현해 보면서, 많이 기다려도 버티게 만드는 일과 빨리 포기하게 만드는 일은 서로 다른 문제이고 둘 다 필요하다는 것도 확인했습니다.
 
-* **Jib 플러그인**: Dockerfile 없이 Spring Boot 애플리케이션을 OCI 이미지로 빌드 및 GCR(Google Container Registry)에 푸시
-* **GitHub Actions (`dev_deploy.yml`)**: main 브랜치에 Push 발생 시, GCP 인증 후 Jib을 실행, Cloud Run에 배포 시 환경 변수 및 Secret Manager에 저장된 민감 정보를 주입 (Cloud SQL 연동 포함)
+## 🔗 링크
 
----
+- GitHub — [team-gyeol/Gyeol-Server](https://github.com/team-gyeol/Gyeol-Server)
+- 성능 개선 리포트 — [docs/performance-report.md](https://github.com/team-gyeol/Gyeol-Server/blob/main/docs/performance-report.md)
+- 부하 테스트 재현 방법 — [load-test/README.md](https://github.com/team-gyeol/Gyeol-Server/blob/main/load-test/README.md)

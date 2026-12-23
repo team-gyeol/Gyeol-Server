@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="504" viewBox="0 0 880 504" role="img" aria-label="비동기 분석 흐름. 접수 API가 원본과 작업을 저장하고 202와 작업 번호를 바로 응답한다. 저장이 확정된 작업은 Kafka로 보내고 워커가 AI 서버를 호출해 결과를 저장한다. 같은 장애에서 접수 실패가 1,854건에서 0건으로 줄었다.">
+<title>비동기 분석 흐름. 접수 API가 원본과 작업을 저장하고 202와 작업 번호를 바로 응답한다. 저장이 확정된 작업은 Kafka로 보내고 워커가 AI 서버를 호출해 결과를 저장한다. 같은 장애에서 접수 실패가 1,854건에서 0건으로 줄었다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="502.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="502.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">ASYNC ANALYSIS</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">실패로 돌려보내지 않고, 접수해 두고 처리한다</text>
+<text x="36" y="122" font-size="13" font-weight="700" fill="#2563EB">사용자가 기다리는 구간</text>
+<rect x="36" y="136" width="180" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="126" y="168" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">분석 요청</text>
+<text x="126" y="189" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">사진 업로드</text>
+<rect x="256" y="136" width="200" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="356" y="168" font-size="15.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">접수 API</text>
+<text x="356" y="189" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">원본과 작업을 저장</text>
+<rect x="496" y="136" width="200" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="596" y="168" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">202 + 작업 번호</text>
+<text x="596" y="189" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">95%가 28ms 안에 응답</text>
+<path d="M218,172 L254,172" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<path d="M458,172 L494,172" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<text x="36" y="254" font-size="13" font-weight="700" fill="#2563EB">나중에 처리하는 구간</text>
+<rect x="36" y="268" width="184" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="128" y="300" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">Kafka</text>
+<text x="128" y="321" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">작업 대기열</text>
+<path d="M222,304 L242,304" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="244" y="268" width="184" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="336" y="300" font-size="15.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">분석 워커</text>
+<text x="336" y="321" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">끝난 작업은 건너뜀</text>
+<path d="M430,304 L450,304" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="452" y="268" width="184" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="544" y="300" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">AI 서버</text>
+<text x="544" y="321" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">서킷 브레이커로 보호</text>
+<path d="M638,304 L658,304" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="660" y="268" width="184" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="752" y="300" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">결과 저장</text>
+<text x="752" y="321" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">작업 번호로 조회</text>
+<path d="M356,210 L356,234 L172,234 L172,266" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<text x="370" y="232" font-size="12.5" font-weight="600" fill="#475569">저장이 확정되면 전송 · 확인이 안 된 작업은 10초마다 다시 전송</text>
+<text x="244" y="362" font-size="12.5" font-weight="600" fill="#475569">실패하면 간격을 늘려 가며 최대 5분 재시도하고, 끝내 실패하면 별도 토픽(DLT)에 보관</text>
+<rect x="36" y="384" width="808" height="92" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="58" y="410" font-size="12.5" font-weight="600" fill="#2563EB">장애 2분 동안 접수 실패</text>
+<text x="58" y="438" font-size="21" font-weight="800" fill="#0F172A">1,854건 → 0건</text>
+<text x="58" y="461" font-size="12" font-weight="500" fill="#475569">서킷 브레이커만 쓴 동기 방식과 비교</text>
+<text x="322" y="410" font-size="12.5" font-weight="600" fill="#2563EB">접수 응답 시간 (p95)</text>
+<text x="322" y="438" font-size="21" font-weight="800" fill="#0F172A">28ms</text>
+<text x="322" y="461" font-size="12" font-weight="500" fill="#475569">AI 서버 상태와 관계없이 유지</text>
+<line x1="304" y1="400" x2="304" y2="462" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="586" y="410" font-size="12.5" font-weight="600" fill="#2563EB">장애 중 접수한 2,400건</text>
+<text x="586" y="438" font-size="21" font-weight="800" fill="#0F172A">모두 완료</text>
+<text x="586" y="461" font-size="12" font-weight="500" fill="#475569">대신 결과는 평균 약 2분 뒤에 나옴</text>
+<line x1="568" y1="400" x2="568" y2="462" stroke="#E2E8F0" stroke-width="1.2"/>
+</svg>

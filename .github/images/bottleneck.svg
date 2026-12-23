@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="446" viewBox="0 0 880 446" role="img" aria-label="병목을 찾은 과정. 계측, 부하 테스트, 가설 7개 검증을 거쳐 Reactor Netty 커넥션 풀 포화가 근본 원인임을 확인하고 세 가지를 함께 적용했다.">
+<title>병목을 찾은 과정. 계측, 부하 테스트, 가설 7개 검증을 거쳐 Reactor Netty 커넥션 풀 포화가 근본 원인임을 확인하고 세 가지를 함께 적용했다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="444.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="444.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">PERFORMANCE</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">가설 7개를 하나씩 검증해 찾은 병목</text>
+<rect x="36" y="108" width="190" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="131" y="151.7" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">계측</text>
+<text x="131" y="172.9" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">Actuator · Micrometer</text>
+<text x="131" y="192.5" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">→ Prometheus · Grafana</text>
+<circle cx="58" cy="108" r="13" fill="#2563EB"/>
+<text x="58" y="112.9" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<path d="M228,166 L240,166" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="242" y="108" width="190" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="337" y="151.7" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">부하 테스트</text>
+<text x="337" y="172.9" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">k6</text>
+<text x="337" y="192.5" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">가상 사용자 50명</text>
+<circle cx="264" cy="108" r="13" fill="#2563EB"/>
+<text x="264" y="112.9" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<path d="M434,166 L446,166" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="448" y="108" width="190" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="543" y="151.7" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">가설 검증</text>
+<text x="543" y="172.9" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">병목 가설 7개를</text>
+<text x="543" y="192.5" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">하나씩 실측으로 확인</text>
+<circle cx="470" cy="108" r="13" fill="#2563EB"/>
+<text x="470" y="112.9" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M640,166 L652,166" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="654" y="108" width="190" height="116" rx="14" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+<text x="749" y="151.7" font-size="16.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">근본 원인</text>
+<text x="749" y="172.9" font-size="13.5" font-weight="500" fill="#E0E7FF" text-anchor="middle">Reactor Netty</text>
+<text x="749" y="192.5" font-size="13.5" font-weight="500" fill="#E0E7FF" text-anchor="middle">커넥션 풀 포화</text>
+<circle cx="676" cy="108" r="13" fill="#1E3A8A"/>
+<text x="676" y="112.9" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="676.803" y="232" width="144.393" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="749" y="248.68" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">대기 요청 평균 26.6건</text>
+<text x="36" y="296" font-size="15" font-weight="700" fill="#0F172A">세 가지를 함께 적용</text>
+<rect x="36" y="312" width="258" height="104" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="52" y="349.7" font-size="16.5" font-weight="700" fill="#1E3A8A">커넥션 풀 조정</text>
+<text x="52" y="370.9" font-size="13.5" font-weight="500" fill="#475569">기본 16개 → 100개</text>
+<text x="52" y="390.5" font-size="13.5" font-weight="500" fill="#475569">커넥션 대기 해소</text>
+<rect x="311" y="312" width="258" height="104" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="327" y="349.7" font-size="16.5" font-weight="700" fill="#1E3A8A">GCS 업로드 통합</text>
+<text x="327" y="370.9" font-size="13.5" font-weight="500" fill="#475569">2MB 이하 사진은</text>
+<text x="327" y="390.5" font-size="13.5" font-weight="500" fill="#475569">요청 한 번으로 업로드</text>
+<rect x="586" y="312" width="258" height="104" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="602" y="349.7" font-size="16.5" font-weight="700" fill="#1E3A8A">블로킹 저장 분리</text>
+<text x="602" y="370.9" font-size="13.5" font-weight="500" fill="#475569">JPA 저장을 이벤트 루프 밖</text>
+<text x="602" y="390.5" font-size="13.5" font-weight="500" fill="#475569">boundedElastic에서 실행</text>
+</svg>
