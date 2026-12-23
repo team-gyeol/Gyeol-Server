@@ -1,0 +1,1781 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: 07-ml-outage.js
+        output: json (/Users/ryong/Desktop/Ryong/gyeol_backend/Gyeol-Server/load-test/results/r4j-before-nocb-platform/07-ml-outage.raw.json)
+
+     scenarios: (100.00%) 3 scenarios, 1701 max VUs, 5m30s max duration (incl. graceful stop):
+              * analyze: 20.00 iterations/s for 5m0s (maxVUs: 100-1500, exec: analyze, gracefulStop: 30s)
+              * mypage: 10.00 iterations/s for 5m0s (maxVUs: 20-200, exec: mypage, gracefulStop: 30s)
+              * chaos: 1 iterations for each of 1 VUs (maxDuration: 3m0s, exec: chaos, startTime: 1m0s, gracefulStop: 30s)
+
+time="2026-12-15T03:54:43+09:00" level=info msg="토큰 50개 발급 완료" source=console
+
+Run       [ 100% ] setup()
+analyze   [   0% ]
+mypage    [   0% ]
+chaos     [   0% ]
+
+Run       [ 100% ] setup()
+analyze   [   0% ]
+mypage    [   0% ]
+chaos     [   0% ]
+
+Run       [ 100% ] setup()
+analyze   [   0% ]
+mypage    [   0% ]
+chaos     [   0% ]
+
+Run       [ 100% ] setup()
+analyze   [   0% ]
+mypage    [   0% ]
+chaos     [   0% ]
+time="2026-12-15T03:54:48+09:00" level=info msg="워밍업 5회 완료" source=console
+
+running (0m05.0s), 0002/0121 VUs, 0 complete and 0 interrupted iterations
+analyze   [   0% ] 0001/0100 VUs  0m00.0s/5m0s  20.00 iters/s
+mypage    [   0% ] 001/020 VUs    0m00.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        1m00.0s      
+
+running (0m06.0s), 0018/0121 VUs, 14 complete and 0 interrupted iterations
+analyze   [   0% ] 0017/0100 VUs  0m01.0s/5m0s  20.00 iters/s
+mypage    [   0% ] 001/020 VUs    0m01.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m59.0s      
+
+running (0m07.0s), 0018/0121 VUs, 44 complete and 0 interrupted iterations
+analyze   [   1% ] 0017/0100 VUs  0m02.0s/5m0s  20.00 iters/s
+mypage    [   1% ] 001/020 VUs    0m02.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m58.0s      
+
+running (0m08.0s), 0018/0121 VUs, 74 complete and 0 interrupted iterations
+analyze   [   1% ] 0017/0100 VUs  0m03.0s/5m0s  20.00 iters/s
+mypage    [   1% ] 001/020 VUs    0m03.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m57.0s      
+
+running (0m09.0s), 0018/0121 VUs, 104 complete and 0 interrupted iterations
+analyze   [   1% ] 0017/0100 VUs  0m04.0s/5m0s  20.00 iters/s
+mypage    [   1% ] 001/020 VUs    0m04.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m56.0s      
+
+running (0m10.0s), 0018/0121 VUs, 134 complete and 0 interrupted iterations
+analyze   [   2% ] 0017/0100 VUs  0m05.0s/5m0s  20.00 iters/s
+mypage    [   2% ] 001/020 VUs    0m05.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m55.0s      
+
+running (0m11.0s), 0018/0121 VUs, 164 complete and 0 interrupted iterations
+analyze   [   2% ] 0017/0100 VUs  0m06.0s/5m0s  20.00 iters/s
+mypage    [   2% ] 001/020 VUs    0m06.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m54.0s      
+
+running (0m12.0s), 0018/0121 VUs, 194 complete and 0 interrupted iterations
+analyze   [   2% ] 0017/0100 VUs  0m07.0s/5m0s  20.00 iters/s
+mypage    [   2% ] 001/020 VUs    0m07.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m53.0s      
+
+running (0m13.0s), 0018/0121 VUs, 224 complete and 0 interrupted iterations
+analyze   [   3% ] 0017/0100 VUs  0m08.0s/5m0s  20.00 iters/s
+mypage    [   3% ] 001/020 VUs    0m08.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m52.0s      
+
+running (0m14.0s), 0018/0121 VUs, 254 complete and 0 interrupted iterations
+analyze   [   3% ] 0017/0100 VUs  0m09.0s/5m0s  20.00 iters/s
+mypage    [   3% ] 001/020 VUs    0m09.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m51.0s      
+
+running (0m15.0s), 0018/0121 VUs, 284 complete and 0 interrupted iterations
+analyze   [   3% ] 0017/0100 VUs  0m10.0s/5m0s  20.00 iters/s
+mypage    [   3% ] 001/020 VUs    0m10.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m50.0s      
+
+running (0m16.0s), 0018/0121 VUs, 314 complete and 0 interrupted iterations
+analyze   [   4% ] 0017/0100 VUs  0m11.0s/5m0s  20.00 iters/s
+mypage    [   4% ] 001/020 VUs    0m11.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m49.0s      
+
+running (0m17.0s), 0018/0121 VUs, 344 complete and 0 interrupted iterations
+analyze   [   4% ] 0017/0100 VUs  0m12.0s/5m0s  20.00 iters/s
+mypage    [   4% ] 001/020 VUs    0m12.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m48.0s      
+
+running (0m18.0s), 0018/0121 VUs, 374 complete and 0 interrupted iterations
+analyze   [   4% ] 0017/0100 VUs  0m13.0s/5m0s  20.00 iters/s
+mypage    [   4% ] 001/020 VUs    0m13.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m47.0s      
+
+running (0m19.0s), 0018/0121 VUs, 404 complete and 0 interrupted iterations
+analyze   [   5% ] 0017/0100 VUs  0m14.0s/5m0s  20.00 iters/s
+mypage    [   5% ] 001/020 VUs    0m14.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m46.0s      
+
+running (0m20.0s), 0018/0121 VUs, 434 complete and 0 interrupted iterations
+analyze   [   5% ] 0017/0100 VUs  0m15.0s/5m0s  20.00 iters/s
+mypage    [   5% ] 001/020 VUs    0m15.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m45.0s      
+
+running (0m21.0s), 0018/0121 VUs, 464 complete and 0 interrupted iterations
+analyze   [   5% ] 0017/0100 VUs  0m16.0s/5m0s  20.00 iters/s
+mypage    [   5% ] 001/020 VUs    0m16.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m44.0s      
+
+running (0m22.0s), 0018/0121 VUs, 494 complete and 0 interrupted iterations
+analyze   [   6% ] 0017/0100 VUs  0m17.0s/5m0s  20.00 iters/s
+mypage    [   6% ] 001/020 VUs    0m17.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m43.0s      
+
+running (0m23.0s), 0018/0121 VUs, 524 complete and 0 interrupted iterations
+analyze   [   6% ] 0017/0100 VUs  0m18.0s/5m0s  20.00 iters/s
+mypage    [   6% ] 001/020 VUs    0m18.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m42.0s      
+
+running (0m24.0s), 0018/0121 VUs, 554 complete and 0 interrupted iterations
+analyze   [   6% ] 0017/0100 VUs  0m19.0s/5m0s  20.00 iters/s
+mypage    [   6% ] 001/020 VUs    0m19.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m41.0s      
+
+running (0m25.0s), 0018/0121 VUs, 584 complete and 0 interrupted iterations
+analyze   [   7% ] 0017/0100 VUs  0m20.0s/5m0s  20.00 iters/s
+mypage    [   7% ] 001/020 VUs    0m20.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m40.0s      
+
+running (0m26.0s), 0018/0121 VUs, 614 complete and 0 interrupted iterations
+analyze   [   7% ] 0017/0100 VUs  0m21.0s/5m0s  20.00 iters/s
+mypage    [   7% ] 001/020 VUs    0m21.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m39.0s      
+
+running (0m27.0s), 0018/0121 VUs, 644 complete and 0 interrupted iterations
+analyze   [   7% ] 0017/0100 VUs  0m22.0s/5m0s  20.00 iters/s
+mypage    [   7% ] 001/020 VUs    0m22.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m38.0s      
+
+running (0m28.0s), 0018/0121 VUs, 674 complete and 0 interrupted iterations
+analyze   [   8% ] 0017/0100 VUs  0m23.0s/5m0s  20.00 iters/s
+mypage    [   8% ] 001/020 VUs    0m23.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m37.0s      
+
+running (0m29.0s), 0018/0121 VUs, 704 complete and 0 interrupted iterations
+analyze   [   8% ] 0017/0100 VUs  0m24.0s/5m0s  20.00 iters/s
+mypage    [   8% ] 001/020 VUs    0m24.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m36.0s      
+
+running (0m30.0s), 0018/0121 VUs, 734 complete and 0 interrupted iterations
+analyze   [   8% ] 0017/0100 VUs  0m25.0s/5m0s  20.00 iters/s
+mypage    [   8% ] 001/020 VUs    0m25.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m35.0s      
+
+running (0m31.0s), 0018/0121 VUs, 764 complete and 0 interrupted iterations
+analyze   [   9% ] 0017/0100 VUs  0m26.0s/5m0s  20.00 iters/s
+mypage    [   9% ] 001/020 VUs    0m26.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m34.0s      
+
+running (0m32.0s), 0018/0121 VUs, 794 complete and 0 interrupted iterations
+analyze   [   9% ] 0017/0100 VUs  0m27.0s/5m0s  20.00 iters/s
+mypage    [   9% ] 001/020 VUs    0m27.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m33.0s      
+
+running (0m33.0s), 0018/0121 VUs, 824 complete and 0 interrupted iterations
+analyze   [   9% ] 0017/0100 VUs  0m28.0s/5m0s  20.00 iters/s
+mypage    [   9% ] 001/020 VUs    0m28.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m32.0s      
+
+running (0m34.0s), 0018/0121 VUs, 854 complete and 0 interrupted iterations
+analyze   [  10% ] 0017/0100 VUs  0m29.0s/5m0s  20.00 iters/s
+mypage    [  10% ] 001/020 VUs    0m29.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m31.0s      
+
+running (0m35.0s), 0018/0121 VUs, 884 complete and 0 interrupted iterations
+analyze   [  10% ] 0017/0100 VUs  0m30.0s/5m0s  20.00 iters/s
+mypage    [  10% ] 001/020 VUs    0m30.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m30.0s      
+
+running (0m36.0s), 0018/0121 VUs, 914 complete and 0 interrupted iterations
+analyze   [  10% ] 0017/0100 VUs  0m31.0s/5m0s  20.00 iters/s
+mypage    [  10% ] 001/020 VUs    0m31.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m29.0s      
+
+running (0m37.0s), 0018/0121 VUs, 944 complete and 0 interrupted iterations
+analyze   [  11% ] 0017/0100 VUs  0m32.0s/5m0s  20.00 iters/s
+mypage    [  11% ] 001/020 VUs    0m32.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m28.0s      
+
+running (0m38.0s), 0020/0121 VUs, 972 complete and 0 interrupted iterations
+analyze   [  11% ] 0019/0100 VUs  0m33.0s/5m0s  20.00 iters/s
+mypage    [  11% ] 001/020 VUs    0m33.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m27.0s      
+
+running (0m39.0s), 0018/0121 VUs, 1004 complete and 0 interrupted iterations
+analyze   [  11% ] 0017/0100 VUs  0m34.0s/5m0s  20.00 iters/s
+mypage    [  11% ] 001/020 VUs    0m34.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m26.0s      
+
+running (0m40.0s), 0018/0121 VUs, 1034 complete and 0 interrupted iterations
+analyze   [  12% ] 0017/0100 VUs  0m35.0s/5m0s  20.00 iters/s
+mypage    [  12% ] 001/020 VUs    0m35.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m25.0s      
+
+running (0m41.0s), 0018/0121 VUs, 1064 complete and 0 interrupted iterations
+analyze   [  12% ] 0017/0100 VUs  0m36.0s/5m0s  20.00 iters/s
+mypage    [  12% ] 001/020 VUs    0m36.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m24.0s      
+
+running (0m42.0s), 0018/0121 VUs, 1094 complete and 0 interrupted iterations
+analyze   [  12% ] 0017/0100 VUs  0m37.0s/5m0s  20.00 iters/s
+mypage    [  12% ] 001/020 VUs    0m37.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m23.0s      
+
+running (0m43.0s), 0018/0121 VUs, 1124 complete and 0 interrupted iterations
+analyze   [  13% ] 0017/0100 VUs  0m38.0s/5m0s  20.00 iters/s
+mypage    [  13% ] 001/020 VUs    0m38.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m22.0s      
+
+running (0m44.0s), 0018/0121 VUs, 1154 complete and 0 interrupted iterations
+analyze   [  13% ] 0017/0100 VUs  0m39.0s/5m0s  20.00 iters/s
+mypage    [  13% ] 001/020 VUs    0m39.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m21.0s      
+
+running (0m45.0s), 0018/0121 VUs, 1184 complete and 0 interrupted iterations
+analyze   [  13% ] 0017/0100 VUs  0m40.0s/5m0s  20.00 iters/s
+mypage    [  13% ] 001/020 VUs    0m40.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m20.0s      
+
+running (0m46.0s), 0018/0121 VUs, 1214 complete and 0 interrupted iterations
+analyze   [  14% ] 0017/0100 VUs  0m41.0s/5m0s  20.00 iters/s
+mypage    [  14% ] 001/020 VUs    0m41.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m19.0s      
+
+running (0m47.0s), 0018/0121 VUs, 1244 complete and 0 interrupted iterations
+analyze   [  14% ] 0017/0100 VUs  0m42.0s/5m0s  20.00 iters/s
+mypage    [  14% ] 001/020 VUs    0m42.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m18.0s      
+
+running (0m48.0s), 0018/0121 VUs, 1274 complete and 0 interrupted iterations
+analyze   [  14% ] 0017/0100 VUs  0m43.0s/5m0s  20.00 iters/s
+mypage    [  14% ] 001/020 VUs    0m43.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m17.0s      
+
+running (0m49.0s), 0018/0121 VUs, 1304 complete and 0 interrupted iterations
+analyze   [  15% ] 0017/0100 VUs  0m44.0s/5m0s  20.00 iters/s
+mypage    [  15% ] 001/020 VUs    0m44.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m16.0s      
+
+running (0m50.0s), 0018/0121 VUs, 1334 complete and 0 interrupted iterations
+analyze   [  15% ] 0017/0100 VUs  0m45.0s/5m0s  20.00 iters/s
+mypage    [  15% ] 001/020 VUs    0m45.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m15.0s      
+
+running (0m51.0s), 0018/0121 VUs, 1364 complete and 0 interrupted iterations
+analyze   [  15% ] 0017/0100 VUs  0m46.0s/5m0s  20.00 iters/s
+mypage    [  15% ] 001/020 VUs    0m46.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m14.0s      
+
+running (0m52.0s), 0018/0121 VUs, 1394 complete and 0 interrupted iterations
+analyze   [  16% ] 0017/0100 VUs  0m47.0s/5m0s  20.00 iters/s
+mypage    [  16% ] 001/020 VUs    0m47.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m13.0s      
+
+running (0m53.0s), 0018/0121 VUs, 1424 complete and 0 interrupted iterations
+analyze   [  16% ] 0017/0100 VUs  0m48.0s/5m0s  20.00 iters/s
+mypage    [  16% ] 001/020 VUs    0m48.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m12.0s      
+
+running (0m54.0s), 0018/0121 VUs, 1454 complete and 0 interrupted iterations
+analyze   [  16% ] 0017/0100 VUs  0m49.0s/5m0s  20.00 iters/s
+mypage    [  16% ] 001/020 VUs    0m49.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m11.0s      
+
+running (0m55.0s), 0018/0121 VUs, 1484 complete and 0 interrupted iterations
+analyze   [  17% ] 0017/0100 VUs  0m50.0s/5m0s  20.00 iters/s
+mypage    [  17% ] 001/020 VUs    0m50.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m10.0s      
+
+running (0m56.0s), 0018/0121 VUs, 1514 complete and 0 interrupted iterations
+analyze   [  17% ] 0017/0100 VUs  0m51.0s/5m0s  20.00 iters/s
+mypage    [  17% ] 001/020 VUs    0m51.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m09.0s      
+
+running (0m57.0s), 0018/0121 VUs, 1544 complete and 0 interrupted iterations
+analyze   [  17% ] 0017/0100 VUs  0m52.0s/5m0s  20.00 iters/s
+mypage    [  17% ] 001/020 VUs    0m52.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m08.0s      
+
+running (0m58.0s), 0018/0121 VUs, 1574 complete and 0 interrupted iterations
+analyze   [  18% ] 0017/0100 VUs  0m53.0s/5m0s  20.00 iters/s
+mypage    [  18% ] 001/020 VUs    0m53.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m07.0s      
+
+running (0m59.0s), 0018/0121 VUs, 1604 complete and 0 interrupted iterations
+analyze   [  18% ] 0017/0100 VUs  0m54.0s/5m0s  20.00 iters/s
+mypage    [  18% ] 001/020 VUs    0m54.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m06.0s      
+
+running (1m00.0s), 0018/0121 VUs, 1634 complete and 0 interrupted iterations
+analyze   [  18% ] 0017/0100 VUs  0m55.0s/5m0s  20.00 iters/s
+mypage    [  18% ] 001/020 VUs    0m55.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m05.0s      
+
+running (1m01.0s), 0018/0121 VUs, 1664 complete and 0 interrupted iterations
+analyze   [  19% ] 0017/0100 VUs  0m56.0s/5m0s  20.00 iters/s
+mypage    [  19% ] 001/020 VUs    0m56.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m04.0s      
+
+running (1m02.0s), 0018/0121 VUs, 1694 complete and 0 interrupted iterations
+analyze   [  19% ] 0017/0100 VUs  0m57.0s/5m0s  20.00 iters/s
+mypage    [  19% ] 001/020 VUs    0m57.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m03.0s      
+
+running (1m03.0s), 0018/0121 VUs, 1724 complete and 0 interrupted iterations
+analyze   [  19% ] 0017/0100 VUs  0m58.0s/5m0s  20.00 iters/s
+mypage    [  19% ] 001/020 VUs    0m58.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m02.0s      
+
+running (1m04.0s), 0018/0121 VUs, 1754 complete and 0 interrupted iterations
+analyze   [  20% ] 0017/0100 VUs  0m59.0s/5m0s  20.00 iters/s
+mypage    [  20% ] 001/020 VUs    0m59.0s/5m0s  10.00 iters/s
+chaos   • [   0% ] waiting        0m01.0s      
+time="2026-12-15T03:55:48+09:00" level=info msg="FAULT_START=1797274548249" source=console
+
+running (1m05.0s), 0019/0121 VUs, 1784 complete and 0 interrupted iterations
+analyze   [  20% ] 0017/0100 VUs  1m00.0s/5m0s  20.00 iters/s
+mypage    [  20% ] 001/020 VUs    1m00.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m00.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m06.0s), 0023/0121 VUs, 1810 complete and 0 interrupted iterations
+analyze   [  20% ] 0021/0100 VUs  1m01.0s/5m0s  20.00 iters/s
+mypage    [  20% ] 001/020 VUs    1m01.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m01.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m07.0s), 0043/0121 VUs, 1820 complete and 0 interrupted iterations
+analyze   [  21% ] 0041/0100 VUs  1m02.0s/5m0s  20.00 iters/s
+mypage    [  21% ] 001/020 VUs    1m02.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m02.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m08.0s), 0063/0121 VUs, 1830 complete and 0 interrupted iterations
+analyze   [  21% ] 0061/0100 VUs  1m03.0s/5m0s  20.00 iters/s
+mypage    [  21% ] 001/020 VUs    1m03.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m03.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m09.0s), 0083/0121 VUs, 1840 complete and 0 interrupted iterations
+analyze   [  21% ] 0081/0100 VUs  1m04.0s/5m0s  20.00 iters/s
+mypage    [  21% ] 001/020 VUs    1m04.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m04.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m10.0s), 0102/0122 VUs, 1850 complete and 0 interrupted iterations
+analyze   [  22% ] 0100/0101 VUs  1m05.0s/5m0s  20.00 iters/s
+mypage    [  22% ] 001/020 VUs    1m05.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m05.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m11.0s), 0112/0132 VUs, 1860 complete and 0 interrupted iterations
+analyze   [  22% ] 0110/0111 VUs  1m06.0s/5m0s  20.00 iters/s
+mypage    [  22% ] 001/020 VUs    1m06.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m06.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m12.0s), 0122/0142 VUs, 1870 complete and 0 interrupted iterations
+analyze   [  22% ] 0120/0121 VUs  1m07.0s/5m0s  20.00 iters/s
+mypage    [  22% ] 001/020 VUs    1m07.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m07.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m13.0s), 0132/0152 VUs, 1880 complete and 0 interrupted iterations
+analyze   [  23% ] 0130/0131 VUs  1m08.0s/5m0s  20.00 iters/s
+mypage    [  23% ] 001/020 VUs    1m08.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m08.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m14.0s), 0142/0162 VUs, 1890 complete and 0 interrupted iterations
+analyze   [  23% ] 0140/0141 VUs  1m09.0s/5m0s  20.00 iters/s
+mypage    [  23% ] 001/020 VUs    1m09.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m09.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m15.0s), 0152/0172 VUs, 1900 complete and 0 interrupted iterations
+analyze   [  23% ] 0150/0151 VUs  1m10.0s/5m0s  20.00 iters/s
+mypage    [  23% ] 001/020 VUs    1m10.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m10.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m16.0s), 0162/0182 VUs, 1910 complete and 0 interrupted iterations
+analyze   [  24% ] 0160/0161 VUs  1m11.0s/5m0s  20.00 iters/s
+mypage    [  24% ] 001/020 VUs    1m11.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m11.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m17.0s), 0172/0192 VUs, 1920 complete and 0 interrupted iterations
+analyze   [  24% ] 0170/0171 VUs  1m12.0s/5m0s  20.00 iters/s
+mypage    [  24% ] 001/020 VUs    1m12.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m12.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m18.0s), 0182/0202 VUs, 1930 complete and 0 interrupted iterations
+analyze   [  24% ] 0180/0181 VUs  1m13.0s/5m0s  20.00 iters/s
+mypage    [  24% ] 001/020 VUs    1m13.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m13.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m19.0s), 0192/0212 VUs, 1940 complete and 0 interrupted iterations
+analyze   [  25% ] 0190/0191 VUs  1m14.0s/5m0s  20.00 iters/s
+mypage    [  25% ] 001/020 VUs    1m14.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m14.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m20.0s), 0202/0222 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  25% ] 0200/0201 VUs  1m15.0s/5m0s  20.00 iters/s
+mypage    [  25% ] 001/020 VUs    1m15.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m15.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m21.0s), 0222/0232 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  25% ] 0210/0211 VUs  1m16.0s/5m0s  20.00 iters/s
+mypage    [  25% ] 011/020 VUs    1m16.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m16.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m22.0s), 0241/0243 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  26% ] 0220/0221 VUs  1m17.0s/5m0s  20.00 iters/s
+mypage    [  26% ] 020/021 VUs    1m17.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m17.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m23.0s), 0256/0258 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  26% ] 0230/0231 VUs  1m18.0s/5m0s  20.00 iters/s
+mypage    [  26% ] 025/026 VUs    1m18.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m18.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m24.0s), 0271/0273 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  26% ] 0240/0241 VUs  1m19.0s/5m0s  20.00 iters/s
+mypage    [  26% ] 030/031 VUs    1m19.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m19.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m25.0s), 0286/0288 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  27% ] 0250/0251 VUs  1m20.0s/5m0s  20.00 iters/s
+mypage    [  27% ] 035/036 VUs    1m20.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m20.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m26.0s), 0301/0303 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  27% ] 0260/0261 VUs  1m21.0s/5m0s  20.00 iters/s
+mypage    [  27% ] 040/041 VUs    1m21.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m21.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m27.0s), 0316/0318 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  27% ] 0270/0271 VUs  1m22.0s/5m0s  20.00 iters/s
+mypage    [  27% ] 045/046 VUs    1m22.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m22.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m28.0s), 0331/0333 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  28% ] 0280/0281 VUs  1m23.0s/5m0s  20.00 iters/s
+mypage    [  28% ] 050/051 VUs    1m23.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m23.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m29.0s), 0346/0348 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  28% ] 0290/0291 VUs  1m24.0s/5m0s  20.00 iters/s
+mypage    [  28% ] 055/056 VUs    1m24.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m24.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m30.0s), 0361/0363 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  28% ] 0300/0301 VUs  1m25.0s/5m0s  20.00 iters/s
+mypage    [  28% ] 060/061 VUs    1m25.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m25.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m31.0s), 0376/0378 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  29% ] 0310/0311 VUs  1m26.0s/5m0s  20.00 iters/s
+mypage    [  29% ] 065/066 VUs    1m26.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m26.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m32.0s), 0391/0393 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  29% ] 0320/0321 VUs  1m27.0s/5m0s  20.00 iters/s
+mypage    [  29% ] 070/071 VUs    1m27.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m27.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m33.0s), 0406/0406 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  29% ] 0330/0330 VUs  1m28.0s/5m0s  20.00 iters/s
+mypage    [  29% ] 075/075 VUs    1m28.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m28.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m34.0s), 0421/0423 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  30% ] 0340/0341 VUs  1m29.0s/5m0s  20.00 iters/s
+mypage    [  30% ] 080/081 VUs    1m29.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m29.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m35.0s), 0436/0438 VUs, 1950 complete and 0 interrupted iterations
+analyze   [  30% ] 0350/0351 VUs  1m30.0s/5m0s  20.00 iters/s
+mypage    [  30% ] 085/086 VUs    1m30.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m30.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m36.0s), 0426/0438 VUs, 1990 complete and 0 interrupted iterations
+analyze   [  30% ] 0350/0351 VUs  1m31.0s/5m0s  20.00 iters/s
+mypage    [  30% ] 075/086 VUs    1m31.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m31.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m37.0s), 0426/0438 VUs, 2020 complete and 0 interrupted iterations
+analyze   [  31% ] 0350/0351 VUs  1m32.0s/5m0s  20.00 iters/s
+mypage    [  31% ] 075/086 VUs    1m32.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m32.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m38.0s), 0426/0438 VUs, 2050 complete and 0 interrupted iterations
+analyze   [  31% ] 0350/0351 VUs  1m33.0s/5m0s  20.00 iters/s
+mypage    [  31% ] 075/086 VUs    1m33.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m33.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m39.0s), 0426/0438 VUs, 2080 complete and 0 interrupted iterations
+analyze   [  31% ] 0350/0351 VUs  1m34.0s/5m0s  20.00 iters/s
+mypage    [  31% ] 075/086 VUs    1m34.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m34.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m40.0s), 0426/0438 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  32% ] 0350/0351 VUs  1m35.0s/5m0s  20.00 iters/s
+mypage    [  32% ] 075/086 VUs    1m35.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m35.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m41.0s), 0446/0448 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  32% ] 0360/0361 VUs  1m36.0s/5m0s  20.00 iters/s
+mypage    [  32% ] 085/086 VUs    1m36.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m36.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m42.0s), 0461/0463 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  32% ] 0370/0371 VUs  1m37.0s/5m0s  20.00 iters/s
+mypage    [  32% ] 090/091 VUs    1m37.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m37.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m43.0s), 0476/0478 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  33% ] 0380/0381 VUs  1m38.0s/5m0s  20.00 iters/s
+mypage    [  33% ] 095/096 VUs    1m38.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m38.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m44.0s), 0491/0493 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  33% ] 0390/0391 VUs  1m39.0s/5m0s  20.00 iters/s
+mypage    [  33% ] 100/101 VUs    1m39.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m39.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m45.0s), 0506/0508 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  33% ] 0400/0401 VUs  1m40.0s/5m0s  20.00 iters/s
+mypage    [  33% ] 105/106 VUs    1m40.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m40.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m46.0s), 0521/0523 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  34% ] 0410/0411 VUs  1m41.0s/5m0s  20.00 iters/s
+mypage    [  34% ] 110/111 VUs    1m41.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m41.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m47.0s), 0536/0538 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  34% ] 0420/0421 VUs  1m42.0s/5m0s  20.00 iters/s
+mypage    [  34% ] 115/116 VUs    1m42.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m42.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m48.0s), 0551/0553 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  34% ] 0430/0431 VUs  1m43.0s/5m0s  20.00 iters/s
+mypage    [  34% ] 120/121 VUs    1m43.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m43.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m49.0s), 0566/0568 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  35% ] 0440/0441 VUs  1m44.0s/5m0s  20.00 iters/s
+mypage    [  35% ] 125/126 VUs    1m44.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m44.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m50.0s), 0581/0583 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  35% ] 0450/0451 VUs  1m45.0s/5m0s  20.00 iters/s
+mypage    [  35% ] 130/131 VUs    1m45.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m45.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m51.0s), 0596/0598 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  35% ] 0460/0461 VUs  1m46.0s/5m0s  20.00 iters/s
+mypage    [  35% ] 135/136 VUs    1m46.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m46.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m52.0s), 0611/0613 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  36% ] 0470/0471 VUs  1m47.0s/5m0s  20.00 iters/s
+mypage    [  36% ] 140/141 VUs    1m47.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m47.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m53.0s), 0626/0628 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  36% ] 0480/0481 VUs  1m48.0s/5m0s  20.00 iters/s
+mypage    [  36% ] 145/146 VUs    1m48.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m48.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m54.0s), 0641/0643 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  36% ] 0490/0491 VUs  1m49.0s/5m0s  20.00 iters/s
+mypage    [  36% ] 150/151 VUs    1m49.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m49.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m55.0s), 0656/0658 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  37% ] 0500/0501 VUs  1m50.0s/5m0s  20.00 iters/s
+mypage    [  37% ] 155/156 VUs    1m50.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m50.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m56.0s), 0671/0673 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  37% ] 0510/0511 VUs  1m51.0s/5m0s  20.00 iters/s
+mypage    [  37% ] 160/161 VUs    1m51.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m51.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m57.0s), 0686/0688 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  37% ] 0520/0521 VUs  1m52.0s/5m0s  20.00 iters/s
+mypage    [  37% ] 165/166 VUs    1m52.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m52.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m58.0s), 0701/0703 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  38% ] 0530/0531 VUs  1m53.0s/5m0s  20.00 iters/s
+mypage    [  38% ] 170/171 VUs    1m53.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m53.0s/3m0s  0/1 iters, 1 per VU
+
+running (1m59.0s), 0716/0718 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  38% ] 0540/0541 VUs  1m54.0s/5m0s  20.00 iters/s
+mypage    [  38% ] 175/176 VUs    1m54.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m54.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m00.0s), 0731/0733 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  38% ] 0550/0551 VUs  1m55.0s/5m0s  20.00 iters/s
+mypage    [  38% ] 180/181 VUs    1m55.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m55.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m01.0s), 0746/0748 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  39% ] 0560/0561 VUs  1m56.0s/5m0s  20.00 iters/s
+mypage    [  39% ] 185/186 VUs    1m56.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m56.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m02.0s), 0761/0763 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  39% ] 0570/0571 VUs  1m57.0s/5m0s  20.00 iters/s
+mypage    [  39% ] 190/191 VUs    1m57.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m57.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m03.0s), 0776/0778 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  39% ] 0580/0581 VUs  1m58.0s/5m0s  20.00 iters/s
+mypage    [  39% ] 195/196 VUs    1m58.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m58.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:56:47+09:00" level=warning msg="Insufficient VUs, reached 200 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=mypage
+
+running (2m04.0s), 0791/0792 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  40% ] 0590/0591 VUs  1m59.0s/5m0s  20.00 iters/s
+mypage    [  40% ] 200/200 VUs    1m59.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          0m59.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m05.0s), 0801/0802 VUs, 2110 complete and 0 interrupted iterations
+analyze   [  40% ] 0600/0601 VUs  2m00.0s/5m0s  20.00 iters/s
+mypage    [  40% ] 200/200 VUs    2m00.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m00.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m06.0s), 0800/0802 VUs, 2140 complete and 0 interrupted iterations
+analyze   [  40% ] 0600/0601 VUs  2m01.0s/5m0s  20.00 iters/s
+mypage    [  40% ] 199/200 VUs    2m01.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m01.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m07.0s), 0800/0802 VUs, 2170 complete and 0 interrupted iterations
+analyze   [  41% ] 0600/0601 VUs  2m02.0s/5m0s  20.00 iters/s
+mypage    [  41% ] 199/200 VUs    2m02.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m02.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m08.0s), 0800/0802 VUs, 2200 complete and 0 interrupted iterations
+analyze   [  41% ] 0600/0601 VUs  2m03.0s/5m0s  20.00 iters/s
+mypage    [  41% ] 199/200 VUs    2m03.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m03.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m09.0s), 0800/0802 VUs, 2230 complete and 0 interrupted iterations
+analyze   [  41% ] 0600/0601 VUs  2m04.0s/5m0s  20.00 iters/s
+mypage    [  41% ] 199/200 VUs    2m04.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m04.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m10.0s), 0800/0802 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  42% ] 0600/0601 VUs  2m05.0s/5m0s  20.00 iters/s
+mypage    [  42% ] 199/200 VUs    2m05.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m05.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m11.0s), 0811/0812 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  42% ] 0610/0611 VUs  2m06.0s/5m0s  20.00 iters/s
+mypage    [  42% ] 200/200 VUs    2m06.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m06.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m12.0s), 0821/0822 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  42% ] 0620/0621 VUs  2m07.0s/5m0s  20.00 iters/s
+mypage    [  42% ] 200/200 VUs    2m07.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m07.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m13.0s), 0831/0832 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  43% ] 0630/0631 VUs  2m08.0s/5m0s  20.00 iters/s
+mypage    [  43% ] 200/200 VUs    2m08.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m08.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m14.0s), 0841/0842 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  43% ] 0640/0641 VUs  2m09.0s/5m0s  20.00 iters/s
+mypage    [  43% ] 200/200 VUs    2m09.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m09.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m15.0s), 0851/0852 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  43% ] 0650/0651 VUs  2m10.0s/5m0s  20.00 iters/s
+mypage    [  43% ] 200/200 VUs    2m10.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m10.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m16.0s), 0861/0862 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  44% ] 0660/0661 VUs  2m11.0s/5m0s  20.00 iters/s
+mypage    [  44% ] 200/200 VUs    2m11.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m11.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m17.0s), 0871/0872 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  44% ] 0670/0671 VUs  2m12.0s/5m0s  20.00 iters/s
+mypage    [  44% ] 200/200 VUs    2m12.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m12.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m18.0s), 0881/0882 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  44% ] 0680/0681 VUs  2m13.0s/5m0s  20.00 iters/s
+mypage    [  44% ] 200/200 VUs    2m13.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m13.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m19.0s), 0891/0892 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  45% ] 0690/0691 VUs  2m14.0s/5m0s  20.00 iters/s
+mypage    [  45% ] 200/200 VUs    2m14.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m14.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m20.0s), 0901/0902 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  45% ] 0700/0701 VUs  2m15.0s/5m0s  20.00 iters/s
+mypage    [  45% ] 200/200 VUs    2m15.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m15.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m21.0s), 0911/0912 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  45% ] 0710/0711 VUs  2m16.0s/5m0s  20.00 iters/s
+mypage    [  45% ] 200/200 VUs    2m16.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m16.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m22.0s), 0921/0922 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  46% ] 0720/0721 VUs  2m17.0s/5m0s  20.00 iters/s
+mypage    [  46% ] 200/200 VUs    2m17.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m17.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m23.0s), 0931/0932 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  46% ] 0730/0731 VUs  2m18.0s/5m0s  20.00 iters/s
+mypage    [  46% ] 200/200 VUs    2m18.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m18.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m24.0s), 0941/0942 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  46% ] 0740/0741 VUs  2m19.0s/5m0s  20.00 iters/s
+mypage    [  46% ] 200/200 VUs    2m19.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m19.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m25.0s), 0951/0952 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  47% ] 0750/0751 VUs  2m20.0s/5m0s  20.00 iters/s
+mypage    [  47% ] 200/200 VUs    2m20.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m20.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m26.0s), 0961/0962 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  47% ] 0760/0761 VUs  2m21.0s/5m0s  20.00 iters/s
+mypage    [  47% ] 200/200 VUs    2m21.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m21.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m27.0s), 0971/0972 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  47% ] 0770/0771 VUs  2m22.0s/5m0s  20.00 iters/s
+mypage    [  47% ] 200/200 VUs    2m22.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m22.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m28.0s), 0981/0982 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  48% ] 0780/0781 VUs  2m23.0s/5m0s  20.00 iters/s
+mypage    [  48% ] 200/200 VUs    2m23.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m23.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m29.0s), 0991/0992 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  48% ] 0790/0791 VUs  2m24.0s/5m0s  20.00 iters/s
+mypage    [  48% ] 200/200 VUs    2m24.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m24.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m30.0s), 1001/1002 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  48% ] 0800/0801 VUs  2m25.0s/5m0s  20.00 iters/s
+mypage    [  48% ] 200/200 VUs    2m25.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m25.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m31.0s), 1011/1012 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  49% ] 0810/0811 VUs  2m26.0s/5m0s  20.00 iters/s
+mypage    [  49% ] 200/200 VUs    2m26.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m26.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m32.0s), 1021/1022 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  49% ] 0820/0821 VUs  2m27.0s/5m0s  20.00 iters/s
+mypage    [  49% ] 200/200 VUs    2m27.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m27.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m33.0s), 1031/1032 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  49% ] 0830/0831 VUs  2m28.0s/5m0s  20.00 iters/s
+mypage    [  49% ] 200/200 VUs    2m28.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m28.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m34.0s), 1041/1041 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  50% ] 0840/0840 VUs  2m29.0s/5m0s  20.00 iters/s
+mypage    [  50% ] 200/200 VUs    2m29.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m29.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m35.0s), 1051/1051 VUs, 2260 complete and 0 interrupted iterations
+analyze   [  50% ] 0850/0850 VUs  2m30.0s/5m0s  20.00 iters/s
+mypage    [  50% ] 200/200 VUs    2m30.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m30.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m36.0s), 1050/1052 VUs, 2290 complete and 0 interrupted iterations
+analyze   [  50% ] 0850/0851 VUs  2m31.0s/5m0s  20.00 iters/s
+mypage    [  50% ] 199/200 VUs    2m31.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m31.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m37.0s), 1050/1052 VUs, 2320 complete and 0 interrupted iterations
+analyze   [  51% ] 0850/0851 VUs  2m32.0s/5m0s  20.00 iters/s
+mypage    [  51% ] 199/200 VUs    2m32.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m32.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m38.0s), 1046/1052 VUs, 2354 complete and 0 interrupted iterations
+analyze   [  51% ] 0850/0851 VUs  2m33.0s/5m0s  20.00 iters/s
+mypage    [  51% ] 195/200 VUs    2m33.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m33.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m39.0s), 1045/1052 VUs, 2385 complete and 0 interrupted iterations
+analyze   [  51% ] 0850/0851 VUs  2m34.0s/5m0s  20.00 iters/s
+mypage    [  51% ] 194/200 VUs    2m34.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m34.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m40.0s), 1045/1052 VUs, 2415 complete and 0 interrupted iterations
+analyze   [  52% ] 0850/0851 VUs  2m35.0s/5m0s  20.00 iters/s
+mypage    [  52% ] 194/200 VUs    2m35.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m35.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m41.0s), 1061/1062 VUs, 2415 complete and 0 interrupted iterations
+analyze   [  52% ] 0860/0861 VUs  2m36.0s/5m0s  20.00 iters/s
+mypage    [  52% ] 200/200 VUs    2m36.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m36.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m42.0s), 1071/1072 VUs, 2415 complete and 0 interrupted iterations
+analyze   [  52% ] 0870/0871 VUs  2m37.0s/5m0s  20.00 iters/s
+mypage    [  52% ] 200/200 VUs    2m37.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m37.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m43.0s), 1081/1082 VUs, 2415 complete and 0 interrupted iterations
+analyze   [  53% ] 0880/0881 VUs  2m38.0s/5m0s  20.00 iters/s
+mypage    [  53% ] 200/200 VUs    2m38.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m38.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m44.0s), 1091/1092 VUs, 2415 complete and 0 interrupted iterations
+analyze   [  53% ] 0890/0891 VUs  2m39.0s/5m0s  20.00 iters/s
+mypage    [  53% ] 200/200 VUs    2m39.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m39.0s/3m0s  0/1 iters, 1 per VU
+
+running (2m45.0s), 1101/1102 VUs, 2415 complete and 0 interrupted iterations
+analyze   [  53% ] 0900/0901 VUs  2m40.0s/5m0s  20.00 iters/s
+mypage    [  53% ] 200/200 VUs    2m40.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m40.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:28+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:28+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:28+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:28+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:29+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m46.0s), 1111/1112 VUs, 2420 complete and 0 interrupted iterations
+analyze   [  54% ] 0910/0911 VUs  2m41.0s/5m0s  20.00 iters/s
+mypage    [  54% ] 200/200 VUs    2m41.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m41.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:29+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:29+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:29+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:29+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:30+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m47.0s), 1121/1122 VUs, 2425 complete and 0 interrupted iterations
+analyze   [  54% ] 0920/0921 VUs  2m42.0s/5m0s  20.00 iters/s
+mypage    [  54% ] 200/200 VUs    2m42.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m42.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:30+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:30+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:30+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:30+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:31+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m48.0s), 1131/1132 VUs, 2430 complete and 0 interrupted iterations
+analyze   [  54% ] 0930/0931 VUs  2m43.0s/5m0s  20.00 iters/s
+mypage    [  54% ] 200/200 VUs    2m43.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m43.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:31+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:31+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:31+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:31+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:32+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m49.0s), 1141/1142 VUs, 2435 complete and 0 interrupted iterations
+analyze   [  55% ] 0940/0941 VUs  2m44.0s/5m0s  20.00 iters/s
+mypage    [  55% ] 200/200 VUs    2m44.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m44.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:32+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:32+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:32+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:32+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:33+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m50.0s), 1151/1152 VUs, 2440 complete and 0 interrupted iterations
+analyze   [  55% ] 0950/0951 VUs  2m45.0s/5m0s  20.00 iters/s
+mypage    [  55% ] 200/200 VUs    2m45.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m45.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:33+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:33+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:33+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:33+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:34+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m51.0s), 1161/1162 VUs, 2445 complete and 0 interrupted iterations
+analyze   [  55% ] 0960/0961 VUs  2m46.0s/5m0s  20.00 iters/s
+mypage    [  55% ] 200/200 VUs    2m46.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m46.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:34+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:34+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:34+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:34+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:35+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m52.0s), 1171/1172 VUs, 2450 complete and 0 interrupted iterations
+analyze   [  56% ] 0970/0971 VUs  2m47.0s/5m0s  20.00 iters/s
+mypage    [  56% ] 200/200 VUs    2m47.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m47.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:35+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:35+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:35+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:35+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:36+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m53.0s), 1181/1182 VUs, 2455 complete and 0 interrupted iterations
+analyze   [  56% ] 0980/0981 VUs  2m48.0s/5m0s  20.00 iters/s
+mypage    [  56% ] 200/200 VUs    2m48.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m48.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:36+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:36+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:36+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:36+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:37+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m54.0s), 1191/1192 VUs, 2460 complete and 0 interrupted iterations
+analyze   [  56% ] 0990/0991 VUs  2m49.0s/5m0s  20.00 iters/s
+mypage    [  56% ] 200/200 VUs    2m49.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m49.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:37+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:37+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:37+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:37+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:38+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m55.0s), 1201/1202 VUs, 2465 complete and 0 interrupted iterations
+analyze   [  57% ] 1000/1001 VUs  2m50.0s/5m0s  20.00 iters/s
+mypage    [  57% ] 200/200 VUs    2m50.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m50.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:38+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:38+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:38+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:38+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:39+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m56.0s), 1211/1212 VUs, 2470 complete and 0 interrupted iterations
+analyze   [  57% ] 1010/1011 VUs  2m51.0s/5m0s  20.00 iters/s
+mypage    [  57% ] 200/200 VUs    2m51.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m51.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:39+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:39+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:39+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:39+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:40+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m57.0s), 1221/1222 VUs, 2475 complete and 0 interrupted iterations
+analyze   [  57% ] 1020/1021 VUs  2m52.0s/5m0s  20.00 iters/s
+mypage    [  57% ] 200/200 VUs    2m52.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m52.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:40+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:40+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:40+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:40+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:41+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m58.0s), 1231/1232 VUs, 2480 complete and 0 interrupted iterations
+analyze   [  58% ] 1030/1031 VUs  2m53.0s/5m0s  20.00 iters/s
+mypage    [  58% ] 200/200 VUs    2m53.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m53.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:41+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:41+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:41+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:41+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:42+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (2m59.0s), 1241/1242 VUs, 2485 complete and 0 interrupted iterations
+analyze   [  58% ] 1040/1041 VUs  2m54.0s/5m0s  20.00 iters/s
+mypage    [  58% ] 200/200 VUs    2m54.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m54.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:42+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:42+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:42+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:42+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:43+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m00.0s), 1251/1252 VUs, 2490 complete and 0 interrupted iterations
+analyze   [  58% ] 1050/1051 VUs  2m55.0s/5m0s  20.00 iters/s
+mypage    [  58% ] 200/200 VUs    2m55.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m55.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:43+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:43+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:43+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:43+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:44+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m01.0s), 1261/1262 VUs, 2495 complete and 0 interrupted iterations
+analyze   [  59% ] 1060/1061 VUs  2m56.0s/5m0s  20.00 iters/s
+mypage    [  59% ] 200/200 VUs    2m56.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m56.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:44+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:44+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:44+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:44+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:45+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m02.0s), 1271/1272 VUs, 2500 complete and 0 interrupted iterations
+analyze   [  59% ] 1070/1071 VUs  2m57.0s/5m0s  20.00 iters/s
+mypage    [  59% ] 200/200 VUs    2m57.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m57.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:45+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:45+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:45+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:45+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:46+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m03.0s), 1281/1282 VUs, 2505 complete and 0 interrupted iterations
+analyze   [  59% ] 1080/1081 VUs  2m58.0s/5m0s  20.00 iters/s
+mypage    [  59% ] 200/200 VUs    2m58.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m58.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:46+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:46+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:46+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:46+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:47+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m04.0s), 1291/1292 VUs, 2510 complete and 0 interrupted iterations
+analyze   [  60% ] 1090/1091 VUs  2m59.0s/5m0s  20.00 iters/s
+mypage    [  60% ] 200/200 VUs    2m59.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          1m59.0s/3m0s  0/1 iters, 1 per VU
+
+running (3m05.0s), 1301/1302 VUs, 2510 complete and 0 interrupted iterations
+analyze   [  60% ] 1100/1101 VUs  3m00.0s/5m0s  20.00 iters/s
+mypage    [  60% ] 200/200 VUs    3m00.0s/5m0s  10.00 iters/s
+chaos     [   0% ] 1 VUs          2m00.0s/3m0s  0/1 iters, 1 per VU
+time="2026-12-15T03:57:48+09:00" level=info msg="FAULT_END=1797274668262" source=console
+time="2026-12-15T03:57:48+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:48+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:48+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:48+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:48+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:48+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m06.0s), 1295/1302 VUs, 2544 complete and 0 interrupted iterations
+analyze   [  60% ] 1096/1101 VUs  3m01.0s/5m0s  20.00 iters/s
+mypage    [  60% ] 199/200 VUs    3m01.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:49+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m07.0s), 1269/1302 VUs, 2600 complete and 0 interrupted iterations
+analyze   [  61% ] 1070/1101 VUs  3m02.0s/5m0s  20.00 iters/s
+mypage    [  61% ] 199/200 VUs    3m02.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:50+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m08.0s), 1216/1302 VUs, 2683 complete and 0 interrupted iterations
+analyze   [  61% ] 1017/1101 VUs  3m03.0s/5m0s  20.00 iters/s
+mypage    [  61% ] 199/200 VUs    3m03.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:51+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m09.0s), 1140/1302 VUs, 2789 complete and 0 interrupted iterations
+analyze   [  61% ] 0941/1101 VUs  3m04.0s/5m0s  20.00 iters/s
+mypage    [  61% ] 199/200 VUs    3m04.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+time="2026-12-15T03:57:52+09:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/mypage\": request timeout"
+
+running (3m10.0s), 1041/1302 VUs, 2918 complete and 0 interrupted iterations
+analyze   [  62% ] 0843/1101 VUs  3m05.0s/5m0s  20.00 iters/s
+mypage    [  62% ] 198/200 VUs    3m05.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m11.0s), 0938/1302 VUs, 3043 complete and 0 interrupted iterations
+analyze   [  62% ] 0738/1101 VUs  3m06.0s/5m0s  20.00 iters/s
+mypage    [  62% ] 200/200 VUs    3m06.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m12.0s), 0808/1302 VUs, 3198 complete and 0 interrupted iterations
+analyze   [  62% ] 0631/1101 VUs  3m07.0s/5m0s  20.00 iters/s
+mypage    [  62% ] 177/200 VUs    3m07.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m13.0s), 0676/1302 VUs, 3360 complete and 0 interrupted iterations
+analyze   [  63% ] 0530/1101 VUs  3m08.0s/5m0s  20.00 iters/s
+mypage    [  63% ] 146/200 VUs    3m08.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m14.0s), 0515/1302 VUs, 3551 complete and 0 interrupted iterations
+analyze   [  63% ] 0423/1101 VUs  3m09.0s/5m0s  20.00 iters/s
+mypage    [  63% ] 092/200 VUs    3m09.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m15.0s), 0364/1302 VUs, 3732 complete and 0 interrupted iterations
+analyze   [  63% ] 0318/1101 VUs  3m10.0s/5m0s  20.00 iters/s
+mypage    [  63% ] 046/200 VUs    3m10.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m16.0s), 0221/1302 VUs, 3905 complete and 0 interrupted iterations
+analyze   [  64% ] 0214/1101 VUs  3m11.0s/5m0s  20.00 iters/s
+mypage    [  64% ] 007/200 VUs    3m11.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m17.0s), 0111/1302 VUs, 4045 complete and 0 interrupted iterations
+analyze   [  64% ] 0110/1101 VUs  3m12.0s/5m0s  20.00 iters/s
+mypage    [  64% ] 001/200 VUs    3m12.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m18.0s), 0018/1302 VUs, 4168 complete and 0 interrupted iterations
+analyze   [  64% ] 0017/1101 VUs  3m13.0s/5m0s  20.00 iters/s
+mypage    [  64% ] 001/200 VUs    3m13.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m19.0s), 0018/1302 VUs, 4198 complete and 0 interrupted iterations
+analyze   [  65% ] 0017/1101 VUs  3m14.0s/5m0s  20.00 iters/s
+mypage    [  65% ] 001/200 VUs    3m14.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m20.0s), 0018/1302 VUs, 4228 complete and 0 interrupted iterations
+analyze   [  65% ] 0017/1101 VUs  3m15.0s/5m0s  20.00 iters/s
+mypage    [  65% ] 001/200 VUs    3m15.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m21.0s), 0018/1302 VUs, 4258 complete and 0 interrupted iterations
+analyze   [  65% ] 0017/1101 VUs  3m16.0s/5m0s  20.00 iters/s
+mypage    [  65% ] 001/200 VUs    3m16.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m22.0s), 0018/1302 VUs, 4288 complete and 0 interrupted iterations
+analyze   [  66% ] 0017/1101 VUs  3m17.0s/5m0s  20.00 iters/s
+mypage    [  66% ] 001/200 VUs    3m17.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m23.0s), 0018/1302 VUs, 4318 complete and 0 interrupted iterations
+analyze   [  66% ] 0017/1101 VUs  3m18.0s/5m0s  20.00 iters/s
+mypage    [  66% ] 001/200 VUs    3m18.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m24.0s), 0018/1302 VUs, 4348 complete and 0 interrupted iterations
+analyze   [  66% ] 0017/1101 VUs  3m19.0s/5m0s  20.00 iters/s
+mypage    [  66% ] 001/200 VUs    3m19.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m25.0s), 0018/1302 VUs, 4378 complete and 0 interrupted iterations
+analyze   [  67% ] 0017/1101 VUs  3m20.0s/5m0s  20.00 iters/s
+mypage    [  67% ] 001/200 VUs    3m20.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m26.0s), 0018/1302 VUs, 4408 complete and 0 interrupted iterations
+analyze   [  67% ] 0017/1101 VUs  3m21.0s/5m0s  20.00 iters/s
+mypage    [  67% ] 001/200 VUs    3m21.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m27.0s), 0018/1302 VUs, 4438 complete and 0 interrupted iterations
+analyze   [  67% ] 0017/1101 VUs  3m22.0s/5m0s  20.00 iters/s
+mypage    [  67% ] 001/200 VUs    3m22.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m28.0s), 0018/1302 VUs, 4468 complete and 0 interrupted iterations
+analyze   [  68% ] 0017/1101 VUs  3m23.0s/5m0s  20.00 iters/s
+mypage    [  68% ] 001/200 VUs    3m23.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m29.0s), 0018/1302 VUs, 4498 complete and 0 interrupted iterations
+analyze   [  68% ] 0017/1101 VUs  3m24.0s/5m0s  20.00 iters/s
+mypage    [  68% ] 001/200 VUs    3m24.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m30.0s), 0018/1302 VUs, 4528 complete and 0 interrupted iterations
+analyze   [  68% ] 0017/1101 VUs  3m25.0s/5m0s  20.00 iters/s
+mypage    [  68% ] 001/200 VUs    3m25.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m31.0s), 0018/1302 VUs, 4558 complete and 0 interrupted iterations
+analyze   [  69% ] 0017/1101 VUs  3m26.0s/5m0s  20.00 iters/s
+mypage    [  69% ] 001/200 VUs    3m26.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m32.0s), 0018/1302 VUs, 4588 complete and 0 interrupted iterations
+analyze   [  69% ] 0017/1101 VUs  3m27.0s/5m0s  20.00 iters/s
+mypage    [  69% ] 001/200 VUs    3m27.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m33.0s), 0018/1302 VUs, 4618 complete and 0 interrupted iterations
+analyze   [  69% ] 0017/1101 VUs  3m28.0s/5m0s  20.00 iters/s
+mypage    [  69% ] 001/200 VUs    3m28.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m34.0s), 0018/1302 VUs, 4648 complete and 0 interrupted iterations
+analyze   [  70% ] 0017/1101 VUs  3m29.0s/5m0s  20.00 iters/s
+mypage    [  70% ] 001/200 VUs    3m29.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m35.0s), 0018/1302 VUs, 4678 complete and 0 interrupted iterations
+analyze   [  70% ] 0017/1101 VUs  3m30.0s/5m0s  20.00 iters/s
+mypage    [  70% ] 001/200 VUs    3m30.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m36.0s), 0018/1302 VUs, 4708 complete and 0 interrupted iterations
+analyze   [  70% ] 0017/1101 VUs  3m31.0s/5m0s  20.00 iters/s
+mypage    [  70% ] 001/200 VUs    3m31.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m37.0s), 0018/1302 VUs, 4738 complete and 0 interrupted iterations
+analyze   [  71% ] 0017/1101 VUs  3m32.0s/5m0s  20.00 iters/s
+mypage    [  71% ] 001/200 VUs    3m32.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m38.0s), 0018/1302 VUs, 4768 complete and 0 interrupted iterations
+analyze   [  71% ] 0017/1101 VUs  3m33.0s/5m0s  20.00 iters/s
+mypage    [  71% ] 001/200 VUs    3m33.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m39.0s), 0018/1302 VUs, 4798 complete and 0 interrupted iterations
+analyze   [  71% ] 0017/1101 VUs  3m34.0s/5m0s  20.00 iters/s
+mypage    [  71% ] 001/200 VUs    3m34.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m40.0s), 0018/1302 VUs, 4828 complete and 0 interrupted iterations
+analyze   [  72% ] 0017/1101 VUs  3m35.0s/5m0s  20.00 iters/s
+mypage    [  72% ] 001/200 VUs    3m35.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m41.0s), 0018/1302 VUs, 4858 complete and 0 interrupted iterations
+analyze   [  72% ] 0017/1101 VUs  3m36.0s/5m0s  20.00 iters/s
+mypage    [  72% ] 001/200 VUs    3m36.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m42.0s), 0018/1302 VUs, 4888 complete and 0 interrupted iterations
+analyze   [  72% ] 0017/1101 VUs  3m37.0s/5m0s  20.00 iters/s
+mypage    [  72% ] 001/200 VUs    3m37.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m43.0s), 0019/1302 VUs, 4917 complete and 0 interrupted iterations
+analyze   [  73% ] 0018/1101 VUs  3m38.0s/5m0s  20.00 iters/s
+mypage    [  73% ] 001/200 VUs    3m38.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m44.0s), 0018/1302 VUs, 4948 complete and 0 interrupted iterations
+analyze   [  73% ] 0017/1101 VUs  3m39.0s/5m0s  20.00 iters/s
+mypage    [  73% ] 001/200 VUs    3m39.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m45.0s), 0018/1302 VUs, 4978 complete and 0 interrupted iterations
+analyze   [  73% ] 0017/1101 VUs  3m40.0s/5m0s  20.00 iters/s
+mypage    [  73% ] 001/200 VUs    3m40.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m46.0s), 0018/1302 VUs, 5008 complete and 0 interrupted iterations
+analyze   [  74% ] 0017/1101 VUs  3m41.0s/5m0s  20.00 iters/s
+mypage    [  74% ] 001/200 VUs    3m41.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m47.0s), 0018/1302 VUs, 5038 complete and 0 interrupted iterations
+analyze   [  74% ] 0017/1101 VUs  3m42.0s/5m0s  20.00 iters/s
+mypage    [  74% ] 001/200 VUs    3m42.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m48.0s), 0018/1302 VUs, 5068 complete and 0 interrupted iterations
+analyze   [  74% ] 0017/1101 VUs  3m43.0s/5m0s  20.00 iters/s
+mypage    [  74% ] 001/200 VUs    3m43.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m49.0s), 0018/1302 VUs, 5098 complete and 0 interrupted iterations
+analyze   [  75% ] 0017/1101 VUs  3m44.0s/5m0s  20.00 iters/s
+mypage    [  75% ] 001/200 VUs    3m44.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m50.0s), 0018/1302 VUs, 5128 complete and 0 interrupted iterations
+analyze   [  75% ] 0017/1101 VUs  3m45.0s/5m0s  20.00 iters/s
+mypage    [  75% ] 001/200 VUs    3m45.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m51.0s), 0018/1302 VUs, 5158 complete and 0 interrupted iterations
+analyze   [  75% ] 0017/1101 VUs  3m46.0s/5m0s  20.00 iters/s
+mypage    [  75% ] 001/200 VUs    3m46.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m52.0s), 0018/1302 VUs, 5188 complete and 0 interrupted iterations
+analyze   [  76% ] 0017/1101 VUs  3m47.0s/5m0s  20.00 iters/s
+mypage    [  76% ] 001/200 VUs    3m47.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m53.0s), 0018/1302 VUs, 5218 complete and 0 interrupted iterations
+analyze   [  76% ] 0017/1101 VUs  3m48.0s/5m0s  20.00 iters/s
+mypage    [  76% ] 001/200 VUs    3m48.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m54.0s), 0018/1302 VUs, 5248 complete and 0 interrupted iterations
+analyze   [  76% ] 0017/1101 VUs  3m49.0s/5m0s  20.00 iters/s
+mypage    [  76% ] 001/200 VUs    3m49.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m55.0s), 0018/1302 VUs, 5278 complete and 0 interrupted iterations
+analyze   [  77% ] 0017/1101 VUs  3m50.0s/5m0s  20.00 iters/s
+mypage    [  77% ] 001/200 VUs    3m50.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m56.0s), 0018/1302 VUs, 5308 complete and 0 interrupted iterations
+analyze   [  77% ] 0017/1101 VUs  3m51.0s/5m0s  20.00 iters/s
+mypage    [  77% ] 001/200 VUs    3m51.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m57.0s), 0018/1302 VUs, 5338 complete and 0 interrupted iterations
+analyze   [  77% ] 0017/1101 VUs  3m52.0s/5m0s  20.00 iters/s
+mypage    [  77% ] 001/200 VUs    3m52.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m58.0s), 0018/1302 VUs, 5368 complete and 0 interrupted iterations
+analyze   [  78% ] 0017/1101 VUs  3m53.0s/5m0s  20.00 iters/s
+mypage    [  78% ] 001/200 VUs    3m53.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (3m59.0s), 0018/1302 VUs, 5398 complete and 0 interrupted iterations
+analyze   [  78% ] 0017/1101 VUs  3m54.0s/5m0s  20.00 iters/s
+mypage    [  78% ] 001/200 VUs    3m54.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m00.0s), 0018/1302 VUs, 5428 complete and 0 interrupted iterations
+analyze   [  78% ] 0017/1101 VUs  3m55.0s/5m0s  20.00 iters/s
+mypage    [  78% ] 001/200 VUs    3m55.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m01.0s), 0018/1302 VUs, 5458 complete and 0 interrupted iterations
+analyze   [  79% ] 0017/1101 VUs  3m56.0s/5m0s  20.00 iters/s
+mypage    [  79% ] 001/200 VUs    3m56.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m02.0s), 0018/1302 VUs, 5488 complete and 0 interrupted iterations
+analyze   [  79% ] 0017/1101 VUs  3m57.0s/5m0s  20.00 iters/s
+mypage    [  79% ] 001/200 VUs    3m57.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m03.0s), 0018/1302 VUs, 5518 complete and 0 interrupted iterations
+analyze   [  79% ] 0017/1101 VUs  3m58.0s/5m0s  20.00 iters/s
+mypage    [  79% ] 001/200 VUs    3m58.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m04.0s), 0018/1302 VUs, 5548 complete and 0 interrupted iterations
+analyze   [  80% ] 0017/1101 VUs  3m59.0s/5m0s  20.00 iters/s
+mypage    [  80% ] 001/200 VUs    3m59.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m05.0s), 0018/1302 VUs, 5578 complete and 0 interrupted iterations
+analyze   [  80% ] 0017/1101 VUs  4m00.0s/5m0s  20.00 iters/s
+mypage    [  80% ] 001/200 VUs    4m00.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m06.0s), 0018/1302 VUs, 5608 complete and 0 interrupted iterations
+analyze   [  80% ] 0017/1101 VUs  4m01.0s/5m0s  20.00 iters/s
+mypage    [  80% ] 001/200 VUs    4m01.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m07.0s), 0018/1302 VUs, 5638 complete and 0 interrupted iterations
+analyze   [  81% ] 0017/1101 VUs  4m02.0s/5m0s  20.00 iters/s
+mypage    [  81% ] 001/200 VUs    4m02.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m08.0s), 0018/1302 VUs, 5668 complete and 0 interrupted iterations
+analyze   [  81% ] 0017/1101 VUs  4m03.0s/5m0s  20.00 iters/s
+mypage    [  81% ] 001/200 VUs    4m03.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m09.0s), 0018/1302 VUs, 5698 complete and 0 interrupted iterations
+analyze   [  81% ] 0017/1101 VUs  4m04.0s/5m0s  20.00 iters/s
+mypage    [  81% ] 001/200 VUs    4m04.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m10.0s), 0018/1302 VUs, 5728 complete and 0 interrupted iterations
+analyze   [  82% ] 0017/1101 VUs  4m05.0s/5m0s  20.00 iters/s
+mypage    [  82% ] 001/200 VUs    4m05.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m11.0s), 0018/1302 VUs, 5758 complete and 0 interrupted iterations
+analyze   [  82% ] 0017/1101 VUs  4m06.0s/5m0s  20.00 iters/s
+mypage    [  82% ] 001/200 VUs    4m06.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m12.0s), 0018/1302 VUs, 5788 complete and 0 interrupted iterations
+analyze   [  82% ] 0017/1101 VUs  4m07.0s/5m0s  20.00 iters/s
+mypage    [  82% ] 001/200 VUs    4m07.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m13.0s), 0018/1302 VUs, 5818 complete and 0 interrupted iterations
+analyze   [  83% ] 0017/1101 VUs  4m08.0s/5m0s  20.00 iters/s
+mypage    [  83% ] 001/200 VUs    4m08.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m14.0s), 0018/1302 VUs, 5848 complete and 0 interrupted iterations
+analyze   [  83% ] 0017/1101 VUs  4m09.0s/5m0s  20.00 iters/s
+mypage    [  83% ] 001/200 VUs    4m09.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m15.0s), 0018/1302 VUs, 5878 complete and 0 interrupted iterations
+analyze   [  83% ] 0017/1101 VUs  4m10.0s/5m0s  20.00 iters/s
+mypage    [  83% ] 001/200 VUs    4m10.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m16.0s), 0018/1302 VUs, 5908 complete and 0 interrupted iterations
+analyze   [  84% ] 0017/1101 VUs  4m11.0s/5m0s  20.00 iters/s
+mypage    [  84% ] 001/200 VUs    4m11.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m17.0s), 0018/1302 VUs, 5938 complete and 0 interrupted iterations
+analyze   [  84% ] 0017/1101 VUs  4m12.0s/5m0s  20.00 iters/s
+mypage    [  84% ] 001/200 VUs    4m12.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m18.0s), 0018/1302 VUs, 5968 complete and 0 interrupted iterations
+analyze   [  84% ] 0017/1101 VUs  4m13.0s/5m0s  20.00 iters/s
+mypage    [  84% ] 001/200 VUs    4m13.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m19.0s), 0018/1302 VUs, 5998 complete and 0 interrupted iterations
+analyze   [  85% ] 0017/1101 VUs  4m14.0s/5m0s  20.00 iters/s
+mypage    [  85% ] 001/200 VUs    4m14.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m20.0s), 0018/1302 VUs, 6028 complete and 0 interrupted iterations
+analyze   [  85% ] 0017/1101 VUs  4m15.0s/5m0s  20.00 iters/s
+mypage    [  85% ] 001/200 VUs    4m15.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m21.0s), 0018/1302 VUs, 6058 complete and 0 interrupted iterations
+analyze   [  85% ] 0017/1101 VUs  4m16.0s/5m0s  20.00 iters/s
+mypage    [  85% ] 001/200 VUs    4m16.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m22.0s), 0018/1302 VUs, 6088 complete and 0 interrupted iterations
+analyze   [  86% ] 0017/1101 VUs  4m17.0s/5m0s  20.00 iters/s
+mypage    [  86% ] 001/200 VUs    4m17.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m23.0s), 0018/1302 VUs, 6118 complete and 0 interrupted iterations
+analyze   [  86% ] 0017/1101 VUs  4m18.0s/5m0s  20.00 iters/s
+mypage    [  86% ] 001/200 VUs    4m18.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m24.0s), 0018/1302 VUs, 6148 complete and 0 interrupted iterations
+analyze   [  86% ] 0017/1101 VUs  4m19.0s/5m0s  20.00 iters/s
+mypage    [  86% ] 001/200 VUs    4m19.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m25.0s), 0018/1302 VUs, 6178 complete and 0 interrupted iterations
+analyze   [  87% ] 0017/1101 VUs  4m20.0s/5m0s  20.00 iters/s
+mypage    [  87% ] 001/200 VUs    4m20.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m26.0s), 0018/1302 VUs, 6208 complete and 0 interrupted iterations
+analyze   [  87% ] 0017/1101 VUs  4m21.0s/5m0s  20.00 iters/s
+mypage    [  87% ] 001/200 VUs    4m21.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m27.0s), 0018/1302 VUs, 6238 complete and 0 interrupted iterations
+analyze   [  87% ] 0017/1101 VUs  4m22.0s/5m0s  20.00 iters/s
+mypage    [  87% ] 001/200 VUs    4m22.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m28.0s), 0018/1302 VUs, 6268 complete and 0 interrupted iterations
+analyze   [  88% ] 0017/1101 VUs  4m23.0s/5m0s  20.00 iters/s
+mypage    [  88% ] 001/200 VUs    4m23.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m29.0s), 0018/1302 VUs, 6298 complete and 0 interrupted iterations
+analyze   [  88% ] 0017/1101 VUs  4m24.0s/5m0s  20.00 iters/s
+mypage    [  88% ] 001/200 VUs    4m24.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m30.0s), 0018/1302 VUs, 6328 complete and 0 interrupted iterations
+analyze   [  88% ] 0017/1101 VUs  4m25.0s/5m0s  20.00 iters/s
+mypage    [  88% ] 001/200 VUs    4m25.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m31.0s), 0018/1302 VUs, 6358 complete and 0 interrupted iterations
+analyze   [  89% ] 0017/1101 VUs  4m26.0s/5m0s  20.00 iters/s
+mypage    [  89% ] 001/200 VUs    4m26.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m32.0s), 0018/1302 VUs, 6388 complete and 0 interrupted iterations
+analyze   [  89% ] 0017/1101 VUs  4m27.0s/5m0s  20.00 iters/s
+mypage    [  89% ] 001/200 VUs    4m27.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m33.0s), 0018/1302 VUs, 6418 complete and 0 interrupted iterations
+analyze   [  89% ] 0017/1101 VUs  4m28.0s/5m0s  20.00 iters/s
+mypage    [  89% ] 001/200 VUs    4m28.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m34.0s), 0018/1302 VUs, 6448 complete and 0 interrupted iterations
+analyze   [  90% ] 0017/1101 VUs  4m29.0s/5m0s  20.00 iters/s
+mypage    [  90% ] 001/200 VUs    4m29.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m35.0s), 0018/1302 VUs, 6478 complete and 0 interrupted iterations
+analyze   [  90% ] 0017/1101 VUs  4m30.0s/5m0s  20.00 iters/s
+mypage    [  90% ] 001/200 VUs    4m30.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m36.0s), 0018/1302 VUs, 6508 complete and 0 interrupted iterations
+analyze   [  90% ] 0017/1101 VUs  4m31.0s/5m0s  20.00 iters/s
+mypage    [  90% ] 001/200 VUs    4m31.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m37.0s), 0018/1302 VUs, 6538 complete and 0 interrupted iterations
+analyze   [  91% ] 0017/1101 VUs  4m32.0s/5m0s  20.00 iters/s
+mypage    [  91% ] 001/200 VUs    4m32.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m38.0s), 0018/1302 VUs, 6568 complete and 0 interrupted iterations
+analyze   [  91% ] 0017/1101 VUs  4m33.0s/5m0s  20.00 iters/s
+mypage    [  91% ] 001/200 VUs    4m33.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m39.0s), 0018/1302 VUs, 6598 complete and 0 interrupted iterations
+analyze   [  91% ] 0017/1101 VUs  4m34.0s/5m0s  20.00 iters/s
+mypage    [  91% ] 001/200 VUs    4m34.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m40.0s), 0018/1302 VUs, 6628 complete and 0 interrupted iterations
+analyze   [  92% ] 0017/1101 VUs  4m35.0s/5m0s  20.00 iters/s
+mypage    [  92% ] 001/200 VUs    4m35.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m41.0s), 0018/1302 VUs, 6658 complete and 0 interrupted iterations
+analyze   [  92% ] 0017/1101 VUs  4m36.0s/5m0s  20.00 iters/s
+mypage    [  92% ] 001/200 VUs    4m36.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m42.0s), 0018/1302 VUs, 6688 complete and 0 interrupted iterations
+analyze   [  92% ] 0017/1101 VUs  4m37.0s/5m0s  20.00 iters/s
+mypage    [  92% ] 001/200 VUs    4m37.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m43.0s), 0018/1302 VUs, 6718 complete and 0 interrupted iterations
+analyze   [  93% ] 0017/1101 VUs  4m38.0s/5m0s  20.00 iters/s
+mypage    [  93% ] 001/200 VUs    4m38.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m44.0s), 0018/1302 VUs, 6748 complete and 0 interrupted iterations
+analyze   [  93% ] 0017/1101 VUs  4m39.0s/5m0s  20.00 iters/s
+mypage    [  93% ] 001/200 VUs    4m39.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m45.0s), 0018/1302 VUs, 6778 complete and 0 interrupted iterations
+analyze   [  93% ] 0017/1101 VUs  4m40.0s/5m0s  20.00 iters/s
+mypage    [  93% ] 001/200 VUs    4m40.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m46.0s), 0018/1302 VUs, 6808 complete and 0 interrupted iterations
+analyze   [  94% ] 0017/1101 VUs  4m41.0s/5m0s  20.00 iters/s
+mypage    [  94% ] 001/200 VUs    4m41.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m47.0s), 0018/1302 VUs, 6838 complete and 0 interrupted iterations
+analyze   [  94% ] 0017/1101 VUs  4m42.0s/5m0s  20.00 iters/s
+mypage    [  94% ] 001/200 VUs    4m42.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m48.0s), 0018/1302 VUs, 6868 complete and 0 interrupted iterations
+analyze   [  94% ] 0017/1101 VUs  4m43.0s/5m0s  20.00 iters/s
+mypage    [  94% ] 001/200 VUs    4m43.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m49.0s), 0018/1302 VUs, 6898 complete and 0 interrupted iterations
+analyze   [  95% ] 0017/1101 VUs  4m44.0s/5m0s  20.00 iters/s
+mypage    [  95% ] 001/200 VUs    4m44.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m50.0s), 0018/1302 VUs, 6928 complete and 0 interrupted iterations
+analyze   [  95% ] 0017/1101 VUs  4m45.0s/5m0s  20.00 iters/s
+mypage    [  95% ] 001/200 VUs    4m45.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m51.0s), 0018/1302 VUs, 6958 complete and 0 interrupted iterations
+analyze   [  95% ] 0017/1101 VUs  4m46.0s/5m0s  20.00 iters/s
+mypage    [  95% ] 001/200 VUs    4m46.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m52.0s), 0018/1302 VUs, 6988 complete and 0 interrupted iterations
+analyze   [  96% ] 0017/1101 VUs  4m47.0s/5m0s  20.00 iters/s
+mypage    [  96% ] 001/200 VUs    4m47.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m53.0s), 0018/1302 VUs, 7018 complete and 0 interrupted iterations
+analyze   [  96% ] 0017/1101 VUs  4m48.0s/5m0s  20.00 iters/s
+mypage    [  96% ] 001/200 VUs    4m48.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m54.0s), 0018/1302 VUs, 7048 complete and 0 interrupted iterations
+analyze   [  96% ] 0017/1101 VUs  4m49.0s/5m0s  20.00 iters/s
+mypage    [  96% ] 001/200 VUs    4m49.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m55.0s), 0018/1302 VUs, 7078 complete and 0 interrupted iterations
+analyze   [  97% ] 0017/1101 VUs  4m50.0s/5m0s  20.00 iters/s
+mypage    [  97% ] 001/200 VUs    4m50.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m56.0s), 0018/1302 VUs, 7108 complete and 0 interrupted iterations
+analyze   [  97% ] 0017/1101 VUs  4m51.0s/5m0s  20.00 iters/s
+mypage    [  97% ] 001/200 VUs    4m51.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m57.0s), 0018/1302 VUs, 7138 complete and 0 interrupted iterations
+analyze   [  97% ] 0017/1101 VUs  4m52.0s/5m0s  20.00 iters/s
+mypage    [  97% ] 001/200 VUs    4m52.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m58.0s), 0018/1302 VUs, 7168 complete and 0 interrupted iterations
+analyze   [  98% ] 0017/1101 VUs  4m53.0s/5m0s  20.00 iters/s
+mypage    [  98% ] 001/200 VUs    4m53.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (4m59.0s), 0018/1302 VUs, 7198 complete and 0 interrupted iterations
+analyze   [  98% ] 0017/1101 VUs  4m54.0s/5m0s  20.00 iters/s
+mypage    [  98% ] 001/200 VUs    4m54.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (5m00.0s), 0019/1302 VUs, 7227 complete and 0 interrupted iterations
+analyze   [  98% ] 0018/1101 VUs  4m55.0s/5m0s  20.00 iters/s
+mypage    [  98% ] 001/200 VUs    4m55.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (5m01.0s), 0018/1302 VUs, 7258 complete and 0 interrupted iterations
+analyze   [  99% ] 0017/1101 VUs  4m56.0s/5m0s  20.00 iters/s
+mypage    [  99% ] 001/200 VUs    4m56.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (5m02.0s), 0018/1302 VUs, 7288 complete and 0 interrupted iterations
+analyze   [  99% ] 0017/1101 VUs  4m57.0s/5m0s  20.00 iters/s
+mypage    [  99% ] 001/200 VUs    4m57.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (5m03.0s), 0018/1302 VUs, 7318 complete and 0 interrupted iterations
+analyze   [  99% ] 0017/1101 VUs  4m58.0s/5m0s  20.00 iters/s
+mypage    [  99% ] 001/200 VUs    4m58.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (5m04.0s), 0018/1302 VUs, 7348 complete and 0 interrupted iterations
+analyze   [ 100% ] 0017/1101 VUs  4m59.0s/5m0s  20.00 iters/s
+mypage    [ 100% ] 001/200 VUs    4m59.0s/5m0s  10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+running (5m05.0s), 0017/1302 VUs, 7378 complete and 0 interrupted iterations
+analyze ↓ [ 100% ] 0017/1101 VUs  5m0s          20.00 iters/s
+mypage  ✓ [ 100% ] 000/200 VUs    5m0s          10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    analyze_duration{phase:fault}
+    ✓ 'max>=0' max=1m35s
+
+    analyze_duration{phase:normal}
+    ✓ 'max>=0' max=937.97ms
+
+    analyze_duration{phase:recovery}
+    ✓ 'max>=0' max=10.9s
+
+    analyze_result{phase:fault,outcome:error}
+    ✓ 'count>=0' count=54
+
+    analyze_result{phase:fault,outcome:ok}
+    ✓ 'count>=0' count=1346
+
+    analyze_result{phase:fault,outcome:rejected}
+    ✓ 'count>=0' count=0
+
+    analyze_result{phase:normal,outcome:error}
+    ✓ 'count>=0' count=0
+
+    analyze_result{phase:normal,outcome:ok}
+    ✓ 'count>=0' count=1200
+
+    analyze_result{phase:normal,outcome:rejected}
+    ✓ 'count>=0' count=0
+
+    analyze_result{phase:recovery,outcome:error}
+    ✓ 'count>=0' count=0
+
+    analyze_result{phase:recovery,outcome:ok}
+    ✓ 'count>=0' count=2400
+
+    analyze_result{phase:recovery,outcome:rejected}
+    ✓ 'count>=0' count=0
+
+    mypage_duration{phase:fault}
+    ✓ 'max>=0' max=1m0s
+
+    mypage_duration{phase:normal}
+    ✓ 'max>=0' max=94.16ms
+
+    mypage_duration{phase:recovery}
+    ✓ 'max>=0' max=9.16s
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    analyze_duration........................: avg=16.1s    min=819.1ms  med=832.35ms max=1m35s    p(90)=1m5s     p(95)=1m18s    p(99)=1m32s   
+      { phase:fault }.......................: avg=54.5s    min=10.97s   med=53.91s   max=1m35s    p(90)=1m27s    p(95)=1m32s    p(99)=1m34s   
+      { phase:normal }......................: avg=829.76ms min=819.23ms med=829.43ms max=937.97ms p(90)=833.3ms  p(95)=835.32ms p(99)=844.07ms
+      { phase:recovery }....................: avg=1.33s    min=819.1ms  med=831.17ms max=10.9s    p(90)=931.73ms p(95)=5.86s    p(99)=9.89s   
+    analyze_result..........................: 5000   16.347572/s
+      { phase:fault,outcome:error }.........: 54     0.176554/s
+      { phase:fault,outcome:ok }............: 1346   4.400766/s
+      { phase:fault,outcome:rejected }......: 0      0/s
+      { phase:normal,outcome:error }........: 0      0/s
+      { phase:normal,outcome:ok }...........: 1200   3.923417/s
+      { phase:normal,outcome:rejected }.....: 0      0/s
+      { phase:recovery,outcome:error }......: 0      0/s
+      { phase:recovery,outcome:ok }.........: 2400   7.846835/s
+      { phase:recovery,outcome:rejected }...: 0      0/s
+    mypage_duration.........................: avg=7.67s    min=3ms      med=5.93ms   max=1m0s     p(90)=33.96s   p(95)=1m0s     p(99)=1m0s    
+      { phase:fault }.......................: avg=29.39s   min=3.97ms   med=29.66s   max=1m0s     p(90)=1m0s     p(95)=1m0s     p(99)=1m0s    
+      { phase:normal }......................: avg=5.93ms   min=3.25ms   med=5.57ms   max=94.16ms  p(90)=7.07ms   p(95)=7.88ms   p(99)=9.67ms  
+      { phase:recovery }....................: avg=376.76ms min=3ms      med=5.67ms   max=9.16s    p(90)=8.22ms   p(95)=3.03s    p(99)=8.12s   
+
+    HTTP
+    http_req_duration.......................: avg=13.26s   min=2.5ms    med=830.51ms max=1m35s    p(90)=1m0s     p(95)=1m12s    p(99)=1m32s   
+      { expected_response:true }............: avg=12.04s   min=2.5ms    med=830.33ms max=1m35s    p(90)=54.27s   p(95)=1m12s    p(99)=1m32s   
+    http_req_failed.........................: 2.57%  192 out of 7453
+    http_reqs...............................: 7453   24.367691/s
+
+    EXECUTION
+    dropped_iterations......................: 1607   5.25411/s
+    iteration_duration......................: avg=13.38s   min=3.19ms   med=830.99ms max=2m0s     p(90)=1m0s     p(95)=1m12s    p(99)=1m32s   
+    iterations..............................: 7395   24.178059/s
+    vus.....................................: 17     min=0           max=1301
+    vus_max.................................: 1302   min=121         max=1302
+
+    NETWORK
+    data_received...........................: 4.3 MB 14 kB/s
+    data_sent...............................: 747 MB 2.4 MB/s
+
+
+
+
+running (5m05.9s), 0000/1302 VUs, 7395 complete and 0 interrupted iterations
+analyze ✓ [ 100% ] 0000/1101 VUs  5m0s          20.00 iters/s
+mypage  ✓ [ 100% ] 000/200 VUs    5m0s          10.00 iters/s
+chaos   ✓ [ 100% ] 1 VUs          2m00.0s/3m0s  1/1 iters, 1 per VU

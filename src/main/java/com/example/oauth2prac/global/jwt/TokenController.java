@@ -3,6 +3,7 @@ package com.example.oauth2prac.global.jwt;
 import com.example.oauth2prac.global.security.SecurityUtils;
 import com.example.oauth2prac.domain.user.User;
 import com.example.oauth2prac.domain.user.UserRepository;
+import io.jsonwebtoken.JwtException;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,14 +19,16 @@ import org.springframework.web.bind.annotation.*;
 public class TokenController {
     private final JwtTokenProvider jwtTokenProvider;
     private final UserRepository userRepository;
+    private final TokenBlacklist tokenBlacklist;
 
     // 토큰 재발급
     @Operation(summary = "토큰 재발급(access)")
     @PostMapping("/refresh")
     public TokenRefreshResponseDto refreshToken(@RequestBody TokenRefreshRequestDto requestDto) {
 
-        User user = userRepository.findByRefreshToken(requestDto.getRefreshToken()).orElseThrow();
-        String newAccessToken = jwtTokenProvider.reissue(requestDto.getRefreshToken());
+        User user = userRepository.findByRefreshToken(requestDto.getRefreshToken())
+                .orElseThrow(() -> new JwtException("Unknown refresh token"));
+        String newAccessToken = jwtTokenProvider.reissue(requestDto.getRefreshToken(), user.getRoleKey());
         return new TokenRefreshResponseDto(newAccessToken);
     }
 
@@ -41,6 +44,13 @@ public class TokenController {
                     .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
             user.updateRefreshToken(null);
             userRepository.save(user);
+
+            // 지금 쓰던 access 토큰도 즉시 무효화 (남은 유효 시간 동안 블랙리스트에 보관)
+            String accessToken = TokenResolver.resolve(request);
+            if (accessToken != null) {
+                jwtTokenProvider.getExpiration(accessToken)
+                        .ifPresent(expiresAt -> tokenBlacklist.revoke(accessToken, expiresAt));
+            }
             
             // accessToken 쿠키 삭제
             Cookie cookie = new Cookie("accessToken", null);

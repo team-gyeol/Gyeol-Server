@@ -1,0 +1,8 @@
+  샘플 22개 (정상 상태)
+  In-flight     평균 87.5 / 최대 101   ← 동시에 처리 중인 요청
+  Tomcat busy   평균 -1.0 / 최대 0   (Virtual Thread 모드에선 의미 없음)
+  OS 스레드     평균 159.9 / 최대 160
+  Netty active  평균 0.0 / max    ← 풀 포화 여부
+  Netty pending 평균 0.0 / 최대 0  ← 커넥션 대기
+  Hikari active 평균 29.4 / max 30.0
+  Hikari pending 평균 53.4 / 최대 70

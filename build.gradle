@@ -1,18 +1,19 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.0.0'
-    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+    id 'org.springframework.boot' version '3.5.16'
+    id 'io.spring.dependency-management' version '1.1.7'
     id 'com.google.cloud.tools.jib' version '3.4.0'
+    id 'jacoco' // 테스트 커버리지 측정
 }
 
 group = 'com.example'
 version = '1.0.0'
 
-// 툴체인으로 고정. 머신 기본 JDK 가 21 이어도 17 로 빌드된다.
-// (Boot 3.0.0 이 고정하는 Lombok 1.18.24 는 JDK 21 에서 컴파일이 깨진다)
+// Java 21: Virtual Thread(3단계)가 정식 기능인 첫 LTS.
+// (예전엔 Boot 3.0.0 이 고정하던 Lombok 1.18.24 가 JDK 21 에서 깨져 17 에 묶여 있었다 → Boot 3.5 는 Lombok 1.18.3x 를 관리)
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -41,6 +42,16 @@ dependencies {
     implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation 'org.springframework.boot:spring-boot-starter-aop' // @Timed 지원
 
+    // 장애 격리: ML 서버 서킷 브레이커 / GCS 업로드 벌크헤드
+    implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.4.0'
+    implementation 'io.github.resilience4j:resilience4j-reactor:2.4.0' // WebClient(Mono) 에 서킷 브레이커를 거는 연산자
+
+    // 비동기 분석 작업 큐 (접수 API -> Kafka -> 워커)
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // 로그아웃한 access 토큰 블랙리스트
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
     // Database Drivers
     runtimeOnly 'com.mysql:mysql-connector-j'
 
@@ -55,7 +66,7 @@ dependencies {
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
 
     // SpringDoc OpenAPI (Swagger) UI
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.17'
 
     // MinIO Client
     // implementation 'io.minio:minio:8.5.2'
@@ -64,7 +75,15 @@ dependencies {
     // implementation 'io.awspring.cloud:spring-cloud-starter-aws:2.4.4'
 
     // Test Dependencies
-    testImplementation 'com.h2database:h2' // H2 for in-memory testing
+    // 테스트 DB 는 H2 대신 운영과 같은 MySQL 8 을 Docker 로 띄운다 (Testcontainers)
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:mysql'
+    testImplementation 'org.testcontainers:kafka'
+    // 비동기 처리 결과를 "될 때까지 기다렸다가" 검증 (Thread.sleep 대신)
+    testImplementation 'org.awaitility:awaitility'
+    // ML 서버(FastAPI) 스텁. standalone 은 내부 Jetty 를 감춰 Spring 의존성과 충돌하지 않는다
+    testImplementation 'org.wiremock:wiremock-standalone:3.9.1'
 
     // cloud sql
     implementation 'com.google.cloud.sql:mysql-socket-factory-connector-j-8:1.15.0'
@@ -75,6 +94,19 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport // 테스트가 끝나면 커버리지 리포트를 만든다
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        html.required = true // build/reports/jacoco/test/html/index.html
+        xml.required = true  // CI 에서 읽는 용도
+    }
 }
 
 def querydslDir = "src/main/generated"
@@ -93,7 +125,7 @@ clean.doLast {
 
 jib {
     from {
-        image = 'eclipse-temurin:17-jre-alpine'
+        image = 'eclipse-temurin:21-jre-alpine'
     }
     to {
         image = "gcr.io/${System.getenv('PROJECT_ID') ?: 'your-project-id'}/gyeol-backend"

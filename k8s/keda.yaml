@@ -1,0 +1,38 @@
+# KEDA: 외부 지표로 Deployment 의 파드 수를 조절한다. 내부적으로 HPA 를 만들어 관리한다.
+# 여기서는 Kafka 컨슈머 그룹의 lag(= 토픽에 쌓인 메시지 수 - 커밋된 처리 위치)로 워커 수를 정한다.
+#
+#   원하는 파드 수 = ceil(전체 lag / lagThreshold), [min, max] 와 파티션 수 안에서
+#
+# 5단계에서 앱이 보고한 records-lag-max 는 "가져간 위치" 기준이라 내내 0 이었다.
+# KEDA 는 "커밋된 위치" 기준으로 계산하므로, 받아 놓고 처리 중인 메시지도 lag 에 포함된다.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: gyeol-worker, namespace: gyeol }
+spec:
+  scaleTargetRef: { name: gyeol-worker }
+  minReplicaCount: 1
+  maxReplicaCount: 4          # 파티션 24 / 파드당 컨슈머 4 = 6 까지 가능하지만, kind 노드 메모리(앱 몫 약 4.8GB)에 맞춰 4
+  # pollingInterval/cooldownPeriod 는 0개로 줄일 때(minReplicaCount=0)만 쓰인다.
+  # 1개 이상 구간의 확장/축소는 KEDA 가 만든 HPA 가 15초마다 판단한다 (아래 behavior 가 속도를 정함).
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          # 줄일 때는 천천히: 잠깐 lag 가 줄었다고 바로 줄이면 다시 늘리는 진동(flapping)이 생긴다
+          stabilizationWindowSeconds: 60
+          policies: [{ type: Pods, value: 1, periodSeconds: 30 }]
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies: [{ type: Pods, value: 2, periodSeconds: 15 }]
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka.gyeol.svc.cluster.local:9092
+        # @KafkaListener(id = "analysis-worker") 의 id 가 group-id 설정보다 우선한다(idIsGroup=true).
+        # 실제 그룹 이름과 다르면 KEDA 는 "커밋 기록 없음 = 토픽 전체가 lag" 로 보고 최대치에 고정된다.
+        consumerGroup: analysis-worker
+        topic: image-analysis-requests
+        # 파드 하나가 맡을 lag. 파드당 컨슈머 4 x ML 0.8s → 초당 약 5건 처리.
+        # 50 이면 "파드 하나에 10초치 일감" 이 쌓일 때마다 한 대씩 늘린다.
+        lagThreshold: "50"
+        offsetResetPolicy: earliest

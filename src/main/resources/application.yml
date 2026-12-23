@@ -9,6 +9,22 @@ server:
 spring:
   config:
     import: optional:file:.env.properties
+
+  # Redis (로그아웃 토큰 블랙리스트). 모든 인증 요청 경로에 있으므로 응답이 늦으면 오래 기다리지 않는다.
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 200ms
+      connect-timeout: 500ms
+
+  # 요청마다 Virtual Thread 를 쓴다 (Tomcat 요청 처리, @Async 등).
+  # 400 동시 요청에서 OS 스레드 472 -> 50, pinning 0건 (load-test/results/hc-*)
+  # 대신 "Tomcat 스레드 200개" 라는 암묵적인 입장 제한이 사라지므로,
+  # 하류(GCS/ML)는 아래 resilience4j 설정으로 직접 보호한다.
+  threads:
+    virtual:
+      enabled: ${VIRTUAL_THREADS_ENABLED:true}
   profiles:
     default: local
 
@@ -16,6 +32,31 @@ spring:
     multipart:
       max-file-size: 10MB  # 최대 파일 크기
       max-request-size: 10MB  # 최대 요청 크기
+
+  # 비동기 분석 작업 큐. analysis.async.enabled=true 일 때만 실제로 쓰인다(아래).
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      # 브로커가 "디스크에 썼다" 고 확인해야 전송 성공으로 본다. 재전송 시 중복 기록도 막는다(멱등 프로듀서).
+      acks: all
+      properties:
+        enable.idempotence: true
+        # 브로커가 죽어 있을 때 send() 가 막히는 최대 시간(기본 60s). 못 보내면 아웃박스 릴레이가 다시 보낸다.
+        max.block.ms: 5000
+    consumer:
+      # 주의: AnalysisJobWorker 의 @KafkaListener(id = "analysis-worker") 가 이 값보다 우선한다 → 실제 그룹은 analysis-worker
+      group-id: gyeol-analysis-worker
+      # 워커가 처음 뜨거나 오프셋을 잃었을 때 쌓여 있던 작업부터 처리한다(latest 면 그 사이 작업을 버린다).
+      auto-offset-reset: earliest
+      # 한 번에 가져오는 메시지 수(기본 500). 메시지 하나가 ML 호출로 약 1초라서, 500 이면 리밸런스 때
+      # "가져간 묶음을 다 처리해야 다시 참여" 하느라 그룹 전체가 수십 초 멈춘다(k8s KEDA 측정에서 확인).
+      max-poll-records: 10
+      properties:
+        # 워커가 늘거나 줄 때 전체 파티션을 내려놓지 않고, 옮겨야 할 파티션만 옮긴다(점진적 리밸런스).
+        partition.assignment.strategy: org.apache.kafka.clients.consumer.CooperativeStickyAssignor
+    listener:
+      # 메시지 하나 처리가 끝날 때마다 오프셋을 커밋한다. 처리 중 죽으면 그 메시지는 다시 온다(at-least-once).
+      ack-mode: record
 
   jpa:
     open-in-view: false
@@ -67,6 +108,10 @@ spring:
 
 # Actuator / Micrometer - 부하 테스트 계측용
 management:
+  health:
+    redis:
+      # Redis 를 안 쓰는 환경(운영)에서 health 가 DOWN 이 되지 않도록 블랙리스트를 켤 때만 검사한다.
+      enabled: ${auth.logout-blacklist.enabled}
   endpoints:
     web:
       exposure:
@@ -116,7 +161,67 @@ fastapi:
 frontend:
   url: ${FRONTEND_URL:http://localhost:3000/}
 
+# 보안
+cors:
+  # 쿠키를 실어 보낼 수 있는(credentials) 요청을 허용할 출처. 쉼표로 여러 개.
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:${frontend.url}}
+
+auth:
+  dev-token:
+    # 인증 없이 아무 사용자 토큰을 만드는 개발용 API. 운영에서는 반드시 꺼져 있어야 한다.
+    enabled: false
+  logout-blacklist:
+    # 로그아웃한 access 토큰을 Redis 로 즉시 무효화. 운영(Cloud Run)에는 아직 Redis 가 없어 기본은 끈다.
+    enabled: ${AUTH_LOGOUT_BLACKLIST_ENABLED:false}
+
+# 비동기 분석 (POST /api/images/analyses -> 202 -> Kafka -> 워커 -> GET 으로 상태 조회)
+# 운영(Cloud Run)에는 아직 Kafka 가 없으므로 기본은 꺼둔다. 꺼져 있으면 접수 API 가 없고 기존 동기 API 만 동작한다.
+analysis:
+  async:
+    enabled: ${ANALYSIS_ASYNC_ENABLED:false}
+    topic: image-analysis-requests
+    # Kafka 에서 "동시에 처리할 수 있는 작업 수" 의 상한 = 파티션 수.
+    # 한 파티션은 컨슈머 그룹 안에서 한 컨슈머만 읽는다. 워커 수를 아무리 늘려도 파티션 수를 넘지 못한다.
+    # ML 1건 ~0.8s 기준 32 개면 약 40건/s.
+    partitions: ${ANALYSIS_TOPIC_PARTITIONS:32}
+    worker-concurrency: ${ANALYSIS_WORKER_CONCURRENCY:32}
+    # false 면 접수만 하고 Kafka 에서 꺼내 처리하지 않는다 (쿠버네티스의 API 전용 파드)
+    worker-enabled: ${ANALYSIS_WORKER_ENABLED:true}
+    # 전송이 확인되지 않은 PENDING 작업을 다시 보내는 주기/기준 (아웃박스 릴레이)
+    relay-interval-ms: ${ANALYSIS_RELAY_INTERVAL_MS:10000}
+    relay-after-seconds: ${ANALYSIS_RELAY_AFTER_SECONDS:10}
+
 gcp:
   storage:
     bucket: ${GCS_BUCKET_NAME:gyeol-bucket}
     project-id: ${PROJECT_ID:gyeol-server}
+
+# 장애 격리 (Resilience4j)
+resilience4j:
+  # ML 서버가 죽거나 느려지면 회로를 열어, 더 두드리지 않고 즉시 503 으로 응답한다.
+  # (없으면 모든 요청이 응답 타임아웃까지 붙잡혀 있고, 죽어가는 ML 서버에 요청이 계속 쌓인다)
+  circuitbreaker:
+    instances:
+      ml:
+        # 최근 20건을 보고 판단한다. 단, 10건이 모이기 전에는 판단하지 않는다(초기 몇 건의 실패로 열리지 않도록).
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        # 실패(예외)가 50% 이상이면 연다.
+        failure-rate-threshold: 50
+        # 평소 추론은 ~0.8s 다. 5초를 넘긴 호출이 50% 이상이면 "사실상 장애" 로 보고 연다.
+        slow-call-duration-threshold: ${ML_CB_SLOW_CALL_THRESHOLD:5s}
+        slow-call-rate-threshold: 50
+        # 열린 뒤 10초간은 ML 을 호출하지 않는다(회복할 시간). 이후 5건만 시험 삼아 보내 닫을지 정한다.
+        wait-duration-in-open-state: ${ML_CB_OPEN_DURATION:10s}
+        permitted-number-of-calls-in-half-open-state: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+
+  # GCS 업로드 동시 실행 수 제한.
+  # Virtual Thread 로 스레드 상한이 사라지자 400 요청이 동시에 업로드로 몰려 업로드가 35ms -> 1,186ms 로 느려졌다.
+  # 업로드에만 상한을 다시 걸고, 자리가 없으면 잠깐 기다리다(max-wait) 그래도 없으면 503 으로 거절한다.
+  bulkhead:
+    instances:
+      gcs:
+        max-concurrent-calls: ${GCS_BULKHEAD_MAX_CONCURRENT:100}
+        max-wait-duration: ${GCS_BULKHEAD_MAX_WAIT:5s}
