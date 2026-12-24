@@ -115,7 +115,8 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,prometheus
+        # 기본은 상태 확인만 공개한다. 지표가 필요한 환경(local, k8s)에서만 켠다.
+        include: ${ACTUATOR_ENDPOINTS:health}
   endpoint:
     health:
       show-details: when-authorized
@@ -136,8 +137,16 @@ management:
       export:
         enabled: true
 
+# API 문서(Swagger)는 공격자에게 API 목록을 알려 주므로 기본은 끈다. local 에서만 켠다.
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+
 jwt:
-  secret: ${JWT_SECRET:ZG9uLXVzZS10aGlzLWluLXByb2R1Y3Rpb24tdGhpcy1pcy1hLWxvY2FsLWRldi1zZWNyZXQta2V5LTEyMzQ1Ng==}
+  # 기본값을 두지 않는다. 환경 변수가 빠지면 공개된 키로 조용히 켜지는 대신 기동에 실패해야 한다.
+  secret: ${JWT_SECRET}
 
 fastapi:
   server:
@@ -173,6 +182,12 @@ auth:
   logout-blacklist:
     # 로그아웃한 access 토큰을 Redis 로 즉시 무효화. 운영(Cloud Run)에는 아직 Redis 가 없어 기본은 끈다.
     enabled: ${AUTH_LOGOUT_BLACKLIST_ENABLED:false}
+
+# 짧은 시간에 몰리는 요청 제한 (RateLimitFilter)
+rate-limit:
+  enabled: ${RATE_LIMIT_ENABLED:true}
+  analyze-per-minute: ${RATE_LIMIT_ANALYZE:20} # 사용자별
+  auth-per-minute: ${RATE_LIMIT_AUTH:60}       # IP 별. 같은 공유기를 쓰는 사람들을 생각해 넉넉히 둔다
 
 # 비동기 분석 (POST /api/images/analyses -> 202 -> Kafka -> 워커 -> GET 으로 상태 조회)
 # 운영(Cloud Run)에는 아직 Kafka 가 없으므로 기본은 꺼둔다. 꺼져 있으면 접수 API 가 없고 기존 동기 API 만 동작한다.

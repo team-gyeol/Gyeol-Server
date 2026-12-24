@@ -6,8 +6,11 @@ import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 @Slf4j
@@ -51,9 +54,32 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(new ErrorResponse(HttpStatus.NOT_FOUND, "Not Found"), HttpStatus.NOT_FOUND);
     }
 
+    // 요청 자체가 잘못된 경우(잘못된 형식, 누락된 값, 너무 큰 파일 등)는 서버 오류(500)가 아니라 4xx 로 알린다.
+    // 스프링이 만든 메시지에는 클래스 이름 같은 내부 정보가 있어 그대로 내보내지 않는다.
+    @ExceptionHandler({MethodArgumentTypeMismatchException.class, HttpMessageNotReadableException.class})
+    public ResponseEntity<ErrorResponse> handleBadRequest(Exception ex) {
+        return badRequest(HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleTooLarge(MaxUploadSizeExceededException ex) {
+        return new ResponseEntity<>(new ErrorResponse(HttpStatus.PAYLOAD_TOO_LARGE, "파일은 10MB까지 올릴 수 있습니다."),
+                HttpStatus.PAYLOAD_TOO_LARGE);
+    }
+
+    private ResponseEntity<ErrorResponse> badRequest(HttpStatus status) {
+        return new ResponseEntity<>(new ErrorResponse(status, "잘못된 요청입니다."), status);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(Exception ex) {
-        ErrorResponse response = new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred: " + ex.getMessage());
+        // 스프링 MVC 의 4xx 예외(필수 값 누락, 지원하지 않는 메서드 등)는 자기 상태 코드를 알고 있다
+        if (ex instanceof org.springframework.web.ErrorResponse known && known.getStatusCode().is4xxClientError()) {
+            return badRequest(HttpStatus.valueOf(known.getStatusCode().value()));
+        }
+        // 자세한 원인은 서버 로그에만 남긴다
+        log.error("처리하지 못한 오류", ex);
+        ErrorResponse response = new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "서버에서 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

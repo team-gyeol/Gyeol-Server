@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class MyPageController {
 
+    /** 한 번에 전부 읽어 가지 못하게 막는 상한. */
+    private static final int MAX_PAGE_SIZE = 100;
+
     private final MyPageService myPageService;
 
     @Operation(summary = "사용자 기본 정보 가져오기")
@@ -27,7 +30,7 @@ public class MyPageController {
     @GetMapping("/images")
     public ResponseEntity<Page<SegmentationImageResponseDto>> getMySegmentationImages(@RequestParam(defaultValue = "1") int page,
                                                                                       @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), size);
+        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), Math.clamp(size, 1, MAX_PAGE_SIZE));
         Page<SegmentationImageResponseDto> responseDto = myPageService.getMySegmentationImages(pageable);
         return ResponseEntity.ok(responseDto);
 

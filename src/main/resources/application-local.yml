@@ -42,6 +42,10 @@ logging:
     org.hibernate.SQL: WARN
 
 management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
   endpoint:
     health:
       show-details: always
@@ -53,3 +57,18 @@ auth:
   # docker-compose 의 Redis 로 로그아웃 즉시 무효화를 켠다
   logout-blacklist:
     enabled: ${AUTH_LOGOUT_BLACKLIST_ENABLED:true}
+
+
+# 로컬 전용 서명 키. 저장소에 공개돼 있으므로 다른 환경에서 쓰면 안 된다.
+jwt:
+  secret: ${JWT_SECRET:ZG9uLXVzZS10aGlzLWluLXByb2R1Y3Rpb24tdGhpcy1pcy1hLWxvY2FsLWRldi1zZWNyZXQta2V5LTEyMzQ1Ng==}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+# 부하 테스트는 적은 사용자로 많은 요청을 보내므로 끈다
+rate-limit:
+  enabled: ${RATE_LIMIT_ENABLED:false}
