@@ -51,7 +51,7 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
 @ActiveProfiles("test")
 public abstract class IntegrationTestSupport {
 
-    protected static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.0")
+    protected static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.4")
             .withDatabaseName("gyeol")
             .withUsername("gyeol")
             .withPassword("gyeol");
