@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="668" viewBox="0 0 880 668" role="img" aria-label="코드가 사용자에게 가기까지. PR에서 자동 검사 3개를 통과해야 합칠 수 있고, 배포 버튼을 누르면 새 버전을 요청 없이 띄워 확인한 뒤 요청을 한 번에 넘긴다. 문제가 생기면 이전 버전이 계속 요청을 받는다.">
+<title>코드가 사용자에게 가기까지. PR에서 자동 검사 3개를 통과해야 합칠 수 있고, 배포 버튼을 누르면 새 버전을 요청 없이 띄워 확인한 뒤 요청을 한 번에 넘긴다. 문제가 생기면 이전 버전이 계속 요청을 받는다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#7C3AED"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#DC2626"/></marker><marker id="a047857" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#047857"/></marker><marker id="aB45309" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#B45309"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="666.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="666.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">CI/CD</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">코드가 사용자에게 가기까지</text>
+<rect x="744.075" y="52" width="99.925" height="28" rx="14.0" fill="#EFF6FF"/>
+<text x="794.038" y="70.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">운영에 적용됨</text>
+<circle cx="44.5" cy="118" r="8.5" fill="#2563EB"/>
+<text x="44.5" y="122" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="58" y="122.5" font-size="12.5" font-weight="700" fill="#2563EB">합치기 전: 자동 검사</text>
+<rect x="36" y="136" width="118" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="95" y="167" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">PR 올리기</text>
+<text x="95" y="189" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">main으로</text>
+<rect x="188" y="136" width="154" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="208" cy="162" r="8" fill="#047857"/><path d="M204.4,162.3 l2.6,2.7 l4.8,-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="167" font-size="15" font-weight="700" fill="#0F172A">테스트 76개</text>
+<text x="202" y="190" font-size="12.5" font-weight="500" fill="#475569">진짜 DB·Kafka·Redis로</text>
+<rect x="352" y="136" width="154" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="372" cy="162" r="8" fill="#047857"/><path d="M368.4,162.3 l2.6,2.7 l4.8,-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="387" y="167" font-size="15" font-weight="700" fill="#0F172A">새 라이브러리</text>
+<text x="366" y="190" font-size="12.5" font-weight="500" fill="#475569">알려진 취약점이 있는지</text>
+<rect x="516" y="136" width="154" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="536" cy="162" r="8" fill="#047857"/><path d="M532.4,162.3 l2.6,2.7 l4.8,-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="551" y="167" font-size="15" font-weight="700" fill="#0F172A">비밀값 유출</text>
+<text x="530" y="190" font-size="12.5" font-weight="500" fill="#475569">키가 코드에 들어갔는지</text>
+<rect x="714" y="136" width="130" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="779" y="167" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">main 병합</text>
+<text x="779" y="189" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">3개 모두 통과해야</text>
+<path d="M154,172 L185,172" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<path d="M670,172 L711,172" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="44.5" cy="244" r="8.5" fill="#2563EB"/>
+<text x="44.5" y="248" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="58" y="248.5" font-size="12.5" font-weight="700" fill="#2563EB">배포 버튼을 누르면: 블루그린</text>
+<rect x="36" y="262" width="146" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="109" y="293" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">테스트 다시</text>
+<text x="109" y="315" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">CI와 같은 테스트</text>
+<path d="M182,298 L198.5,298" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="201.5" y="262" width="146" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="274.5" y="293" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">이미지 만들기</text>
+<text x="274.5" y="315" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">이름은 커밋 번호</text>
+<path d="M347.5,298 L364,298" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="367" y="262" width="146" height="72" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="440" y="293" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">그린 띄우기</text>
+<text x="440" y="315" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">새 버전, 요청 0%</text>
+<path d="M513,298 L529.5,298" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="532.5" y="262" width="146" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="605.5" y="293" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">그린 확인</text>
+<text x="605.5" y="315" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">아래 3가지</text>
+<path d="M678.5,298 L695,298" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<rect x="698" y="262" width="146" height="72" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="771" y="293" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">요청 전환</text>
+<text x="771" y="315" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">한 번에 100%</text>
+<rect x="36" y="350" width="808" height="40" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="54" y="375" font-size="12.5" font-weight="700" fill="#2563EB">확인 3가지</text>
+<text x="132" y="375" font-size="13" font-weight="500" fill="#0F172A">상태 확인 (DB 연결 포함)</text>
+<rect x="273.307" y="358.5" width="42.15" height="23" rx="11.5" fill="#EFF6FF"/>
+<text x="294.382" y="374.5" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">200</text>
+<text x="337.457" y="375" font-size="13" font-weight="500" fill="#0F172A">로그인 없는 조회</text>
+<rect x="434.824" y="358.5" width="41.3625" height="23" rx="11.5" fill="#EFF6FF"/>
+<text x="455.506" y="374.5" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">403</text>
+<text x="498.187" y="375" font-size="13" font-weight="500" fill="#0F172A">개발용 토큰 API</text>
+<rect x="591.093" y="358.5" width="42.0187" height="23" rx="11.5" fill="#EFF6FF"/>
+<text x="612.102" y="374.5" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">404</text>
+<text x="826" y="375" font-size="12.5" font-weight="600" fill="#475569" text-anchor="end">다르면 넘기지 않음</text>
+<circle cx="44.5" cy="428" r="8.5" fill="#2563EB"/>
+<text x="44.5" y="432" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="58" y="432.5" font-size="12.5" font-weight="700" fill="#2563EB">문제가 생기면</text>
+<rect x="36" y="446" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="54" y="475" font-size="14.5" font-weight="700" fill="#0F172A">확인을 통과하지 못하면</text>
+<rect x="54" y="492" width="220" height="20" rx="6" fill="#E2E8F0"/>
+<rect x="54" y="492" width="220" height="20" rx="6" fill="#2563EB"/>
+<text x="164" y="506.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">블루 100%</text>
+<text x="54" y="540" font-size="12.5" font-weight="600" fill="#1E3A8A">사용자는 이전 버전을 그대로 씀</text>
+<text x="54" y="561" font-size="12.5" font-weight="500" fill="#475569">요청이 넘어간 적이 없음</text>
+<rect x="312" y="446" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="330" y="475" font-size="14.5" font-weight="700" fill="#0F172A">넘긴 뒤 문제가 생기면</text>
+<rect x="330" y="492" width="96" height="20" rx="6" fill="#E2E8F0"/>
+<rect x="330" y="492" width="96" height="20" rx="6" fill="#059669"/>
+<text x="378" y="506.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">그린 100%</text>
+<rect x="454" y="492" width="96" height="20" rx="6" fill="#E2E8F0"/>
+<rect x="454" y="492" width="96" height="20" rx="6" fill="#2563EB"/>
+<text x="502" y="506.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">블루 100%</text>
+<path d="M429,502 L451,502" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<text x="330" y="540" font-size="12.5" font-weight="600" fill="#1E3A8A">자동으로 이전 버전으로 되돌림</text>
+<text x="330" y="561" font-size="12.5" font-weight="500" fill="#475569">전환 뒤 3번까지 다시 확인</text>
+<rect x="588" y="446" width="256" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="606" y="475" font-size="14.5" font-weight="700" fill="#0F172A">나중에 문제를 발견하면</text>
+<rect x="606" y="492" width="96" height="20" rx="6" fill="#E2E8F0"/>
+<rect x="606" y="492" width="96" height="20" rx="6" fill="#059669"/>
+<text x="654" y="506.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">그린 100%</text>
+<rect x="730" y="492" width="96" height="20" rx="6" fill="#E2E8F0"/>
+<rect x="730" y="492" width="96" height="20" rx="6" fill="#2563EB"/>
+<text x="778" y="506.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">블루 100%</text>
+<path d="M705,502 L727,502" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<text x="606" y="540" font-size="12.5" font-weight="600" fill="#1E3A8A">버튼에 이전 버전 이름을 넣어 되돌림</text>
+<text x="606" y="561" font-size="12.5" font-weight="500" fill="#475569">이미지를 새로 만들지 않음</text>
+<circle cx="42" cy="607" r="6" fill="#2563EB"/><circle cx="182" cy="607" r="6" fill="#059669"/>
+<text x="54" y="611.5" font-size="12.5" font-weight="600" fill="#475569">블루 = 이전 버전</text>
+<text x="194" y="611.5" font-size="12.5" font-weight="600" fill="#475569">그린 = 새 버전</text>
+<text x="36" y="641" font-size="12.5" font-weight="500" fill="#64748B">정상 전환은 운영에서 확인했고, 문제가 생긴 세 경우는 가짜 gcloud로 시험했다.</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="634" viewBox="0 0 880 634" role="img" aria-label="요청이 지나는 여섯 개의 문. 방화벽, 허용한 사이트, 로그인, 요청 횟수, 파일 검사, 본인 확인을 차례로 지나야 처리된다. 방화벽만으로는 막지 못한 공격 네 가지는 앱을 고쳐 막았다.">
+<title>요청이 지나는 여섯 개의 문. 방화벽, 허용한 사이트, 로그인, 요청 횟수, 파일 검사, 본인 확인을 차례로 지나야 처리된다. 방화벽만으로는 막지 못한 공격 네 가지는 앱을 고쳐 막았다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#7C3AED"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#DC2626"/></marker><marker id="a047857" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#047857"/></marker><marker id="aB45309" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#B45309"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="632.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="632.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">SECURITY FLOW</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">요청이 지나는 여섯 개의 문</text>
+<rect x="491" y="66" width="22" height="14" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="520" y="77" font-size="12.5" font-weight="600" fill="#475569">운영 중 (12월 24일)</text>
+<rect x="649" y="66" width="22" height="14" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="678" y="77" font-size="12.5" font-weight="600" fill="#475569">만들어 둔 것 · 운영에는 아직 없음</text>
+<rect x="36" y="112" width="121" height="128" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="96.5" cy="136" r="11" fill="#7C3AED"/>
+<text x="96.5" y="140.5" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="96.5" y="169" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">방화벽</text>
+<text x="96.5" y="190" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">공격 모양의 요청</text>
+<rect x="73.8187" y="204" width="45.3625" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="96.5" y="220.5" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">403</text>
+<path d="M158,176 L171.9,176" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<rect x="173.4" y="112" width="121" height="128" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="233.9" cy="136" r="11" fill="#2563EB"/>
+<text x="233.9" y="140.5" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="233.9" y="169" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">사이트</text>
+<text x="233.9" y="190" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">허용 안 한 사이트</text>
+<rect x="211.219" y="204" width="45.3625" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="233.9" y="220.5" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">403</text>
+<path d="M295.4,176 L309.3,176" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<rect x="310.8" y="112" width="121" height="128" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="371.3" cy="136" r="11" fill="#2563EB"/>
+<text x="371.3" y="140.5" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="371.3" y="169" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">로그인</text>
+<text x="371.3" y="190" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">토큰이 없거나 위조</text>
+<rect x="348.619" y="204" width="45.3625" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="371.3" y="220.5" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">403</text>
+<path d="M432.8,176 L446.7,176" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<rect x="448.2" y="112" width="121" height="128" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="508.7" cy="136" r="11" fill="#2563EB"/>
+<text x="508.7" y="140.5" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="508.7" y="169" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">요청 횟수</text>
+<text x="508.7" y="190" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">분석 1분에 20번 초과</text>
+<rect x="486.478" y="204" width="44.4438" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="508.7" y="220.5" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">429</text>
+<path d="M570.2,176 L584.1,176" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<rect x="585.6" y="112" width="121" height="128" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="646.1" cy="136" r="11" fill="#2563EB"/>
+<text x="646.1" y="140.5" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="646.1" y="169" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">파일</text>
+<text x="646.1" y="190" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">사진이 아닌 파일</text>
+<rect x="622.697" y="204" width="46.8063" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="646.1" y="220.5" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">400</text>
+<path d="M707.6,176 L721.5,176" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<rect x="723" y="112" width="121" height="128" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<circle cx="783.5" cy="136" r="11" fill="#2563EB"/>
+<text x="783.5" y="140.5" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="783.5" y="169" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">본인 확인</text>
+<text x="783.5" y="190" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">남의 분석 결과</text>
+<rect x="760.097" y="204" width="46.8063" height="24" rx="12.0" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+<text x="783.5" y="220.5" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">400</text>
+<text x="36" y="268" font-size="12.5" font-weight="500" fill="#64748B">막히면 빨간 번호로 바로 거절한다. 5번은 사진을 올릴 때, 6번은 결과를 볼 때 확인한다.</text>
+<text x="36" y="310" font-size="15" font-weight="700" fill="#0F172A">직접 만든 공격 76건을 보낸 결과</text>
+<rect x="36" y="324" width="763.5" height="38" rx="8" fill="#2563EB"/><rect x="801.5" y="324" width="42.5" height="38" rx="8" fill="#1E3A8A"/>
+<text x="54" y="348" font-size="14" font-weight="700" fill="#FFFFFF">방화벽이 막음 72건</text>
+<text x="822.737" y="348" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="844" y="384" font-size="12.5" font-weight="700" fill="#1E3A8A" text-anchor="end">앱이 거절 4건</text>
+<text x="36" y="384" font-size="12.5" font-weight="600" fill="#475569">그대로 통과한 공격 0건 · 잘못 막은 정상 요청 0건 (66건 중)</text>
+<text x="36" y="428" font-size="15" font-weight="700" fill="#0F172A">방화벽만 세웠을 때는 통했던 공격 → 앱을 고쳐서 막음</text>
+<rect x="36" y="444" width="396" height="60" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="54" y="469" font-size="13.5" font-weight="700" fill="#0F172A">사진인 척한 HTML 업로드</text>
+<text x="54" y="489" font-size="12.5" font-weight="600" fill="#047857">파일 앞부분으로 진짜 형식을 판단</text>
+<rect x="448" y="444" width="396" height="60" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="466" y="469" font-size="13.5" font-weight="700" fill="#0F172A">이메일이 같은 남의 계정으로 로그인</text>
+<text x="466" y="489" font-size="12.5" font-weight="600" fill="#047857">카카오 회원번호로 사용자를 구분</text>
+<rect x="36" y="514" width="396" height="60" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="54" y="539" font-size="13.5" font-weight="700" fill="#0F172A">공개된 기본 키로 토큰 위조</text>
+<text x="54" y="559" font-size="12.5" font-weight="600" fill="#047857">기본 키를 없애 키가 없으면 안 켜짐</text>
+<rect x="448" y="514" width="396" height="60" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="466" y="539" font-size="13.5" font-weight="700" fill="#0F172A">로그인 없이 서버 지표 열람</text>
+<text x="466" y="559" font-size="12.5" font-weight="600" fill="#047857">상태 확인만 공개</text>
+<text x="36" y="610" font-size="12.5" font-weight="500" fill="#64748B">방화벽은 요청의 모양만 본다. 정상처럼 생긴 요청은 앱이 직접 판단해야 해서 앱을 먼저 고쳤다.</text>
+</svg>
