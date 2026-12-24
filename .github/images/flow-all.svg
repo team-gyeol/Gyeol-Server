@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="864" viewBox="0 0 880 864" role="img" aria-label="모두 켰을 때의 전체 흐름. 배포는 GitHub Actions가 새 버전을 확인한 뒤 바꾼다. 사용자의 사진은 Nginx 방화벽과 Spring 접수 서버를 지나 GCS와 DB에 저장되고 바로 작업 번호를 받는다. 작업은 Kafka를 거쳐 워커가 AI 서버에 맡기고, 결과를 DB에 저장한다.">
+<title>모두 켰을 때의 전체 흐름. 배포는 GitHub Actions가 새 버전을 확인한 뒤 바꾼다. 사용자의 사진은 Nginx 방화벽과 Spring 접수 서버를 지나 GCS와 DB에 저장되고 바로 작업 번호를 받는다. 작업은 Kafka를 거쳐 워커가 AI 서버에 맡기고, 결과를 DB에 저장한다.</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#7C3AED"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#DC2626"/></marker><marker id="a047857" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#047857"/></marker><marker id="aB45309" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#B45309"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="862.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="862.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">END-TO-END FLOW</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">모두 켰을 때의 전체 흐름</text>
+<rect x="491" y="66" width="22" height="14" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="520" y="77" font-size="12.5" font-weight="600" fill="#475569">운영 중 (12월 24일)</text>
+<rect x="649" y="66" width="22" height="14" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="678" y="77" font-size="12.5" font-weight="600" fill="#475569">만들어 둔 것 · 운영에는 아직 없음</text>
+<rect x="36" y="104" width="808" height="58" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="54" y="138" font-size="14" font-weight="800" fill="#2563EB">CI/CD</text>
+<rect x="112" y="120" width="118.994" height="26" rx="13.0" fill="#EFF6FF"/>
+<text x="171.497" y="137.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">PR · 자동 검사 3개</text>
+<path d="M233.994,133 L267.455,133" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="270.455" y="120" width="75.6813" height="26" rx="13.0" fill="#EFF6FF"/>
+<text x="308.296" y="137.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">main 병합</text>
+<path d="M349.136,133 L382.598,133" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="385.598" y="120" width="71.0875" height="26" rx="13.0" fill="#EFF6FF"/>
+<text x="421.141" y="137.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">배포 버튼</text>
+<path d="M459.685,133 L493.146,133" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="496.146" y="120" width="93.925" height="26" rx="13.0" fill="#EFF6FF"/>
+<text x="543.109" y="137.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">이미지 만들기</text>
+<path d="M593.071,133 L626.533,133" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="629.533" y="120" width="85.9188" height="26" rx="13.0" fill="#EFF6FF"/>
+<text x="672.492" y="137.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">새 버전 확인</text>
+<path d="M718.451,133 L751.913,133" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<rect x="754.913" y="120" width="71.0875" height="26" rx="13.0" fill="#EFF6FF"/>
+<text x="790.456" y="137.5" font-size="12.5" font-weight="600" fill="#1E3A8A" text-anchor="middle">요청 전환</text>
+<path d="M596,162 L596,204" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah2)"/>
+<text x="610" y="188" font-size="12.5" font-weight="600" fill="#64748B">새 버전으로 교체 (블루그린)</text>
+<rect x="268" y="206" width="430" height="200" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="286" y="232" font-size="12.5" font-weight="700" fill="#475569">접수 서버 · Cloud Run</text>
+<rect x="36" y="258" width="104" height="128" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="88" y="300" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="middle">사용자</text>
+<text x="88" y="322" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">현장 작업자</text>
+<text x="88" y="341" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">브라우저</text>
+<rect x="284" y="246" width="160" height="142" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="300" y="276" font-size="17" font-weight="700" fill="#0F172A">Nginx</text>
+<text x="300" y="298" font-size="12.5" font-weight="700" fill="#5B21B6">+ ModSecurity 방화벽</text>
+<text x="300" y="328" font-size="12.5" font-weight="500" fill="#475569">공격 모양이면 403</text>
+<text x="300" y="348" font-size="12.5" font-weight="500" fill="#475569">11MB를 넘으면 413</text>
+<text x="300" y="368" font-size="12.5" font-weight="500" fill="#475569">기록에 토큰은 안 남김</text>
+<rect x="510" y="246" width="172" height="142" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="526" y="276" font-size="17" font-weight="700" fill="#0F172A">Spring Boot</text>
+<text x="526" y="298" font-size="12.5" font-weight="700" fill="#1E3A8A">접수 API</text>
+<text x="526" y="328" font-size="12.5" font-weight="500" fill="#475569">로그인 · 요청 횟수 확인</text>
+<text x="526" y="348" font-size="12.5" font-weight="500" fill="#475569">진짜 이미지인지 확인</text>
+<text x="526" y="368" font-size="12.5" font-weight="500" fill="#475569">접수만 하고 바로 응답</text>
+<rect x="760" y="268" width="84" height="120" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="802" y="302" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Redis</text>
+<text x="802" y="326" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">로그아웃한</text>
+<text x="802" y="344" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">토큰 목록</text>
+<path d="M140,286 L281,286" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="160" cy="270" r="8.5" fill="#2563EB"/>
+<text x="160" y="274" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="173.5" y="274.5" font-size="12.5" font-weight="700" fill="#2563EB">사진 업로드</text>
+<path d="M284,326 L143,326" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="160" cy="310" r="8.5" fill="#2563EB"/>
+<text x="160" y="314" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="173.5" y="314.5" font-size="12.5" font-weight="700" fill="#2563EB">202 · 작업 번호</text>
+<path d="M140,366 L281,366" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="160" cy="350" r="8.5" fill="#2563EB"/>
+<text x="160" y="354" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">12</text>
+<text x="173.5" y="354.5" font-size="12.5" font-weight="700" fill="#2563EB">결과 조회</text>
+<path d="M444,326 L507,326" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="456" cy="310" r="8.5" fill="#2563EB"/>
+<text x="456" y="314" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="469.5" y="314.5" font-size="12.5" font-weight="700" fill="#2563EB">통과</text>
+<path d="M682,326 L757,326" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)" marker-start="url(#ah0)"/>
+<circle cx="715" cy="310" r="8.5" fill="#2563EB"/>
+<text x="715" y="314" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="728.5" y="314.5" font-size="12.5" font-weight="700" fill="#2563EB">확인</text>
+<rect x="36" y="502" width="200" height="88" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="136" y="538" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Cloud SQL</text>
+<text x="136" y="562" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">작업 상태 · 판독 결과</text>
+<rect x="300" y="502" width="270" height="88" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<text x="320" y="538" font-size="17" font-weight="700" fill="#0F172A">GCS</text>
+<text x="320" y="562" font-size="13" font-weight="500" fill="#475569">원본 사진 · 결과 사진</text>
+<rect x="660" y="502" width="184" height="88" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="680" y="538" font-size="17" font-weight="700" fill="#0F172A">Kafka</text>
+<text x="680" y="562" font-size="13" font-weight="500" fill="#475569">작업 번호를 보관하는 줄</text>
+<path d="M526,388 L526,454 L136,454 L136,499" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="158" cy="438" r="8.5" fill="#2563EB"/>
+<text x="158" y="442" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="171.5" y="442.5" font-size="12.5" font-weight="700" fill="#2563EB">작업 기록 &#x27;대기&#x27;</text>
+<path d="M552,388 L552,499" fill="none" stroke="#2563EB" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah0)"/>
+<circle cx="570" cy="474" r="8.5" fill="#2563EB"/>
+<text x="570" y="478" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="583.5" y="478.5" font-size="12.5" font-weight="700" fill="#2563EB">원본 저장</text>
+<path d="M674,388 L674,499" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<circle cx="692" cy="474" r="8.5" fill="#475569"/>
+<text x="692" y="478" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="705.5" y="478.5" font-size="12.5" font-weight="700" fill="#475569">작업 번호만 전달</text>
+<rect x="300" y="672" width="270" height="104" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="316" y="686" width="120.585" height="22" rx="11.0" fill="#EFF6FF"/>
+<text x="376.292" y="701.14" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">AI 서버 · Cloud Run</text>
+<text x="316" y="732" font-size="17" font-weight="700" fill="#0F172A">FastAPI</text>
+<text x="316" y="756" font-size="13" font-weight="500" fill="#475569">Mask R-CNN으로 부품 4종 판독</text>
+<rect x="660" y="672" width="184" height="104" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="680" y="706" font-size="17" font-weight="700" fill="#0F172A">분석 워커</text>
+<text x="680" y="730" font-size="13" font-weight="500" fill="#475569">Cloud Run 워커 풀</text>
+<text x="680" y="753" font-size="12.5" font-weight="700" fill="#5B21B6">밀린 작업에 맞춰 1~4대</text>
+<path d="M752,590 L752,669" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<circle cx="770" cy="630" r="8.5" fill="#475569"/>
+<text x="770" y="634" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="783.5" y="634.5" font-size="12.5" font-weight="700" fill="#475569">꺼내기</text>
+<path d="M660,724 L573,724" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)" marker-start="url(#ah1)"/>
+<circle cx="583" cy="707" r="8.5" fill="#475569"/>
+<text x="583" y="711" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="596.5" y="711.5" font-size="12.5" font-weight="700" fill="#475569">주소</text>
+<path d="M435,590 L435,669" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)" marker-start="url(#ah1)"/>
+<circle cx="453" cy="630" r="8.5" fill="#475569"/>
+<text x="453" y="634" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="466.5" y="634.5" font-size="12.5" font-weight="700" fill="#475569">원본 읽기 · 결과 저장</text>
+<path d="M752,776 L752,806 L136,806 L136,593" fill="none" stroke="#475569" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah1)"/>
+<circle cx="158" cy="790" r="8.5" fill="#475569"/>
+<text x="158" y="794" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">11</text>
+<text x="171.5" y="794.5" font-size="12.5" font-weight="700" fill="#475569">결과 저장 &#x27;완료&#x27;</text>
+<circle cx="160" cy="650" r="5" fill="#2563EB"/><circle cx="160" cy="672" r="5" fill="#475569"/>
+<text x="171" y="654.5" font-size="12" font-weight="600" fill="#475569">사용자가 기다리는 동안</text>
+<text x="171" y="676.5" font-size="12" font-weight="600" fill="#475569">접수한 뒤 뒤에서</text>
+<text x="36" y="840" font-size="12.5" font-weight="500" fill="#64748B">지금 운영은 접수 서버가 AI 서버를 직접 부르고 결과까지 기다린다. 모두 켜면 7번부터 뒤에서 처리된다.</text>
+</svg>

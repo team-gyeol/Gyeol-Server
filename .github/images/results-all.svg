@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="652" viewBox="0 0 880 652" role="img" aria-label="개선 전후 비교. 처리량 17.0 RPS에서 23.9 RPS, DB 저장 시간 102ms에서 9ms, 조회 성공률 39%에서 100%, 실패한 분석 요청 1,854건에서 0건, 쓰는 OS 스레드 472개에서 50개, 밀린 작업 처리 141초에서 82초, 잘못 막은 정상 요청 3건에서 0건">
+<title>개선 전후 비교. 처리량 17.0 RPS에서 23.9 RPS, DB 저장 시간 102ms에서 9ms, 조회 성공률 39%에서 100%, 실패한 분석 요청 1,854건에서 0건, 쓰는 OS 스레드 472개에서 50개, 밀린 작업 처리 141초에서 82초, 잘못 막은 정상 요청 3건에서 0건</title>
+<defs>
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+<marker id="ah0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#2563EB"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#475569"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#94A3B8"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#7C3AED"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#DC2626"/></marker><marker id="a047857" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#047857"/></marker><marker id="aB45309" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 Z" fill="#B45309"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="878.5" height="650.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="650.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12.5" font-weight="700" fill="#2563EB" letter-spacing="1.6">RESULT</text>
+<text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">개선 전후 한눈에 보기</text>
+<rect x="612" y="36" width="12" height="12" rx="3" fill="#CBD5E1"/>
+<text x="630" y="46.5" font-size="12.5" font-weight="600" fill="#475569">개선 전</text>
+<rect x="690" y="36" width="12" height="12" rx="3" fill="#2563EB"/>
+<text x="708" y="46.5" font-size="12.5" font-weight="600" fill="#475569">개선 후</text>
+<text x="36" y="129" font-size="15" font-weight="700" fill="#0F172A">처리량</text>
+<text x="36" y="150" font-size="12.5" font-weight="500" fill="#64748B">동시 50명 · 높을수록 좋음</text>
+<path d="M252,116 h287.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-287.6 z" fill="#CBD5E1"/>
+<text x="551.632" y="129.5" font-size="12.5" font-weight="600" fill="#475569">17.0 RPS</text>
+<path d="M252,140 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#2563EB"/>
+<text x="670" y="153.5" font-size="12.5" font-weight="700" fill="#0F172A">23.9 RPS</text>
+<rect x="762.167" y="120" width="81.833" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="803.084" y="141.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">+40.5%</text>
+<text x="36" y="201" font-size="15" font-weight="700" fill="#0F172A">DB 저장 시간</text>
+<text x="36" y="222" font-size="12.5" font-weight="500" fill="#64748B">동시 50명 · 낮을수록 좋음</text>
+<path d="M252,188 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#CBD5E1"/>
+<text x="670" y="201.5" font-size="12.5" font-weight="600" fill="#475569">102ms</text>
+<path d="M252,212 h32.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-32.2 z" fill="#2563EB"/>
+<text x="296.176" y="225.5" font-size="12.5" font-weight="700" fill="#0F172A">9ms</text>
+<rect x="760.55" y="192" width="83.45" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="802.275" y="213.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">−91.2%</text>
+<text x="36" y="273" font-size="15" font-weight="700" fill="#0F172A">조회 성공률</text>
+<text x="36" y="294" font-size="12.5" font-weight="500" fill="#64748B">AI 서버 장애 2분 · 높을수록 좋음</text>
+<path d="M252,260 h155.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-155.9 z" fill="#CBD5E1"/>
+<text x="419.9" y="273.5" font-size="12.5" font-weight="600" fill="#475569">39%</text>
+<path d="M252,284 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#2563EB"/>
+<text x="670" y="297.5" font-size="12.5" font-weight="700" fill="#0F172A">100%</text>
+<rect x="768.929" y="264" width="75.071" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="806.464" y="285.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">+61%p</text>
+<text x="36" y="345" font-size="15" font-weight="700" fill="#0F172A">실패한 분석 요청</text>
+<text x="36" y="366" font-size="12.5" font-weight="500" fill="#64748B">같은 장애 2분 · 낮을수록 좋음</text>
+<path d="M252,332 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#CBD5E1"/>
+<text x="670" y="345.5" font-size="12.5" font-weight="600" fill="#475569">1,854건</text>
+<line x1="252" y1="356" x2="252" y2="374" stroke="#2563EB" stroke-width="2.5"/>
+<text x="260" y="369.5" font-size="12.5" font-weight="700" fill="#0F172A">0건</text>
+<rect x="757.022" y="336" width="86.978" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="800.511" y="357.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">모두 처리</text>
+<text x="36" y="417" font-size="15" font-weight="700" fill="#0F172A">쓰는 OS 스레드</text>
+<text x="36" y="438" font-size="12.5" font-weight="500" fill="#64748B">동시 400명 · 낮을수록 좋음</text>
+<path d="M252,404 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#CBD5E1"/>
+<text x="670" y="417.5" font-size="12.5" font-weight="600" fill="#475569">472개</text>
+<path d="M252,428 h39.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-39.4 z" fill="#2563EB"/>
+<text x="303.432" y="441.5" font-size="12.5" font-weight="700" fill="#0F172A">50개</text>
+<rect x="769.076" y="408" width="74.924" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="806.538" y="429.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">−89%</text>
+<text x="36" y="489" font-size="15" font-weight="700" fill="#0F172A">밀린 작업 처리</text>
+<text x="36" y="510" font-size="12.5" font-weight="500" fill="#64748B">몰림이 끝난 뒤 · 낮을수록 좋음</text>
+<path d="M252,476 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#CBD5E1"/>
+<text x="670" y="489.5" font-size="12.5" font-weight="600" fill="#475569">141초</text>
+<path d="M252,500 h234.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-234.4 z" fill="#2563EB"/>
+<text x="498.44" y="513.5" font-size="12.5" font-weight="700" fill="#0F172A">82초</text>
+<rect x="769.664" y="480" width="74.336" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="806.832" y="501.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">−42%</text>
+<text x="36" y="561" font-size="15" font-weight="700" fill="#0F172A">잘못 막은 정상 요청</text>
+<text x="36" y="582" font-size="12.5" font-weight="500" fill="#64748B">방화벽 · 66건 중 · 낮을수록 좋음</text>
+<path d="M252,548 h406.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-406.0 z" fill="#CBD5E1"/>
+<text x="670" y="561.5" font-size="12.5" font-weight="600" fill="#475569">3건</text>
+<line x1="252" y1="572" x2="252" y2="590" stroke="#2563EB" stroke-width="2.5"/>
+<text x="260" y="585.5" font-size="12.5" font-weight="700" fill="#0F172A">0건</text>
+<rect x="773.045" y="552" width="70.955" height="32" rx="16.0" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="808.522" y="573.04" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">오탐 0</text>
+<text x="36" y="632" font-size="12.5" font-weight="500" fill="#64748B">2026년 8월 ~ 12월 · 줄마다 막대 길이의 기준이 다르다 · 모두 맥북 1대에서 가짜 AI 서버로 측정</text>
+</svg>
