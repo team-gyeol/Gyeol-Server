@@ -1,0 +1,16 @@
+# 로컬에서 앱(localhost:8080) 앞에 웹 방화벽을 붙인다.
+#   docker compose -f waf/docker-compose.yml up -d --build
+#   http://localhost:8088  →  방화벽  →  앱
+#   기록만 하기: MODSEC_RULE_ENGINE=DetectionOnly docker compose -f waf/docker-compose.yml up -d
+name: gyeol-waf
+services:
+  waf:
+    build: .
+    container_name: gyeol-waf
+    ports:
+      - "127.0.0.1:8088:8080"
+    environment:
+      BACKEND: ${BACKEND:-http://host.docker.internal:8080}
+      MODSEC_RULE_ENGINE: ${MODSEC_RULE_ENGINE:-On}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
