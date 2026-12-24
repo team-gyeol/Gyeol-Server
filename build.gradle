@@ -86,7 +86,7 @@ dependencies {
     testImplementation 'org.wiremock:wiremock-standalone:3.9.1'
 
     // cloud sql
-    implementation 'com.google.cloud.sql:mysql-socket-factory-connector-j-8:1.15.0'
+    implementation 'com.google.cloud.sql:mysql-socket-factory-connector-j-8:1.31.3'
 
     // Google Cloud Storage
     implementation 'com.google.cloud:google-cloud-storage:2.30.0'
