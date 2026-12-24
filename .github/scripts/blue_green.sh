@@ -10,6 +10,19 @@ set -euo pipefail
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 RETRY_WAIT="${RETRY_WAIT:-10}"
 TAG=candidate
+
+# GitHub 비밀값 끝에 줄바꿈이 섞여 저장된 경우가 있다. 그대로 넘기면 Cloud Run 이 없는 계정으로 보고 거절한다.
+trim() {
+  local name value
+  for name in "$@"; do
+    value="${!name:-}"
+    value="${value#"${value%%[![:space:]]*}"}"
+    value="${value%"${value##*[![:space:]]}"}"
+    printf -v "$name" '%s' "$value"
+  done
+}
+trim SERVICE_NAME REGION PROJECT_ID IMAGE SERVICE_ACCOUNT_EMAIL CLOUD_SQL_CONNECTION_NAME DB_NAME GCS_BUCKET_NAME FASTAPI_URL FRONTEND_URL
+
 # 이 스크립트가 만든 리비전 이름. 이름이 다른 옛 버전에는 인증 없이 토큰을 발급하는 API 가 있어 되돌리지 않는다.
 SAFE="^${SERVICE_NAME}-bg-"
 
