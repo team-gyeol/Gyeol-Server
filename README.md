@@ -398,10 +398,6 @@ public static ImageType detect(byte[] header) {
 
 ---
 
-## 🌱 배운 점
-
-> 성능은 코드 한 줄보다 데이터가 어디에 어떻게 놓이느냐로 결정된다는 것, 그리고 서버 환경을 옮기는 비용은 기획·설계 단계에서 미리 고려해야 한다는 것을 배웠습니다. 장애를 직접 재현해 보면서, 많이 기다려도 버티게 만드는 일과 빨리 포기하게 만드는 일은 서로 다른 문제이고 둘 다 필요하다는 것도 확인했습니다.
-
 ## 🔗 링크
 
 - GitHub — [team-gyeol/Gyeol-Server](https://github.com/team-gyeol/Gyeol-Server)
