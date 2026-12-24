@@ -20,7 +20,7 @@ class TokenIntegrationTest extends IntegrationTestSupport {
     void refresh() throws Exception {
         User user = createUser("pilot");
         String refreshToken = jwtTokenProvider.createRefreshToken(user.getId().toString());
-        userRepository.save(user.updateRefreshToken(refreshToken));
+        userRepository.save(user.updateRefreshToken(TokenHasher.hash(refreshToken)));
 
         mockMvc.perform(post("/api/token/refresh")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -61,5 +61,25 @@ class TokenIntegrationTest extends IntegrationTestSupport {
                 .andExpect(status().isOk());
 
         assertThat(userRepository.findById(user.getId()).orElseThrow().getRefreshToken()).isNull();
+    }
+
+    @Test
+    @DisplayName("재발급: DB 에 저장된 값(해시)을 훔쳐도 재발급을 받을 수 없다")
+    void storedHashCannotBeUsedAsToken() throws Exception {
+        User user = createUser("pilot");
+        String stored = TokenHasher.hash(jwtTokenProvider.createRefreshToken(user.getId().toString()));
+        userRepository.save(user.updateRefreshToken(stored));
+
+        mockMvc.perform(post("/api/token/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"refreshToken\": \"" + stored + "\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("재발급: refreshToken 값이 없으면 401")
+    void refreshWithoutToken() throws Exception {
+        mockMvc.perform(post("/api/token/refresh").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isUnauthorized());
     }
 }

@@ -1,6 +1,7 @@
 package com.example.oauth2prac.global.oauth;
 
 import com.example.oauth2prac.global.jwt.LoginResponseDto;
+import com.example.oauth2prac.global.jwt.TokenHasher;
 import com.example.oauth2prac.global.jwt.JwtTokenProvider;
 import com.example.oauth2prac.global.common.Role;
 import com.example.oauth2prac.domain.user.User;
@@ -84,14 +85,11 @@ public class OAuthService {
         String profileImage = userInfo.getProperties().getProfileImageUrl();
         String oauthId = userInfo.getId().toString();
 
-        return Mono.fromCallable(() -> userRepository.findByEmail(email)
-                .map(user -> {
-                    log.info("Existing user found: {}", user.getEmail());
-                    // Optionally update user info here if needed
-                    return user;
-                })
+        // 사용자는 이메일이 아니라 카카오 회원번호로 구분한다. 이메일은 바뀌거나 다른 계정으로 옮겨갈 수 있어서,
+        // 이메일로 찾으면 남의 계정으로 로그인될 수 있다.
+        return Mono.fromCallable(() -> userRepository.findFirstByOauthIdOrderByIdAsc(oauthId)
                 .orElseGet(() -> {
-                    log.info("New user, creating and saving: {}", email);
+                    log.info("새 사용자 등록");
                     User newUser = User.builder()
                             .email(email)
                             .name(nickname)
@@ -106,7 +104,7 @@ public class OAuthService {
     private LoginResponseDto generateTokens(User user) {
         String accessToken = jwtTokenProvider.createToken(user.getId().toString(), user.getRoleKey());
         String refreshToken = jwtTokenProvider.createRefreshToken(user.getId().toString());
-        user.updateRefreshToken(refreshToken);
+        user.updateRefreshToken(TokenHasher.hash(refreshToken));
         userRepository.save(user);
         return LoginResponseDto.builder()
                 .accessToken(accessToken)

@@ -79,11 +79,11 @@ public class ImageAnalysisController {
             if (cause instanceof IOException) {
                 log.error("이미지 업로드 중 오류 발생: {}", cause.getMessage(), cause);
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                        .body("이미지 업로드에 실패했습니다: " + cause.getMessage());
+                        .body("이미지 업로드에 실패했습니다.");
             }
             log.error("이미지 분석 중 오류 발생: {}", e.getMessage(), e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("이미지 분석에 실패했습니다: " + e.getMessage());
+                    .body("이미지 분석에 실패했습니다.");
         }
     }
 
@@ -135,11 +135,11 @@ public class ImageAnalysisController {
             if (cause instanceof IOException) {
                 log.error("이미지 업로드 중 오류 발생: {}", cause.getMessage(), cause);
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                        .body("이미지 업로드에 실패했습니다: " + cause.getMessage());
+                        .body("이미지 업로드에 실패했습니다.");
             }
             log.error("이미지 분석 중 오류 발생: {}", e.getMessage(), e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("이미지 분석에 실패했습니다: " + e.getMessage());
+                    .body("이미지 분석에 실패했습니다.");
         }
     }
 

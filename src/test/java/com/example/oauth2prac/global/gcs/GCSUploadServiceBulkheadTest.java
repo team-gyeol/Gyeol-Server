@@ -31,7 +31,7 @@ class GCSUploadServiceBulkheadTest {
     private GCSUploadService service;
 
     private final MockMultipartFile image =
-            new MockMultipartFile("image", "drone.jpg", "image/jpeg", new byte[]{1, 2, 3});
+            new MockMultipartFile("image", "drone.jpg", "image/jpeg", new byte[]{(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, 1, 2, 3});
 
     @BeforeEach
     void setUp() {

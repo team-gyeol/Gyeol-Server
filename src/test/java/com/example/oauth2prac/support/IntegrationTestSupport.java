@@ -77,6 +77,9 @@ public abstract class IntegrationTestSupport {
         registry.add("spring.datasource.password", MYSQL::getPassword);
         registry.add("spring.datasource.driver-class-name", MYSQL::getDriverClassName);
         registry.add("fastapi.server.url", ML_SERVER::baseUrl);
+        // 카카오 서버도 같은 WireMock 으로 흉내 낸다
+        registry.add("spring.security.oauth2.client.provider.kakao.token-uri", () -> ML_SERVER.baseUrl() + "/kakao/token");
+        registry.add("spring.security.oauth2.client.provider.kakao.user-info-uri", () -> ML_SERVER.baseUrl() + "/kakao/me");
         registry.add("spring.kafka.bootstrap-servers", KAFKA::getBootstrapServers);
         registry.add("spring.data.redis.host", REDIS::getHost);
         registry.add("spring.data.redis.port", () -> REDIS.getMappedPort(6379));

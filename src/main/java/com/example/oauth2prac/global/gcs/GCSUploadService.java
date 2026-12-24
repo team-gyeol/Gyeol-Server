@@ -73,9 +73,9 @@ public class GCSUploadService {
     }
 
     private String doUpload(MultipartFile multipartFile) throws IOException {
-        // 고유한 파일 이름 생성
-        String originalFilename = multipartFile.getOriginalFilename();
-        String fileName = UUID.randomUUID() + "-" + originalFilename;
+        // 저장 이름과 형식은 보낸 사람이 적은 값이 아니라 파일 내용으로 정한다 (ImageType 참고)
+        ImageType type = detectType(multipartFile);
+        String fileName = UUID.randomUUID() + "." + type.extension();
 
         String gcsPath = folderName + "/" + fileName;
 
@@ -84,7 +84,7 @@ public class GCSUploadService {
 
         // BlobInfo 생성 (메타데이터 설정)
         BlobInfo blobInfo = BlobInfo.newBuilder(blobId)
-                .setContentType(multipartFile.getContentType())
+                .setContentType(type.contentType())
                 .build();
 
         // storage.createFrom(InputStream) 은 크기를 모르므로 항상 resumable 업로드를 쓴다.
@@ -110,6 +110,12 @@ public class GCSUploadService {
                 bucketName,
                 gcsPath
         );
+    }
+
+    private static ImageType detectType(MultipartFile multipartFile) throws IOException {
+        try (InputStream inputStream = multipartFile.getInputStream()) {
+            return ImageType.detect(inputStream.readNBytes(ImageType.HEADER_LENGTH));
+        }
     }
 
     // signed url

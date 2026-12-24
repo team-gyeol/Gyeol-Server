@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -14,6 +15,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.net.URI;
+import java.time.Clock;
 import java.util.Arrays;
 import java.util.List;
 
@@ -28,11 +30,22 @@ public class SecurityConfig {
     @Value("${cors.allowed-origins}")
     private List<String> allowedOrigins;
 
+    @Value("${rate-limit.enabled}")
+    private boolean rateLimitEnabled;
+
+    @Value("${rate-limit.analyze-per-minute}")
+    private int analyzePerMinute;
+
+    @Value("${rate-limit.auth-per-minute}")
+    private int authPerMinute;
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
+                // 인증은 요청마다 JWT 로 한다. 세션을 만들지 않아 로그인 안 한 요청이 메모리를 차지하지 못한다.
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/",
@@ -59,6 +72,11 @@ public class SecurityConfig {
                 .logout(logout -> logout.logoutSuccessUrl("/"));
 
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        if (rateLimitEnabled) {
+            // JWT 필터 다음에 둬야 사용자별로 셀 수 있다
+            http.addFilterAfter(new RateLimitFilter(analyzePerMinute, authPerMinute, Clock.systemUTC()),
+                    JwtAuthenticationFilter.class);
+        }
 
         return http.build();
     }

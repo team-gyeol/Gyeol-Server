@@ -59,6 +59,7 @@ public class JwtTokenProvider {
     public String createRefreshToken(String userId) {
         return Jwts.builder()
                 .setSubject(userId)
+                .setId(UUID.randomUUID().toString())
                 .claim(TYPE, REFRESH)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + REFRESH_TOKEN_VALIDITY))
