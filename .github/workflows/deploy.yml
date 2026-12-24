@@ -1,0 +1,95 @@
+# 버튼으로만 실행하는 블루그린 배포. (Actions → Deploy → Run workflow)
+#   리비전 칸을 비우면   : 테스트 → 이미지 → 새 버전을 요청 없이 띄움 → 확인 → 전환
+#   리비전 이름을 넣으면 : 그 버전으로 되돌리기
+name: Deploy to Cloud Run (gyeol-backend)
+run-name: ${{ inputs.rollback_to && format('되돌리기 → {0}', inputs.rollback_to) || '배포' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      rollback_to:
+        description: 되돌릴 리비전 이름 (새로 배포할 때는 비워 두세요)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# 배포 두 개가 동시에 요청을 옮기지 않도록 한 번에 하나만 실행한다
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  SERVICE_NAME: gyeol-backend
+  REGION: asia-northeast3
+
+jobs:
+  test:
+    name: 테스트
+    if: github.ref == 'refs/heads/main' && !inputs.rollback_to
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - run: ./gradlew test
+
+  deploy:
+    name: 블루그린 배포
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          credentials_json: ${{ secrets.GCP_SERVICE_KEY }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: 이미지 만들어 올리기
+        run: |
+          gcloud auth configure-docker gcr.io --quiet
+          ./gradlew jib -Djib.to.image="gcr.io/$PROJECT_ID/$SERVICE_NAME:$GITHUB_SHA"
+      - name: 그린을 띄워 확인하고 전환
+        env:
+          SERVICE_ACCOUNT_EMAIL: ${{ secrets.CLOUD_RUN_SERVICE_ACCOUNT }}
+          CLOUD_SQL_CONNECTION_NAME: ${{ secrets.CLOUD_SQL_CONNECTION_NAME }}
+          GCS_BUCKET_NAME: ${{ secrets.GCS_BUCKET_NAME }}
+          FASTAPI_URL: ${{ secrets.FASTAPI_URL }}
+          FRONTEND_URL: ${{ secrets.FRONTEND_URL }}
+          DB_NAME: gyeol
+        run: |
+          export IMAGE="gcr.io/$PROJECT_ID/$SERVICE_NAME:$GITHUB_SHA"
+          export REVISION_SUFFIX="${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}-${GITHUB_SHA::7}"
+          .github/scripts/blue_green.sh deploy
+
+  rollback:
+    name: 되돌리기
+    if: github.ref == 'refs/heads/main' && inputs.rollback_to
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          credentials_json: ${{ secrets.GCP_SERVICE_KEY }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - env:
+          ROLLBACK_TO: ${{ inputs.rollback_to }}
+        run: .github/scripts/blue_green.sh rollback "$ROLLBACK_TO"
