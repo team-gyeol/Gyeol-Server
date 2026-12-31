@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="752" viewBox="0 0 880 752" role="img" aria-label="Gyeol ERD. 사용자 한 명은 올린 사진, 분석 결과, 비동기 분석 작업을 여러 개 가진다. 올린 사진 하나에는 분석 결과가 최대 하나 있고, 비동기 분석 작업은 올린 사진과 분석 결과를 각각 최대 하나씩 가리킨다.">
+<title>Gyeol ERD. 사용자 한 명은 올린 사진, 분석 결과, 비동기 분석 작업을 여러 개 가진다. 올린 사진 하나에는 분석 결과가 최대 하나 있고, 비동기 분석 작업은 올린 사진과 분석 결과를 각각 최대 하나씩 가리킨다.</title>
+<defs><style>text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}.m{font-family:Menlo,Consolas,'DejaVu Sans Mono',monospace}</style>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#E2E8F0"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/></filter></defs>
+<rect x="0.75" y="0.75" width="878.5" height="750.5" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="878.5" height="750.5" rx="22" fill="url(#dots)"/>
+<text x="36" y="46" font-size="12" font-weight="700" fill="#2563EB" letter-spacing="1.2">ERD</text><text x="36" y="77" font-size="21" font-weight="700" fill="#0F172A">테이블 4개와 관계</text>
+<polyline points="274,220 321,220" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="280" y1="214" x2="280" y2="226" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="286" cy="220" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="310" y1="220" x2="321" y2="214" stroke="#64748B" stroke-width="1.6"/>
+<line x1="310" y1="220" x2="321" y2="226" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="306" cy="220" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<polyline points="559,220 606,220" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="565" y1="214" x2="565" y2="226" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="571" cy="220" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="600" y1="226" x2="600" y2="214" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="594" cy="220" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<polyline points="155,150 155,112 725,112 725,150" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="149" y1="144" x2="161" y2="144" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="155" cy="138" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="725" y1="139" x2="731" y2="150" stroke="#64748B" stroke-width="1.6"/>
+<line x1="725" y1="139" x2="719" y2="150" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="725" cy="135" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<polyline points="155,364 155,550 321,550" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="161" y1="370" x2="149" y2="370" stroke="#64748B" stroke-width="1.6"/>
+<line x1="161" y1="375" x2="149" y2="375" stroke="#64748B" stroke-width="1.6"/>
+<line x1="310" y1="550" x2="321" y2="544" stroke="#64748B" stroke-width="1.6"/>
+<line x1="310" y1="550" x2="321" y2="556" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="306" cy="550" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<polyline points="440,292 440,372" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="446" y1="298" x2="434" y2="298" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="440" cy="304" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="434" y1="366" x2="446" y2="366" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="440" cy="360" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<polyline points="725,460 725,550 559,550" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="731" y1="466" x2="719" y2="466" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="725" cy="472" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="565" y1="544" x2="565" y2="556" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="571" cy="550" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<rect x="36" y="150" width="238" height="214" rx="10" fill="#fff" stroke="#CBD5E1" stroke-width="1.2" filter="url(#sh)"/>
+<path d="M36,186 v-26 a10,10 0 0 1 10,-10 h218 a10,10 0 0 1 10,10 v26 z" fill="#2563EB"/>
+<text class="m" x="48" y="173" font-size="13" font-weight="700" fill="#fff">users</text><text x="262" y="173" font-size="12" font-weight="600" fill="#fff" text-anchor="end">사용자</text>
+<rect x="46" y="195.5" width="25" height="16" rx="4" fill="#FEF3C7"/><text x="58.5" y="207.5" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+<text class="m" x="78" y="207.5" font-size="11" font-weight="700" fill="#0F172A">user_id</text><text class="m" x="264" y="207.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint</text>
+<text class="m" x="78" y="231.5" font-size="11" font-weight="400" fill="#0F172A">oauth_id</text><text class="m" x="264" y="231.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)?</text>
+<text class="m" x="78" y="255.5" font-size="11" font-weight="400" fill="#0F172A">name</text><text class="m" x="264" y="255.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)</text>
+<text class="m" x="78" y="279.5" font-size="11" font-weight="400" fill="#0F172A">email</text><text class="m" x="264" y="279.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)</text>
+<text class="m" x="78" y="303.5" font-size="11" font-weight="400" fill="#0F172A">picture</text><text class="m" x="264" y="303.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)?</text>
+<text class="m" x="78" y="327.5" font-size="11" font-weight="400" fill="#0F172A">role</text><text class="m" x="264" y="327.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)</text>
+<text class="m" x="78" y="351.5" font-size="11" font-weight="400" fill="#0F172A">refresh_token</text><text class="m" x="264" y="351.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)?</text>
+<rect x="321" y="150" width="238" height="142" rx="10" fill="#fff" stroke="#CBD5E1" stroke-width="1.2" filter="url(#sh)"/>
+<path d="M321,186 v-26 a10,10 0 0 1 10,-10 h218 a10,10 0 0 1 10,10 v26 z" fill="#2563EB"/>
+<text class="m" x="333" y="173" font-size="13" font-weight="700" fill="#fff">original_image</text><text x="547" y="173" font-size="12" font-weight="600" fill="#fff" text-anchor="end">올린 사진</text>
+<rect x="331" y="195.5" width="25" height="16" rx="4" fill="#FEF3C7"/><text x="343.5" y="207.5" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+<text class="m" x="363" y="207.5" font-size="11" font-weight="700" fill="#0F172A">id</text><text class="m" x="549" y="207.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint</text>
+<rect x="331" y="219.5" width="25" height="16" rx="4" fill="#DBEAFE"/><text x="343.5" y="231.5" font-size="10.5" font-weight="700" fill="#1E40AF" text-anchor="middle">FK</text>
+<text class="m" x="363" y="231.5" font-size="11" font-weight="400" fill="#0F172A">user_id</text><text class="m" x="549" y="231.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint?</text>
+<text class="m" x="363" y="255.5" font-size="11" font-weight="400" fill="#0F172A">image_url</text><text class="m" x="549" y="255.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)</text>
+<text class="m" x="363" y="279.5" font-size="11" font-weight="400" fill="#0F172A">file_name</text><text class="m" x="549" y="279.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)</text>
+<rect x="606" y="150" width="238" height="310" rx="10" fill="#fff" stroke="#CBD5E1" stroke-width="1.2" filter="url(#sh)"/>
+<path d="M606,186 v-26 a10,10 0 0 1 10,-10 h218 a10,10 0 0 1 10,10 v26 z" fill="#2563EB"/>
+<text class="m" x="618" y="173" font-size="13" font-weight="700" fill="#fff">segmented_image</text><text x="832" y="173" font-size="12" font-weight="600" fill="#fff" text-anchor="end">분석 결과</text>
+<rect x="616" y="195.5" width="25" height="16" rx="4" fill="#FEF3C7"/><text x="628.5" y="207.5" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+<text class="m" x="648" y="207.5" font-size="11" font-weight="700" fill="#0F172A">id</text><text class="m" x="834" y="207.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint</text>
+<rect x="616" y="219.5" width="25" height="16" rx="4" fill="#DBEAFE"/><text x="628.5" y="231.5" font-size="10.5" font-weight="700" fill="#1E40AF" text-anchor="middle">FK</text>
+<text class="m" x="648" y="231.5" font-size="11" font-weight="400" fill="#0F172A">user_id</text><text class="m" x="834" y="231.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint?</text>
+<rect x="616" y="243.5" width="25" height="16" rx="4" fill="#DBEAFE"/><text x="628.5" y="255.5" font-size="10.5" font-weight="700" fill="#1E40AF" text-anchor="middle">FK</text>
+<text class="m" x="648" y="255.5" font-size="11" font-weight="400" fill="#0F172A">original_image_id</text><text class="m" x="834" y="255.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint?</text>
+<text class="m" x="648" y="279.5" font-size="11" font-weight="400" fill="#0F172A">image_url</text><text class="m" x="834" y="279.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(255)</text>
+<text class="m" x="648" y="303.5" font-size="11" font-weight="400" fill="#0F172A">analysis_result</text><text class="m" x="834" y="303.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(500)</text>
+<text class="m" x="648" y="327.5" font-size="11" font-weight="400" fill="#0F172A">multicopter_body_count</text><text class="m" x="834" y="327.5" font-size="9.5" fill="#64748B" text-anchor="end">int?</text>
+<text class="m" x="648" y="351.5" font-size="11" font-weight="400" fill="#0F172A">propeller_count</text><text class="m" x="834" y="351.5" font-size="9.5" fill="#64748B" text-anchor="end">int?</text>
+<text class="m" x="648" y="375.5" font-size="11" font-weight="400" fill="#0F172A">camera_count</text><text class="m" x="834" y="375.5" font-size="9.5" fill="#64748B" text-anchor="end">int?</text>
+<text class="m" x="648" y="399.5" font-size="11" font-weight="400" fill="#0F172A">leg_count</text><text class="m" x="834" y="399.5" font-size="9.5" fill="#64748B" text-anchor="end">int?</text>
+<text class="m" x="648" y="423.5" font-size="11" font-weight="400" fill="#0F172A">created_at</text><text class="m" x="834" y="423.5" font-size="9.5" fill="#64748B" text-anchor="end">datetime?</text>
+<text class="m" x="648" y="447.5" font-size="11" font-weight="400" fill="#0F172A">updated_at</text><text class="m" x="834" y="447.5" font-size="9.5" fill="#64748B" text-anchor="end">datetime?</text>
+<rect x="321" y="372" width="238" height="334" rx="10" fill="#fff" stroke="#CBD5E1" stroke-width="1.2" filter="url(#sh)"/>
+<path d="M321,408 v-26 a10,10 0 0 1 10,-10 h218 a10,10 0 0 1 10,10 v26 z" fill="#7C3AED"/>
+<text class="m" x="333" y="395" font-size="13" font-weight="700" fill="#fff">analysis_job</text><text x="547" y="395" font-size="12" font-weight="600" fill="#fff" text-anchor="end">비동기 분석 작업</text>
+<rect x="331" y="417.5" width="25" height="16" rx="4" fill="#FEF3C7"/><text x="343.5" y="429.5" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+<text class="m" x="363" y="429.5" font-size="11" font-weight="700" fill="#0F172A">id</text><text class="m" x="549" y="429.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint</text>
+<rect x="331" y="441.5" width="25" height="16" rx="4" fill="#DBEAFE"/><text x="343.5" y="453.5" font-size="10.5" font-weight="700" fill="#1E40AF" text-anchor="middle">FK</text>
+<text class="m" x="363" y="453.5" font-size="11" font-weight="400" fill="#0F172A">user_id</text><text class="m" x="549" y="453.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint</text>
+<rect x="331" y="465.5" width="25" height="16" rx="4" fill="#DBEAFE"/><text x="343.5" y="477.5" font-size="10.5" font-weight="700" fill="#1E40AF" text-anchor="middle">FK</text>
+<text class="m" x="363" y="477.5" font-size="11" font-weight="400" fill="#0F172A">original_image_id</text><text class="m" x="549" y="477.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint?</text>
+<rect x="331" y="489.5" width="25" height="16" rx="4" fill="#DBEAFE"/><text x="343.5" y="501.5" font-size="10.5" font-weight="700" fill="#1E40AF" text-anchor="middle">FK</text>
+<text class="m" x="363" y="501.5" font-size="11" font-weight="400" fill="#0F172A">segmented_image_id</text><text class="m" x="549" y="501.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint?</text>
+<text class="m" x="363" y="525.5" font-size="11" font-weight="400" fill="#0F172A">status</text><text class="m" x="549" y="525.5" font-size="9.5" fill="#64748B" text-anchor="end">enum</text>
+<text class="m" x="363" y="549.5" font-size="11" font-weight="400" fill="#0F172A">dispatched</text><text class="m" x="549" y="549.5" font-size="9.5" fill="#64748B" text-anchor="end">bit</text>
+<text class="m" x="363" y="573.5" font-size="11" font-weight="400" fill="#0F172A">attempts</text><text class="m" x="549" y="573.5" font-size="9.5" fill="#64748B" text-anchor="end">int</text>
+<text class="m" x="363" y="597.5" font-size="11" font-weight="400" fill="#0F172A">failure_reason</text><text class="m" x="549" y="597.5" font-size="9.5" fill="#64748B" text-anchor="end">varchar(500)?</text>
+<text class="m" x="363" y="621.5" font-size="11" font-weight="400" fill="#0F172A">completed_at</text><text class="m" x="549" y="621.5" font-size="9.5" fill="#64748B" text-anchor="end">datetime?</text>
+<text class="m" x="363" y="645.5" font-size="11" font-weight="400" fill="#0F172A">version</text><text class="m" x="549" y="645.5" font-size="9.5" fill="#64748B" text-anchor="end">bigint?</text>
+<text class="m" x="363" y="669.5" font-size="11" font-weight="400" fill="#0F172A">created_at</text><text class="m" x="549" y="669.5" font-size="9.5" fill="#64748B" text-anchor="end">datetime?</text>
+<text class="m" x="363" y="693.5" font-size="11" font-weight="400" fill="#0F172A">updated_at</text><text class="m" x="549" y="693.5" font-size="9.5" fill="#64748B" text-anchor="end">datetime?</text>
+<polyline points="36,608 80,608" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="74" y1="614" x2="74" y2="602" stroke="#64748B" stroke-width="1.6"/>
+<line x1="69" y1="614" x2="69" y2="602" stroke="#64748B" stroke-width="1.6"/>
+<line x1="80" y1="599" x2="80" y2="617" stroke="#CBD5E1" stroke-width="2"/>
+<text x="94" y="612.5" font-size="12.5" font-weight="500" fill="#475569">정확히 하나</text>
+<polyline points="36,634 80,634" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="74" y1="640" x2="74" y2="628" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="68" cy="634" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="80" y1="625" x2="80" y2="643" stroke="#CBD5E1" stroke-width="2"/>
+<text x="94" y="638.5" font-size="12.5" font-weight="500" fill="#475569">없거나 하나</text>
+<polyline points="36,660 80,660" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="69" y1="660" x2="80" y2="654" stroke="#64748B" stroke-width="1.6"/>
+<line x1="69" y1="660" x2="80" y2="666" stroke="#64748B" stroke-width="1.6"/>
+<circle cx="65" cy="660" r="4" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<line x1="80" y1="651" x2="80" y2="669" stroke="#CBD5E1" stroke-width="2"/>
+<text x="94" y="664.5" font-size="12.5" font-weight="500" fill="#475569">없거나 여러 개</text>
+<text x="36" y="692" font-size="12.5" font-weight="500" fill="#475569">타입 뒤 ? : 비어 있을 수 있음(NULL)</text>
+<rect x="606" y="600" width="12" height="12" rx="3" fill="#2563EB"/>
+<text x="626" y="610.5" font-size="12.5" font-weight="500" fill="#475569">기본 기능이 쓰는 테이블</text>
+<rect x="606" y="626" width="12" height="12" rx="3" fill="#7C3AED"/>
+<text x="626" y="636.5" font-size="12.5" font-weight="500" fill="#475569">Kafka 비동기 분석을 켜면 쓰는 테이블</text>
+<text x="606" y="670" font-size="12.5" font-weight="600" fill="#0F172A">조회용 인덱스 (analysis_job)</text>
+<text class="m" x="606" y="690" font-size="11" fill="#475569">status, dispatched, created_at</text>
+</svg>

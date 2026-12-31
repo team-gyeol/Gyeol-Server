@@ -40,6 +40,57 @@ AI 서버 장애 중 조회 성공률 **39% → 100%**
 
 ---
 
+## 📱 실행 화면
+
+운영 중인 [서비스](https://gyeol-three.vercel.app)에 드론 사진을 올려 분석한 화면과, 그때 서버가 보낸 응답입니다.
+
+### 웹 화면
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<img src=".github/images/web-home.png" width="100%" alt="Gyeol 홈 화면">
+
+<sub>홈</sub>
+
+</td>
+<td width="50%" valign="top">
+
+<img src=".github/images/web-upload.png" width="100%" alt="드론 사진 한 장을 고른 이미지 분석 화면">
+
+<sub>사진 올리기</sub>
+
+</td>
+</tr>
+</table>
+
+<img src=".github/images/web-result.png" width="100%" alt="분석 결과 화면. 몸체 1개, 프로펠러 4개, 카메라 1개, 다리 2개를 찾아 색으로 칠했다.">
+
+<sub>분석 결과 — AI가 찾은 부품을 색으로 칠하고 개수를 셉니다</sub>
+
+<img src=".github/images/web-history.png" width="100%" alt="지난 분석 3건이 나열된 드론 히스토리 화면">
+
+<sub>드론 히스토리 — 지난 분석을 다시 볼 수 있습니다</sub>
+
+### API 응답
+
+실제 응답을 보기 좋게 옮겼고, 이미지 주소는 줄였습니다.
+
+<img src=".github/images/api-analyze.png" width="100%" alt="POST /api/images/analyze 200 응답. 부품별 개수와 결과 이미지 주소가 들어 있다.">
+
+<sub>사진 분석 — 위 분석 결과 화면에 쓰인 응답</sub>
+
+<img src=".github/images/api-history.png" width="100%" alt="GET /api/mypage/images 200 응답. 분석 기록과 전체 개수가 들어 있다.">
+
+<sub>분석 기록 조회 — 페이지 정보 일부는 생략</sub>
+
+<img src=".github/images/api-reject.png" width="100%" alt="HTML 파일을 drone.jpg로 이름만 바꿔 올리자 400으로 거절한 응답">
+
+<sub>사진인 척한 HTML 파일은 저장하지 않고 거절합니다</sub>
+
+---
+
 ## 🏗 시스템 구조
 
 <img src=".github/images/architecture.svg" width="100%" alt="시스템 구조. Spring Boot API와 FastAPI AI 서버를 분리하고 GCS에 이미지를 저장하며, 서버 사이에는 URL만 전달한다. AI 서버 호출은 서킷 브레이커로 보호하고, Kafka 비동기 분석은 선택 기능이다.">
@@ -58,6 +109,14 @@ AI 서버 장애 중 조회 성공률 **39% → 100%**
 - **배포** — PR 검사를 통과한 코드만 `main`에 합치고, 새 버전을 먼저 확인한 뒤 사용자 요청을 넘깁니다.
 - **접수 (파란 번호)** — 방화벽과 로그인 확인을 지난 사진을 저장하고, 작업 번호를 바로 돌려줍니다.
 - **분석 (회색 번호)** — 오래 걸리는 AI 판독은 Kafka와 워커가 뒤에서 처리합니다. 사용자는 작업 번호로 결과를 조회합니다.
+
+### 데이터 구조 (ERD)
+
+<img src=".github/images/erd.svg" width="100%" alt="Gyeol ERD. 사용자 한 명은 올린 사진, 분석 결과, 비동기 분석 작업을 여러 개 가진다. 올린 사진 하나에는 분석 결과가 최대 하나 있고, 비동기 분석 작업은 올린 사진과 분석 결과를 각각 최대 하나씩 가리킨다.">
+
+- **원본과 결과 분리** — 올린 사진과 분석 결과를 다른 테이블에 저장합니다. 사진 파일은 GCS에 두고 DB에는 주소만 남깁니다.
+- **작업 테이블이 곧 아웃박스** — 비동기 분석 요청은 `analysis_job`에 먼저 저장한 뒤 Kafka로 보냅니다. `dispatched`로 전송 여부를 확인해, 보내지 못한 작업만 다시 보냅니다.
+- **동시 처리 방지** — 두 워커가 같은 작업을 동시에 끝내려 하면 `version`(낙관적 락)이 나중 저장을 막습니다.
 
 ---
 
